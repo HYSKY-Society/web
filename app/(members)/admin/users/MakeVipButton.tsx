@@ -12,7 +12,7 @@ export default function MakeVipButton({ action, userId, userEmail, currentTier }
   const targetTier = isVip ? 'free' : 'member_full'
   const buttonLabel = isVip ? 'Make Free' : 'Make VIP'
   const confirmation = isVip
-    ? `Are you sure you want to make ${userEmail} a free member? They will lose VIP Connect and unlimited HySky News access.`
+    ? `Are you sure you want to make ${userEmail} a free member? They will lose VIP Connect access.`
     : `Are you sure you want to make ${userEmail} a VIP member?`
 
   return (

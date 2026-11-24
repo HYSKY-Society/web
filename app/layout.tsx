@@ -32,7 +32,7 @@ const themeInitScript = `
 `
 
 export const metadata: Metadata = {
-  title: 'HySky Society — Members',
+  title: { default: 'HySky Connect', template: 'HySky Connect' },
   description: 'The Hydrogen Aviation Society — Exclusive Member Portal',
 }
 
@@ -40,8 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
-        {/* Apply the last saved theme before first paint to avoid a light/dark flash. */}
-        <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <Script id="theme-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className={spaceGrotesk.className}>
         <AppProviders fontFamily={spaceGrotesk.style.fontFamily}>

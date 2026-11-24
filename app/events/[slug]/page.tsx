@@ -4,7 +4,6 @@ import { getEvent } from '@/lib/events'
 import { EventRegisterButton } from '@/components/EventRegisterButton'
 import { ZEFFY } from '@/lib/zeffy'
 import PublicShell from '@/app/components/PublicShell'
-import FlyingHyAgenda from './FlyingHyAgenda'
 import SidebarIcon from '@/app/components/SidebarIcon'
 
 const flyingHyOptions = [
@@ -13,8 +12,9 @@ const flyingHyOptions = [
   { label: 'Membership', icon: '👥', embedUrl: ZEFFY.membership },
 ]
 
-export default function EventPage({ params }: { params: { slug: string } }) {
-  const event = getEvent(params.slug)
+export default async function EventPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const event = getEvent(slug)
   if (!event) notFound()
 
   const options = event.sponsorshipEmbedSlug
@@ -74,7 +74,6 @@ export default function EventPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
 
-        {event.slug === 'flying-hy-2026' && <FlyingHyAgenda />}
 
         {/* Ticket options info */}
         {event.sponsorshipEmbedSlug && (

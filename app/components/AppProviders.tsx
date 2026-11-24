@@ -24,14 +24,14 @@ export default function AppProviders({
   const pathname = usePathname()
 
   const isPublicDetail = /^\/(courses|events)\/[^/]+\/?$/.test(pathname)
-  const isNewsPage = pathname === '/news' || pathname === '/news/subscribe'
-
-  if (clerkFreePaths.has(pathname) || isPublicDetail || isNewsPage) {
+  if (clerkFreePaths.has(pathname) || isPublicDetail || pathname.startsWith('/news')) {
     return children
   }
 
   return (
     <ClerkProvider
+      signInUrl="/sign-in"
+      signUpUrl="/sign-up"
       appearance={{
         variables: { fontFamily },
         elements: { profileSection__danger: { display: 'none' } },

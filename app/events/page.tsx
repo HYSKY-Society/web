@@ -21,6 +21,8 @@ export default function EventsPage() {
         >
           <a
             href={FLYING_HY_WIX_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="View FLYING HY 2026 conference details"
             className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5d00f5] focus-visible:ring-offset-2"
           />
@@ -50,12 +52,16 @@ export default function EventsPage() {
             <div className="flex flex-wrap gap-3">
               <a
                 href={FLYING_HY_WIX_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-teal-glow pointer-events-auto relative z-20 inline-flex items-center gap-2 text-white font-bold px-8 py-3 rounded-xl text-sm"
               >
                 Reserve Your Seat →
               </a>
               <a
                 href={FLYING_HY_WIX_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="event-secondary-action flying-hy-featured-details pointer-events-auto relative z-20 inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-xl text-sm border transition-colors"
               >
                 View Details →

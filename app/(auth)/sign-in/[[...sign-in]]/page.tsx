@@ -12,6 +12,9 @@ export default function SignInPage() {
         </p>
       </Link>
       <SignIn
+        routing="path"
+        path="/sign-in"
+        signUpUrl="/sign-up"
         appearance={{
           variables: {
             colorPrimary: '#5d00f5',
@@ -32,13 +35,13 @@ export default function SignInPage() {
             dividerText: 'text-[#aaa6c2]',
             formButtonPrimary: 'bg-[#5d00f5] text-white hover:bg-[#4a00c4]',
             footerActionText: 'text-[#bbb7cf]',
-            footerActionLink: 'text-accent-teal hover:text-accent-aqua',
+            footerActionLink: { color: '#00D4D4', fontWeight: 600, textDecoration: 'underline' },
             identityPreviewText: 'text-[#e4e1ee]',
             formFieldLabel: 'text-[#ddd9e8]',
             formFieldInput: 'text-[#f8f7ff] placeholder:text-[#9893bd]',
             formFieldInputShowPasswordButton: 'text-[#bbb7cf]',
-            formFieldAction: 'text-accent-teal hover:text-accent-aqua',
-            formResendCodeLink: 'text-accent-teal hover:text-accent-aqua',
+            formFieldAction: 'text-[#00D4D4] hover:text-[#33FFFF]',
+            formResendCodeLink: 'text-[#00D4D4] hover:text-[#33FFFF]',
             alternativeMethodsBlockButton: 'border-white/20 text-[#f8f7ff] hover:bg-white/10',
           },
         }}
@@ -46,3 +49,5 @@ export default function SignInPage() {
     </main>
   )
 }
+
+export const metadata = { title: "Sign In" }

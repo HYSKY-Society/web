@@ -25,11 +25,12 @@ function invoiceNumber(token: string, paidAt: Date): string {
   return `INV-${d}-${token.slice(0, 6).toUpperCase()}`
 }
 
-export default async function InvoiceTokenPage({ params }: { params: { token: string } }) {
+export default async function InvoiceTokenPage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params
   const [invoice] = await db
     .select()
     .from(zeffyInvoices)
-    .where(eq(zeffyInvoices.token, params.token))
+    .where(eq(zeffyInvoices.token, token))
 
   if (!invoice) notFound()
 

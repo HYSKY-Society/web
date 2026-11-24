@@ -437,7 +437,6 @@ export default async function FeedPage() {
   }))
 
   const upcomingEvents = allEvents.filter((e) => new Date(e.date) >= now)
-  const featuredMonthlyDate = '2026-09-21T18:00:00Z'
   const sidebarEvents = [
     ...upcomingEvents.map((event) => ({
       key: `event-${event.slug}`,
@@ -446,20 +445,12 @@ export default async function FeedPage() {
       href: event.slug === 'flying-hy-2026' ? FLYING_HY_WIX_URL : `/events/${event.slug}`,
     })),
     {
-      key: 'hysky-monthly-aerodelft-2026-09-21',
-      label: 'HySky Monthly: AeroDelft — Amit Weitzman',
-      date: featuredMonthlyDate,
-      href: '/hysky-monthly',
-    },
-    {
       key: 'aiaa-saf-course-2026-10-20',
       label: 'Advanced Sustainable Aviation Fuels and Aircraft Design',
       date: '2026-10-20T17:00:00Z',
       href: '/courses/advanced-sustainable-aviation-fuels-and-aircraft-design',
     },
-    ...upcomingSessions
-      .filter((session) => session.sessionDate.toISOString().slice(0, 10) !== featuredMonthlyDate.slice(0, 10))
-      .map((session) => ({
+    ...upcomingSessions.map((session) => ({
         key: `monthly-${session.id}`,
         label: session.title,
         date: session.sessionDate.toISOString(),
@@ -585,12 +576,10 @@ export default async function FeedPage() {
             {[
               { href: '/members', label: 'Browse Members', icon: 'members' as SidebarIconName },
               { href: '/events', label: 'Browse Events', icon: 'events' as SidebarIconName },
-              { href: 'https://news.hysky.org', label: 'HySky News', icon: 'news' as SidebarIconName, newTab: false },
-            ].map(({ href, label, icon, newTab }) => (
+            ].map(({ href, label, icon }) => (
               <Link
                 key={href}
                 href={href}
-                {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="flex items-center gap-2 py-0.5 text-xs text-white/50 transition-colors hover:text-white"
               >
                 <SidebarIcon name={icon} className="h-4 w-4" />

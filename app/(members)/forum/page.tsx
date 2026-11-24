@@ -22,9 +22,10 @@ function timeAgo(date: Date) {
 export default async function ForumPage({
   searchParams,
 }: {
-  searchParams: { category?: string }
+  searchParams: Promise<{ category?: string }>
 }) {
-  const cat = searchParams.category && searchParams.category !== 'all' ? searchParams.category : undefined
+  const { category } = await searchParams
+  const cat = category && category !== 'all' ? category : undefined
 
   const rows = await db
     .select({
@@ -63,7 +64,7 @@ export default async function ForumPage({
       {/* Category filter */}
       <div className="flex gap-2 flex-wrap mb-6">
         {CATEGORIES.map(c => {
-          const active = (searchParams.category ?? 'all') === c.key
+          const active = (category ?? 'all') === c.key
           return (
             <Link
               key={c.key}

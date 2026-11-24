@@ -11,7 +11,6 @@ const links = [
   { href: '/courses',          label: 'Courses' },
   { href: '/dashboard/events', label: 'Events' },
   { href: '/hysky-monthly',    label: 'HySky Monthly' },
-  { href: '/podcast',          label: 'Podcast' },
   { href: '/sponsors',         label: 'Sponsors' },
 ]
 

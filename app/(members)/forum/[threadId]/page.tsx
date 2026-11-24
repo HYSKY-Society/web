@@ -20,9 +20,10 @@ const CATEGORY_ICONS: Record<string, string> = {
   events:    '✈️',
 }
 
-export default async function ThreadPage({ params }: { params: { threadId: string } }) {
+export default async function ThreadPage({ params }: { params: Promise<{ threadId: string }> }) {
+  const { threadId } = await params
   const thread = await db.query.forumThreads.findFirst({
-    where: eq(forumThreads.id, params.threadId),
+    where: eq(forumThreads.id, threadId),
   })
   if (!thread) notFound()
 
@@ -38,7 +39,7 @@ export default async function ThreadPage({ params }: { params: { threadId: strin
       })
       .from(forumReplies)
       .leftJoin(userProfiles, eq(forumReplies.authorId, userProfiles.userId))
-      .where(eq(forumReplies.threadId, params.threadId))
+      .where(eq(forumReplies.threadId, threadId))
       .orderBy(forumReplies.createdAt),
   ])
 
@@ -102,7 +103,7 @@ export default async function ThreadPage({ params }: { params: { threadId: strin
       {/* Reply form */}
       <div>
         <h2 className="text-sm font-semibold text-white/40 uppercase tracking-wider mb-4">Post a Reply</h2>
-        <ReplyForm threadId={params.threadId} />
+        <ReplyForm threadId={threadId} />
       </div>
     </div>
   )

@@ -6,12 +6,13 @@ import { notFound } from 'next/navigation'
 import { getProfile } from '@/lib/members'
 import ChannelChatClient from './ChannelChatClient'
 
-export default async function ChannelPage({ params }: { params: { channelId: string } }) {
+export default async function ChannelPage({ params }: { params: Promise<{ channelId: string }> }) {
+  const { channelId } = await params
   const clerkUser = await currentUser()
   const myId = clerkUser!.id
 
   const channel = await db.query.chatChannels.findFirst({
-    where: eq(chatChannels.id, params.channelId),
+    where: eq(chatChannels.id, channelId),
   })
   if (!channel) notFound()
 
@@ -29,7 +30,7 @@ export default async function ChannelPage({ params }: { params: { channelId: str
     })
     .from(chatMessages)
     .leftJoin(userProfiles, eq(chatMessages.userId, userProfiles.userId))
-    .where(eq(chatMessages.channelId, params.channelId))
+    .where(eq(chatMessages.channelId, channelId))
     .orderBy(desc(chatMessages.createdAt))
     .limit(60)
 

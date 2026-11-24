@@ -7,13 +7,14 @@ import { notFound, redirect } from 'next/navigation'
 import DMChatClient from './DMChatClient'
 import { markDirectMessageNotificationsRead } from '@/lib/notifications'
 
-export default async function DMConversationPage({ params }: { params: { userId: string } }) {
+export default async function DMConversationPage({ params }: { params: Promise<{ userId: string }> }) {
+  const { userId } = await params
   const clerkUser = await currentUser()
   const myId = clerkUser!.id
   const tier = await getUserTier(myId)
   if (!hasVipCommunityAccess(tier)) redirect('/messages')
 
-  const otherId = params.userId
+  const otherId = userId
 
   const [otherProfile, otherUser] = await Promise.all([
     getProfile(otherId),

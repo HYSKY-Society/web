@@ -7,7 +7,7 @@ const clerkFreePublicPaths = new Set([
   '/courses',
   '/events',
   '/hysky-monthly',
-  '/podcast', // Retired route: let Next.js return 404 without an auth redirect.
+  '/podcast',
   '/sponsors',
   '/donate',
 ])
@@ -35,19 +35,6 @@ const isPublicRoute = createRouteMatcher([
 ])
 
 const protectedProxy = clerkMiddleware(async (auth, request) => {
-  const hostname = request.headers.get('host') ?? ''
-  const isNewsHost = hostname.startsWith('news.') || hostname === 'hysky.news' || hostname === 'www.hysky.news'
-  if (isNewsHost) {
-    const url = request.nextUrl.clone()
-    const isSeoFile = url.pathname === '/robots.txt' || url.pathname === '/sitemap.xml'
-    if (!isSeoFile && !url.pathname.startsWith('/news') && !url.pathname.startsWith('/api') && !url.pathname.startsWith('/_next')) {
-      // News articles are paid content. Authenticate before rewriting to them.
-      await auth.protect()
-      url.pathname = url.pathname === '/' ? '/news' : `/news${url.pathname}`
-      return NextResponse.rewrite(url)
-    }
-  }
-
   const isPublicCourseDetail = /^\/courses\/(h2-aircraft-certification|h2-safety-for-aviation|h2-aviation-policy)\/?$/.test(request.nextUrl.pathname)
 
   if (!isPublicRoute(request) && !isPublicCourseDetail) {
@@ -56,28 +43,14 @@ const protectedProxy = clerkMiddleware(async (auth, request) => {
 })
 
 export default function proxy(request: NextRequest, event: NextFetchEvent) {
-  const hostname = request.headers.get('host') ?? ''
-  const isNewsHost =
-    hostname.startsWith('news.') ||
-    hostname === 'hysky.news' ||
-    hostname === 'www.hysky.news'
-
-  // Only the news landing page bypasses Clerk on the news domain.
-  if (isNewsHost) {
-    const url = request.nextUrl.clone()
-    const isSeoFile = url.pathname === '/robots.txt' || url.pathname === '/sitemap.xml'
-    if (!isSeoFile && !url.pathname.startsWith('/news') && !url.pathname.startsWith('/api') && !url.pathname.startsWith('/_next')) {
-      url.pathname = url.pathname === '/' ? '/news' : `/news${url.pathname}`
-      if (url.pathname === '/news' || url.pathname === '/news/subscribe') {
-        return NextResponse.rewrite(url)
-      }
-      return protectedProxy(request, event)
-    }
+  const hostname = (request.headers.get('host') ?? '').split(':')[0].toLowerCase()
+  if (hostname === 'news.hysky.org' || hostname === 'hysky.news' || hostname === 'www.hysky.news') {
+    return new NextResponse(null, { status: 404 })
   }
 
   const pathname = request.nextUrl.pathname
   const isPublicDetail = /^\/(courses|events)\/[^/]+\/?$/.test(pathname)
-  const isNewsPage = pathname === '/news' || pathname === '/news/subscribe'
+  const isNewsPage = pathname === '/news' || pathname.startsWith('/news/')
   const isSeoFile = pathname === '/robots.txt' || pathname === '/sitemap.xml'
 
   if (clerkFreePublicPaths.has(pathname) || isPublicDetail || isNewsPage || isSeoFile) {

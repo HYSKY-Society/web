@@ -260,12 +260,6 @@ export default async function AboutPage() {
             >
               Join the Movement
             </Link>
-            <a
-              href="mailto:admin@hysky.org"
-              className="inline-block border border-accent-cyan bg-white text-accent-cyan hover:bg-accent-cyan hover:text-black px-8 py-4 rounded-full text-base font-bold transition-all"
-            >
-              Contact Us
-            </a>
           </div>
         </div>
       </section>

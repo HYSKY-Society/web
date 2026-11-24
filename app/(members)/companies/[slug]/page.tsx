@@ -9,12 +9,13 @@ import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
 
 export const dynamic = 'force-dynamic'
 
-export default async function CompanyPage({ params }: { params: { slug: string } }) {
+export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   const viewer = await currentUser()
   const viewerEmail = viewer?.emailAddresses.find((entry) => entry.id === viewer.primaryEmailAddressId)?.emailAddress ?? ''
   const viewerTier = viewer ? await getUserTier(viewer.id) : 'free'
   const canSeeContactDetails = hasVipCommunityAccess(viewerTier) || isAdmin(viewerEmail)
-  const company = await getDirectoryCompany(params.slug, { includeContactDetails: canSeeContactDetails })
+  const company = await getDirectoryCompany(slug, { includeContactDetails: canSeeContactDetails })
   if (!company) notFound()
 
   return (

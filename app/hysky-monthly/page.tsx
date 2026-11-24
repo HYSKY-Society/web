@@ -1,51 +1,13 @@
-import { db } from '@/lib/db'
-import { hyskySessions } from '@/lib/schema'
-import { eq, desc } from 'drizzle-orm'
-import { getNextHyskyMonthly, formatSessionDate } from '@/lib/hysky-monthly'
-import { getHyskyMonthlyFlyer } from '@/lib/hysky-monthly-flyer'
-import { getMonthlyPlaylistVideos } from '@/lib/youtube-sync'
-import PublicShell from '@/app/components/PublicShell'
-import VideoCard from '@/app/components/VideoCard'
 import Image from 'next/image'
+import { getNextHyskyMonthly, formatSessionDate } from '@/lib/hysky-monthly'
+import PublicShell from '@/app/components/PublicShell'
 
 export const revalidate = 3600
+const REGISTRATION_URL = 'https://us06web.zoom.us/meeting/register/tZUtd-GpqzojGdXo6wK6DVPDD55IQyYJvL1e#/registration'
 
-export default async function HyskyMonthlyPage() {
-  const [sessions, playlistVideos, flyer] = await Promise.all([
-    db
-      .select()
-      .from(hyskySessions)
-      .where(eq(hyskySessions.isPublished, true))
-      .orderBy(desc(hyskySessions.sessionDate)),
-    getMonthlyPlaylistVideos().catch(() => []),
-    getHyskyMonthlyFlyer(),
-  ])
-
-  const now = new Date()
-  const upcoming = sessions.filter((session) => session.sessionDate > now)
-  const savedPast = sessions.filter((session) => session.sessionDate <= now)
-  const savedYoutubeUrls = new Set(
-    savedPast.map((session) => session.youtubeUrl).filter(Boolean) as string[],
-  )
-  const playlistPast = playlistVideos
-    .filter((video) => video.publishedAt <= now && !savedYoutubeUrls.has(video.youtubeUrl))
-    .map((video) => ({
-      id: `youtube-${video.videoId}`,
-      title: video.title,
-      description: video.description || null,
-      sessionDate: video.publishedAt,
-      youtubeUrl: video.youtubeUrl,
-    }))
-  const past = [...savedPast, ...playlistPast].sort(
-    (a, b) => new Date(b.sessionDate).getTime() - new Date(a.sessionDate).getTime(),
-  )
-
+export default function HyskyMonthlyPage() {
   const nextDate = getNextHyskyMonthly()
   const nextFormatted = formatSessionDate(nextDate)
-  const nextSession = upcoming[0] ?? null
-  const registrationUrl =
-    nextSession?.zoomUrl ??
-    'https://us06web.zoom.us/meeting/register/tZUtd-GpqzojGdXo6wK6DVPDD55IQyYJvL1e#/registration'
 
   return (
     <PublicShell>
@@ -64,116 +26,44 @@ export default async function HyskyMonthlyPage() {
             <h1 className="text-5xl sm:text-6xl font-black mb-4 leading-tight">
               HySky Monthly
             </h1>
-            <p className="text-white/50 text-lg max-w-xl mx-auto leading-relaxed">
-              Free monthly webinars featuring the leaders building the hydrogen aviation future.
-              Open to everyone — no membership required.
-            </p>
           </div>
 
           {/* Next Session Card */}
           <div className="monthly-next-card rounded-3xl p-8 sm:p-10 mb-16 text-center">
             <p className="monthly-next-kicker text-white/40 text-sm uppercase tracking-widest mb-2">Next Session</p>
-            <p className="monthly-next-date text-[#9b6dff] font-semibold mb-5">{nextFormatted}</p>
-            {flyer ? (
-              <Image
-                src={flyer.src}
-                alt={flyer.alt}
-                width={688}
-                height={396}
-                className="w-full h-auto max-w-2xl mx-auto rounded-xl mb-6"
-              />
-            ) : (
-              <p className="monthly-next-copy text-white/45 text-sm max-w-lg mx-auto mb-6 leading-relaxed">
-                See the latest webinar details on{' '}
-                <a href="https://www.hysky.org/free-webinars" target="_blank" rel="noopener noreferrer" className="underline">
-                  HySky.org
-                </a>.
-              </p>
-            )}
+            <p className="monthly-next-date text-[#9b6dff] font-semibold mb-3">{nextFormatted}</p>
+            <Image
+              src="/hysky-monthly-82.jpg"
+              alt="HySky Monthly 82 webinar flyer featuring Clement Joly and Michael Kopper of SoftInWay"
+              width={1920}
+              height={1080}
+              className="mx-auto mb-6 h-auto w-full max-w-3xl rounded-xl"
+              priority
+            />
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
-                href={registrationUrl}
+                href={REGISTRATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="monthly-primary-action inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-bold text-white transition-all hover:scale-[1.02]"
               >
                 Register Free on Zoom →
               </a>
-              {past.length > 0 && (
-                <a
-                  href="#past-sessions"
-                  className="monthly-secondary-action inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-bold text-white transition-all"
-                >
-                  Watch Past Sessions
-                </a>
-              )}
-            </div>
-          </div>
-
-          {/* Past Sessions */}
-          {past.length > 0 && (
-            <section id="past-sessions">
-              <h2 className="text-2xl font-bold mb-6">Past Sessions</h2>
-              <div className="grid sm:grid-cols-2 gap-6">
-                {past.map((session) => (
-                  <div
-                    key={session.id}
-                    className="rounded-2xl overflow-hidden"
-                    style={{ background: 'rgba(255,255,255,.04)', border: '1px solid rgba(255,255,255,.08)' }}
-                  >
-                    {session.youtubeUrl ? (
-                      <VideoCard youtubeUrl={session.youtubeUrl} title={session.title} />
-                    ) : (
-                      <div
-                        className="flex items-center justify-center text-white/20 text-sm"
-                        style={{ height: '180px', background: 'rgba(255,255,255,.03)' }}
-                      >
-                        Recording coming soon
-                      </div>
-                    )}
-                    <div className="p-5">
-                      <p className="text-[#9b6dff] text-xs mb-1">
-                        {new Date(session.sessionDate).toLocaleDateString('en-US', {
-                          month: 'long',
-                          day: 'numeric',
-                          year: 'numeric',
-                          timeZone: 'UTC',
-                        })}
-                      </p>
-                      <h3 className="font-semibold text-white mb-1">{session.title}</h3>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {past.length === 0 && (
-            <div className="text-center py-16 text-white/25">
-              <p>Past recordings will appear here after each session.</p>
               <a
-                href="https://www.youtube.com/@hy-sky"
+                href="https://www.youtube.com/watch?v=J9LcTsTjcwM&list=PL3P9ZgJ8pBRVpqyGejVMh4RO7VSQ5DbJn"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-4 text-[#9b6dff] hover:text-[#5d00f5] transition-colors text-sm"
+                className="monthly-secondary-action inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-bold text-white transition-all"
               >
-                Watch on YouTube @hy-sky →
+                Watch Past Sessions
               </a>
             </div>
-          )}
-
-          {/* CTA */}
-          <div className="text-center mt-16 pt-12" style={{ borderTop: '1px solid rgba(255,255,255,.08)' }}>
-            <p className="text-white/35 text-sm mb-4">Want to present at HySky Monthly?</p>
-            <a
-              href="mailto:admin@hysky.org"
-              className="text-[#5d00f5] hover:text-[#9b6dff] transition-colors text-sm font-medium"
-            >
-              Get in touch →
-            </a>
           </div>
+
         </main>
       </div>
     </PublicShell>
   )
 }
+
+export const metadata = { title: "HySky Monthly" }

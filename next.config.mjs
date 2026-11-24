@@ -3,8 +3,9 @@ const nextConfig = {
   serverExternalPackages: ['@electric-sql/pglite'],
   async redirects() {
     return [
-      { source: '/flying-hy', destination: 'https://www.hysky.org/flyinghy2026', permanent: false },
-      { source: '/events/flying-hy-2026', destination: 'https://www.hysky.org/flyinghy2026', permanent: false },
+      { source: '/flying-hy', destination: 'https://www.hysky.org/', permanent: false },
+      { source: '/events/flying-hy-2026', destination: 'https://www.hysky.org/', permanent: false },
+      { source: '/podcast', destination: 'https://www.hysky.org/pod', permanent: false },
     ]
   },
   images: {
