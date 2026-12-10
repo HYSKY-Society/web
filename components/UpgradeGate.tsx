@@ -110,8 +110,8 @@ export default function UpgradeGate({ feature }: { feature: string }) {
 
           <p className="text-white/20 text-xs mt-6">
             Questions?{' '}
-            <a href="mailto:admin@hysky.org" className="text-[#5d00f5]/60 hover:text-[#5d00f5] transition-colors">
-              admin@hysky.org
+            <a href="mailto:d@hy-sky.net" className="text-[#5d00f5]/60 hover:text-[#5d00f5] transition-colors">
+              d@hy-sky.net
             </a>
           </p>
         </div>

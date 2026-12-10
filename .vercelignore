@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*
+.vercel
+.private
+.local-data
+.local-data-archive
+.local-site
+*.pem
+*.tsbuildinfo

@@ -112,7 +112,8 @@ export default function AppSidebar({
         />
 
         <SidebarSection label="Discover" collapsed={collapsed} />
-        <SidebarItem href="/courses" icon="courses" label="Browse Courses" onClick={onClose} collapsed={collapsed} />
+        <SidebarItem href="/courses" icon="courses" label="Course Catalog" onClick={onClose} collapsed={collapsed} />
+        <SidebarItem href="/courses?view=mine" icon="graduation" label="My Courses" onClick={onClose} collapsed={collapsed} />
         <SidebarItem href="/events" icon="events" label="Events" onClick={onClose} collapsed={collapsed} />
         <SidebarItem href="/hysky-monthly" icon="video" label="HySky Monthly" onClick={onClose} collapsed={collapsed} />
 

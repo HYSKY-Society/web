@@ -35,10 +35,10 @@ export default function NotAuthorizedPage() {
         <p className="text-white/25 text-xs mt-8">
           Already paid?{' '}
           <a
-            href="mailto:admin@hysky.org"
+            href="mailto:d@hy-sky.net"
             className="text-[#5d00f5]/70 hover:text-[#5d00f5] transition-colors"
           >
-            Contact admin@hysky.org
+            Contact d@hy-sky.net
           </a>{' '}
           for access.
         </p>

@@ -81,12 +81,38 @@ export async function setUserTier(clerkId: string, tier: Tier) {
   await db.update(users).set({ tier }).where(eq(users.id, clerkId))
 }
 
-export async function setUserTierByEmail(email: string, tier: Tier) {
+/** Returns true when an existing account was updated. */
+export async function setUserTierByEmail(email: string, tier: Tier): Promise<boolean> {
   const updated = await db.update(users).set({ tier }).where(eq(users.email, email.toLowerCase().trim())).returning({ id: users.id })
   if (updated.length > 0) {
     const { notifyMembershipChanged } = await import('./membership-events')
     await Promise.all(updated.map((user) => notifyMembershipChanged(user.id)))
   }
+  return updated.length > 0
+}
+
+/**
+ * Holds a purchase for an email that has no account yet. ensureUser() applies
+ * it the first time someone signs in with that email.
+ */
+export async function addPendingPurchase(
+  email: string,
+  purchase: { tier?: Tier; courseSlug?: string; eventSlug?: string },
+) {
+  const normalizedEmail = email.toLowerCase().trim()
+  const existing = await db.query.pendingTiers.findFirst({ where: eq(pendingTiers.email, normalizedEmail) })
+  const courses = new Set<string>(existing ? JSON.parse(existing.courseSlugs) : [])
+  const events = new Set<string>(existing ? JSON.parse(existing.eventSlugs) : [])
+  if (purchase.courseSlug) courses.add(normalizeCourseSlug(purchase.courseSlug))
+  if (purchase.eventSlug) events.add(purchase.eventSlug)
+  const values = {
+    tier: purchase.tier ?? existing?.tier ?? 'free',
+    courseSlugs: JSON.stringify([...courses]),
+    eventSlugs: JSON.stringify([...events]),
+  }
+  await db.insert(pendingTiers)
+    .values({ email: normalizedEmail, ...values })
+    .onConflictDoUpdate({ target: pendingTiers.email, set: values })
 }
 
 // ── Course / Event access ─────────────────────────────────────────────────────

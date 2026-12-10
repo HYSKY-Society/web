@@ -1,28 +1,29 @@
 import { currentUser } from '@clerk/nextjs/server'
+import Link from 'next/link'
+import { notFound, redirect } from 'next/navigation'
 import { hasCourseAccess } from '@/lib/course-access'
 import { getCompletedLessonIds } from '@/lib/course-progress'
-import { H2_CERTIFICATION_COURSE_SLUG, h2CertificationLessons } from '@/lib/h2-certification-course'
+import { getCourse } from '@/lib/courses'
+import { getCourseContent } from '@/lib/course-content'
 import { SequentialCourse } from '@/components/SequentialCourse'
-import Link from 'next/link'
-import { redirect } from 'next/navigation'
 
-const accent = '#5d00f5'
-const accentLight = '#9b6dff'
+// One shared page for every HySky course's paid content.
+export default async function CourseContentPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const course = getCourse(slug)
+  const content = getCourseContent(slug)
+  if (!course || !content) notFound()
 
-export default async function CourseContentPage() {
   const user = await currentUser()
-  const hasAccess = user ? await hasCourseAccess(user.id, H2_CERTIFICATION_COURSE_SLUG) : false
+  const hasAccess = user ? await hasCourseAccess(user.id, slug) : false
+  if (!hasAccess) redirect(`/courses/${slug}`)
 
-  if (!hasAccess) redirect('/courses/h2-aircraft-certification')
-
-  const completedLessonIds = await getCompletedLessonIds(user!.id, H2_CERTIFICATION_COURSE_SLUG)
+  const completedLessonIds = await getCompletedLessonIds(user!.id, slug)
+  const accent = course.accent
 
   return (
     <div className="text-white max-w-4xl">
-      <Link
-        href="/courses"
-        className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-sm mb-8 transition-colors"
-      >
+      <Link href="/courses" className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-sm mb-8 transition-colors">
         ← Back to Courses
       </Link>
 
@@ -36,22 +37,24 @@ export default async function CourseContentPage() {
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-4"
             style={{ backgroundColor: `color-mix(in srgb, ${accent} 14.5098%, transparent)`, color: '#000' }}
           >
-            ✈️ Certification Course
+            {content.label}
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold mb-2">H2 Aircraft Certification Course</h1>
-          <p className="text-white/50 text-sm">8 lessons · 12 classroom hours · Certificate of Completion</p>
+          <h1 className="text-2xl sm:text-3xl font-bold mb-2">{course.title}</h1>
+          <p className="text-white/50 text-sm">{content.summary}</p>
         </div>
       </div>
 
       <SequentialCourse
-        courseSlug={H2_CERTIFICATION_COURSE_SLUG}
-        lessons={h2CertificationLessons}
+        courseSlug={slug}
+        lessons={content.lessons}
         initialCompletedLessonIds={completedLessonIds}
+        guidebook={content.guidebook}
+        theme={{ accent, accentHover: content.accentHover, complete: content.complete ?? course.accentLight }}
       />
 
       <div className="mt-8 rounded-2xl p-6 text-center border border-white/10 bg-white/5">
         <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Upon Completion</div>
-        <div className="text-white font-semibold text-sm">12 classroom hours · 1.2 CEU · 12 PDH · Certificate of Completion</div>
+        <div className="text-white font-semibold text-sm">{content.completion}</div>
       </div>
     </div>
   )

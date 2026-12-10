@@ -30,6 +30,8 @@ export type Course = {
   imageAlt?: string
   externalLink?: string
   buyLink: string
+  zeffyEmbedUrl?: string   // Zeffy checkout shown in the pop-up
+  zeffyMatch?: string[]    // words in the Zeffy purchase that identify this course (webhook)
   badge: string
   accent: string
   accentLight: string
@@ -54,6 +56,8 @@ export const courses: Course[] = [
     image: '/courses/h2-aircraft-certification.jpg',
     imageAlt: 'H2 Aircraft Certification online short course featuring a hydrogen electric aircraft',
     buyLink: 'https://www.zeffy.com/en-US/ticketing/h2-aircraft-certification-course',
+    zeffyEmbedUrl: 'https://www.zeffy.com/en-US/embed/ticketing/h2-aircraft-certification-course',
+    zeffyMatch: ['h2 aircraft', 'certification'],
     badge: '✈️ Certification',
     accent: '#5d00f5',
     accentLight: '#9b6dff',
@@ -202,6 +206,8 @@ This training is essential for aircraft developers, compliance leads, regulators
     image: '/courses/h2-safety-for-aviation.jpg',
     imageAlt: 'Hydrogen Safety for Aviation online short course with blue hydrogen-themed artwork',
     buyLink: 'https://www.zeffy.com/en-US/ticketing/h2-safety-for-aviation-course',
+    zeffyEmbedUrl: 'https://www.zeffy.com/en-US/embed/ticketing/h2-safety-for-aviation-course',
+    zeffyMatch: ['safety'],
     badge: '🛡️ Safety',
     accent: 'rgb(var(--accent-teal))',
     accentLight: 'rgb(var(--accent-soft))',
@@ -327,6 +333,8 @@ Students learn to assess and mitigate risks across LH₂, GH₂, fuel-cell syste
     image: '/courses/h2-aviation-policy-power.jpg',
     imageAlt: 'H2 Aviation Policy and Power online short course about making hydrogen aviation a federal priority',
     buyLink: 'https://www.zeffy.com/embed/ticketing/h2-aviation-policy-and-power',
+    zeffyEmbedUrl: 'https://www.zeffy.com/embed/ticketing/h2-aviation-policy-and-power',
+    zeffyMatch: ['policy'],
     badge: '🏛️ Policy',
     accent: '#2563eb',
     accentLight: '#60a5fa',
@@ -340,8 +348,8 @@ Students learn to assess and mitigate risks across LH₂, GH₂, fuel-cell syste
       'First comprehensive federal policy course for hydrogen aviation',
       'Certificate of Completion from HySky Society',
       '12 classroom hours / 1.2 CEU / 12 PDH',
-      'Delivered live via Zoom on HySky Connect',
-      'Sessions available on-demand within 1–2 days',
+      'Available on-demand — learn at your own pace',
+      'Six complete lecture recordings on HySky Connect',
       'Instructor available by email between sessions',
     ],
     overview: `Hydrogen aviation will not scale on engineering alone. It requires federal alignment, funding architecture, regulatory coordination, and bipartisan strategy.
@@ -380,28 +388,21 @@ Participants will gain clarity on the roles of NASA, FAA, DOE, DOT, DoD, and Con
     lectures: [
       {
         title: 'Lecture 1: What Is Public Policy? (And How It Actually Shapes Industries)',
-        videoUrl: 'https://youtu.be/8KiEev5aPCs',
       },
       {
         title: 'Lecture 2: Understanding Policy Gaps in Hydrogen Aviation',
-        videoUrl: 'https://youtu.be/dtKjB7VvKUc',
-        slidesUrl: 'https://drive.google.com/file/d/1wxuBI50wPi7MNFmEnkbgRtyj8v8YBeg5/view?usp=sharing',
       },
       {
         title: 'Lecture 3: VFS Case Study & FAA Case Study',
-        videoUrl: 'https://youtu.be/F9comieSTpU',
       },
       {
         title: 'Lecture 4: How and When to Engage with a Lobbying Firm',
-        videoUrl: 'https://youtu.be/mCLtuY71FTk',
       },
       {
         title: 'Lecture 5: Capstone Launch: Contacting Your Members',
-        videoUrl: 'https://youtu.be/MfxBoAFEkjA',
       },
       {
         title: 'Lecture 6: H2 Aviation Policy & Power',
-        videoUrl: 'https://youtu.be/5yxZ1MPhhuk',
       },
     ],
     readingMaterials: [

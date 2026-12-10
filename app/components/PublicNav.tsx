@@ -18,12 +18,6 @@ export default function PublicNav() {
         <Link href="/hysky-monthly" prefetch={false} className="hidden md:block text-sm text-white/50 hover:text-white transition-colors">
           HySky Monthly
         </Link>
-        <Link href="/sponsors" prefetch={false} className="hidden md:block text-sm text-white/50 hover:text-white transition-colors">
-          Sponsors
-        </Link>
-        <Link href="/donate" prefetch={false} className="hidden md:block text-sm text-white/50 hover:text-white transition-colors">
-          Donate
-        </Link>
         <Link
           href="/sign-up"
           prefetch={false}

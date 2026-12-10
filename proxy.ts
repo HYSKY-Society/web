@@ -8,8 +8,6 @@ const clerkFreePublicPaths = new Set([
   '/events',
   '/hysky-monthly',
   '/podcast',
-  '/sponsors',
-  '/donate',
 ])
 
 const isPublicRoute = createRouteMatcher([
@@ -18,7 +16,6 @@ const isPublicRoute = createRouteMatcher([
   '/sign-in(.*)',
   '/sign-up(.*)',
   '/not-authorized',
-  '/donate',
   '/courses',
   '/events(.*)',
   '/hysky-monthly',
@@ -26,7 +23,6 @@ const isPublicRoute = createRouteMatcher([
   '/robots.txt',
   '/sitemap.xml',
   '/flying-hy(.*)',
-  '/sponsors',
   '/invoice(.*)',
   '/api/webhooks(.*)',
   '/api/oembed',

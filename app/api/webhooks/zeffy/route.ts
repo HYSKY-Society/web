@@ -1,25 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-import { setUserTierByEmail, getUserByEmail, addCoursePurchase, addEventPurchase } from '@/lib/members'
+import { setUserTierByEmail, getUserByEmail, addCoursePurchase, addEventPurchase, addPendingPurchase } from '@/lib/members'
 import type { Tier } from '@/lib/members'
 import { grantNewsSubscriptionByEmail } from '@/lib/news'
+import { courses } from '@/lib/courses'
 
 // Zeffy webhook payload: PaymentCompletedEvent
 // { type: "payment.completed", data: { description, campaign_type, items[], buyer: { email } } }
 // Zeffy does not currently document a webhook signature, so the endpoint uses
 // a long, secret query parameter and fails closed when it is not configured.
 
+// Each course lists the words that identify its Zeffy purchase in lib/courses.ts (zeffyMatch).
 function identifyCourseSlug(purchaseText: string): string | null {
-  if (purchaseText.includes('h2 aircraft') || purchaseText.includes('certification')) {
-    return 'h2-aircraft-certification'
-  }
-  if (purchaseText.includes('safety')) {
-    return 'h2-safety-for-aviation'
-  }
-  if (purchaseText.includes('policy')) {
-    return 'h2-aviation-policy'
-  }
-  return null
+  const course = courses.find((c) => c.zeffyMatch?.some((word) => purchaseText.includes(word)))
+  return course?.slug ?? null
 }
 
 export async function POST(req: NextRequest) {
@@ -71,16 +65,9 @@ export async function POST(req: NextRequest) {
   const purchaseText = `${description} ${itemText}`
   const courseSlug = identifyCourseSlug(purchaseText)
 
-  // A course can only be purchased for an existing HySky account. Zeffy must
-  // use the same email address as Clerk/Connect, otherwise no access is granted.
+  // Buyers may pay before creating an account. Purchases for an email with no
+  // account are held as pending and applied when that email first signs in.
   const courseBuyer = courseSlug ? await getUserByEmail(email) : null
-  if (courseSlug && !courseBuyer) {
-    console.error(`[zeffy-webhook] Course purchase has no matching HySky account: ${email}`)
-    return NextResponse.json(
-      { error: 'No HySky account matches the checkout email' },
-      { status: 409 },
-    )
-  }
 
   // Route the successful purchase.
   const isNewsPurchase =
@@ -97,23 +84,35 @@ export async function POST(req: NextRequest) {
     await grantNewsSubscriptionByEmail(email, newsTier, paidAt)
     console.log(`[zeffy-webhook] News: granted ${email} ${newsTier} access`)
 
-  } else if (description.includes('membership')) {
+  } else if (description.includes('membership') || purchaseText.includes('vip hysky connect')) {
     let tier: Tier = 'member_courses'
-    if (firstItemDesc.includes('full') || firstItemDesc.includes('visibility') || firstItemDesc.includes('sponsor')) {
+    // Every tier in the "VIP HySky Connect" campaign is a VIP membership, so it
+    // does not depend on benefit wording that may change on Zeffy.
+    if (purchaseText.includes('vip hysky connect') || firstItemDesc.includes('full') || firstItemDesc.includes('visibility') || firstItemDesc.includes('sponsor')) {
       tier = 'member_full'
     } else if (firstItemDesc.includes('event')) {
       tier = 'member_courses_events'
     }
-    await setUserTierByEmail(email, tier)
-    console.log(`[zeffy-webhook] Membership: upgraded ${email} to ${tier}`)
+    if (await setUserTierByEmail(email, tier)) {
+      console.log(`[zeffy-webhook] Membership: upgraded ${email} to ${tier}`)
+    } else {
+      await addPendingPurchase(email, { tier })
+      console.log(`[zeffy-webhook] Membership: no account yet, ${email} pending ${tier}`)
+    }
 
-  } else if (courseSlug && courseBuyer) {
-    await addCoursePurchase(courseBuyer.id, courseSlug)
-    console.log(`[zeffy-webhook] Course: granted ${email} access to ${courseSlug}`)
+  } else if (courseSlug) {
+    if (courseBuyer) {
+      await addCoursePurchase(courseBuyer.id, courseSlug)
+      console.log(`[zeffy-webhook] Course: granted ${email} access to ${courseSlug}`)
+    } else {
+      await addPendingPurchase(email, { courseSlug })
+      console.log(`[zeffy-webhook] Course: no account yet, ${email} pending ${courseSlug}`)
+    }
 
   } else if (purchaseText.includes('flying hy') || purchaseText.includes('flying-hy')) {
     const user = await getUserByEmail(email)
     if (user) await addEventPurchase(user.id, 'flying-hy-2026')
+    else await addPendingPurchase(email, { eventSlug: 'flying-hy-2026' })
 
   } else {
     console.warn('[zeffy-webhook] Unknown campaign:', purchaseText)

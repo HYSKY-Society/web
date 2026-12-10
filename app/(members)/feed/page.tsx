@@ -444,12 +444,6 @@ export default async function FeedPage() {
       date: event.date,
       href: event.slug === 'flying-hy-2026' ? FLYING_HY_WIX_URL : `/events/${event.slug}`,
     })),
-    {
-      key: 'aiaa-saf-course-2026-10-20',
-      label: 'Advanced Sustainable Aviation Fuels and Aircraft Design',
-      date: '2026-10-20T17:00:00Z',
-      href: '/courses/advanced-sustainable-aviation-fuels-and-aircraft-design',
-    },
     ...upcomingSessions.map((session) => ({
         key: `monthly-${session.id}`,
         label: session.title,

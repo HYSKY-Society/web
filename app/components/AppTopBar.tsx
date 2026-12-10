@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import ThemeToggle from './ThemeToggle'
 import NotificationBell from './NotificationBell'
-import FlyingHyTicketButton from './FlyingHyTicketButton'
 
 function SidebarArrow({ expanded }: { expanded: boolean }) {
   return (
@@ -76,7 +75,6 @@ export default function AppTopBar({
 
       {/* Right side: theme toggle + optional auth buttons */}
       <div className="flex items-center gap-1 ml-auto">
-        <FlyingHyTicketButton />
         {myId && <NotificationBell myId={myId} canOpenDirectMessages={canOpenDirectMessages} />}
         <ThemeToggle />
         {!isLoggedIn && (

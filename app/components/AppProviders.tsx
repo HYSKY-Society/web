@@ -10,8 +10,6 @@ const clerkFreePaths = new Set([
   '/events',
   '/hysky-monthly',
   '/podcast', // Retired route: render the 404 page without Clerk.
-  '/sponsors',
-  '/donate',
 ])
 
 export default function AppProviders({

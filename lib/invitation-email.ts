@@ -31,7 +31,7 @@ export async function sendInvitationEmail({
   const { error } = await resend.emails.send({
     from: FROM_EMAIL,
     to,
-    replyTo: 'admin@hysky.org',
+    replyTo: 'd@hy-sky.net',
     subject: `${inviterName} invited you to join HySky Connect`,
     text: `${inviterName} invited you to join HySky Connect. Create your account: ${invitationUrl}`,
     html: `

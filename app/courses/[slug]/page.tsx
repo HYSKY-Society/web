@@ -5,12 +5,6 @@ import { EnrollButton } from '@/components/EnrollButton'
 import { ZEFFY } from '@/lib/zeffy'
 import PublicShell from '@/app/components/PublicShell'
 
-const COURSE_EMBED_URLS: Record<string, string> = {
-  'h2-aircraft-certification': ZEFFY.h2Certification,
-  'h2-safety-for-aviation':    ZEFFY.h2Safety,
-  'h2-aviation-policy':        ZEFFY.h2Policy,
-}
-
 export function generateStaticParams() {
   return courses.map((course) => ({ slug: course.slug }))
 }
@@ -25,7 +19,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const accent = course.accent
   const accentLight = course.accentLight
   const badgeLabel = course.badge
-  const embedUrl = COURSE_EMBED_URLS[course.slug] ?? ZEFFY.membership
+  const embedUrl = course.zeffyEmbedUrl ?? ZEFFY.membership
   return (
     <PublicShell>
     <div className="text-white max-w-4xl px-4 sm:px-6 lg:px-8 py-8">

@@ -31,7 +31,7 @@ export async function sendDirectMessageEmail({
   const { error } = await resend.emails.send({
     from: FROM_EMAIL,
     to,
-    replyTo: 'admin@hysky.org',
+    replyTo: 'd@hy-sky.net',
     subject,
     text: `${senderName} sent you a private message on HySky Connect. Open your messages: ${MESSAGE_URL}`,
     html: `

@@ -6,6 +6,9 @@ const nextConfig = {
       { source: '/flying-hy', destination: 'https://www.hysky.org/', permanent: false },
       { source: '/events/flying-hy-2026', destination: 'https://www.hysky.org/', permanent: false },
       { source: '/podcast', destination: 'https://www.hysky.org/pod', permanent: false },
+      { source: '/sponsors', destination: '/', permanent: false },
+      { source: '/donate', destination: 'https://www.hysky.org', permanent: false },
+      { source: '/calendar', destination: '/feed', permanent: false },
     ]
   },
   images: {

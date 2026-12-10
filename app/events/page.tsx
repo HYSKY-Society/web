@@ -1,9 +1,7 @@
-import Image from 'next/image'
 import { EventRegisterButton } from '@/components/EventRegisterButton'
 import { ZEFFY } from '@/lib/zeffy'
 import PublicShell from '@/app/components/PublicShell'
 import SidebarIcon from '@/app/components/SidebarIcon'
-import { FLYING_HY_WIX_URL } from '@/lib/flying-hy-url'
 
 const WEBINAR_LINK = 'https://us06web.zoom.us/meeting/register/tZUtd-GpqzojGdXo6wK6DVPDD55IQyYJvL1e#/registration'
 
@@ -13,132 +11,6 @@ export default function EventsPage() {
       <div className="text-white max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold mb-1.5">Events</h1>
-        </div>
-
-        {/* Flying HY 2026 — Featured */}
-        <div
-          className="event-showcase-card flying-hy-featured-card group relative mb-8 cursor-pointer overflow-hidden rounded-3xl p-8 sm:p-10"
-        >
-          <a
-            href={FLYING_HY_WIX_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View FLYING HY 2026 conference details"
-            className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5d00f5] focus-visible:ring-offset-2"
-          />
-          <div className="pointer-events-none relative z-20">
-            <div className="event-category-badge event-showcase-badge flying-hy-featured-badge inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-5 bg-[#5d00f5]/25 text-[#9b6dff]">
-              <SidebarIcon name="plane" className="h-4 w-4" /> Featured Event
-            </div>
-            <h2
-              className="flying-hy-display mb-2 uppercase leading-[.86] tracking-[-2px]"
-              style={{ fontSize: 'clamp(2.5rem, 6vw, 4.8rem)' }}
-            >
-              <span className="flying-hy-title-flying">FLYING</span><br />
-              <span style={{ color: '#5d00f5' }}>HY</span>{' '}
-              <span className="flying-hy-title-year">2026</span>
-            </h2>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[2.5px] text-[var(--text-primary)] sm:text-sm">
-              The 4th Annual Global Symposium
-            </p>
-            <div className="flex flex-wrap gap-4 text-[var(--text-primary)] text-sm mb-6">
-              <span className="inline-flex items-center gap-2"><SidebarIcon name="events" className="h-4 w-4" /> November 4, 2026</span>
-              <span className="inline-flex items-center gap-2"><SidebarIcon name="clock" className="h-4 w-4" /> 8:00 AM – 6:05 PM CT</span>
-              <span className="inline-flex items-center gap-2"><SidebarIcon name="monitor" className="h-4 w-4" /> Zoom (Virtual)</span>
-            </div>
-            <p className="text-[var(--text-primary)] text-base leading-relaxed mb-6 max-w-2xl">
-              A one-day virtual summit charting the path to <strong>hydrogen &amp; battery-electric</strong> aviation.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={FLYING_HY_WIX_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-teal-glow pointer-events-auto relative z-20 inline-flex items-center gap-2 text-white font-bold px-8 py-3 rounded-xl text-sm"
-              >
-                Reserve Your Seat →
-              </a>
-              <a
-                href={FLYING_HY_WIX_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="event-secondary-action flying-hy-featured-details pointer-events-auto relative z-20 inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-xl text-sm border transition-colors"
-              >
-                View Details →
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Speed Networking */}
-        <div className="event-showcase-card group relative overflow-hidden rounded-3xl p-8 sm:p-10 mb-8">
-          <div className="flex items-start justify-between flex-wrap gap-4">
-            <div>
-              <div className="event-category-badge event-showcase-badge inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-3 bg-[#5d00f5]/20 text-[#9b6dff]">
-                <SidebarIcon name="handshake" className="h-4 w-4" /> Weekly
-              </div>
-              <h2 className="text-xl font-bold mb-1">Speed Networking</h2>
-              <p className="text-white/45 text-sm leading-relaxed max-w-xl mb-3">
-                Connect with fellow HySky members every week in a fast-paced networking session.
-              </p>
-              <div className="flex flex-wrap gap-4 text-white/45 text-sm">
-                <span className="inline-flex items-center gap-2"><SidebarIcon name="events" className="h-4 w-4" /> Every Wednesday</span>
-                <span className="inline-flex items-center gap-2"><SidebarIcon name="clock" className="h-4 w-4" /> 9:00 – 9:45 AM CT</span>
-                <span className="inline-flex items-center gap-2"><SidebarIcon name="monitor" className="h-4 w-4" /> Zoom</span>
-              </div>
-            </div>
-            <EventRegisterButton
-              label="Upgrade"
-              options={[{ label: 'VIP Membership', icon: '👥', embedUrl: ZEFFY.membership }]}
-              title="Upgrade to HySky VIP"
-              className="btn-teal-glow shrink-0 inline-flex items-center gap-2 text-sm font-bold px-6 py-3 rounded-xl text-white transition-colors cursor-pointer"
-              style={{ color: '#fff' }}
-            />
-          </div>
-        </div>
-
-        {/* AIAA + HySky Sustainable Aviation Course */}
-        <div className="event-showcase-card group relative overflow-hidden rounded-3xl p-8 sm:p-10 mb-8">
-          <a
-            href="https://aiaa.org/courses/advanced-sustainable-aviation-fuels-and-aircraft-design/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block mb-6 overflow-hidden rounded-xl bg-black"
-          >
-            <Image
-              src="/courses/saf-aircraft-design-course.jpg"
-              alt="AIAA and HySky Advanced Sustainable Aviation Fuels and Aircraft Design online short course"
-              width={1600}
-              height={900}
-              className="w-full h-auto"
-            />
-          </a>
-          <div className="flex items-start justify-between flex-wrap gap-4">
-            <div>
-              <div className="event-category-badge event-showcase-badge inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-3 bg-accent-teal/15 text-accent-teal">
-                <SidebarIcon name="graduation" className="h-4 w-4" /> AIAA + HySky Online Course
-              </div>
-              <h2 className="text-xl font-bold mb-1">Advanced Sustainable Aviation Fuels and Aircraft Design</h2>
-              <p className="text-white/45 text-sm leading-relaxed max-w-xl mb-3">
-                A five-week joint AIAA and HySky Society course covering sustainable aviation fuels, hydrogen, hybrid-electric aircraft design, certification, safety, and airport infrastructure.
-              </p>
-              <div className="flex flex-wrap gap-4 text-white/45 text-sm">
-                <span className="inline-flex items-center gap-2"><SidebarIcon name="events" className="h-4 w-4" /> October 20 – November 20, 2026</span>
-                <span className="inline-flex items-center gap-2"><SidebarIcon name="clock" className="h-4 w-4" /> 11 live sessions, mostly Tuesdays &amp; Thursdays, 12:00 – 2:00 PM CT</span>
-                <span className="inline-flex items-center gap-2"><SidebarIcon name="monitor" className="h-4 w-4" /> Online</span>
-              </div>
-            </div>
-            <div className="shrink-0 flex flex-col sm:flex-row gap-2">
-              <a
-                href="https://aiaa.org/courses/advanced-sustainable-aviation-fuels-and-aircraft-design/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="event-secondary-action inline-flex items-center justify-center gap-2 text-sm font-semibold px-6 py-3 rounded-xl border transition-colors"
-              >
-                View Course &amp; Register →
-              </a>
-            </div>
-          </div>
         </div>
 
         {/* HySky Monthly Webinar Series */}

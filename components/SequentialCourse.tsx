@@ -174,7 +174,7 @@ export function SequentialCourse({
       const result = await completeCourseLesson(courseSlug, lessonId)
       setCompleted(new Set(result.completedLessonIds))
     } catch {
-      setError('We could not save your progress. Please replay the end of the video and try again.')
+      setError('We could not save your progress, but all lessons stay open.')
     } finally {
       setSavingLessonId(null)
     }
@@ -235,7 +235,7 @@ export function SequentialCourse({
           />
         </div>
         <p className="mt-3 text-xs text-white/45">
-          Finish each video to unlock the next lesson and any available materials.
+          All lessons are open. Watch each video to the end to mark it complete.
         </p>
       </div>
 
@@ -248,7 +248,6 @@ export function SequentialCourse({
       <div className="space-y-5">
         {lessons.map((lesson, index) => {
           const isCompleted = completed.has(lesson.id)
-          const isUnlocked = index === 0 || lessons.slice(0, index).every((item) => completed.has(item.id))
           const isSaving = savingLessonId === lesson.id
           const nextLesson = lessons[index + 1]
           const previousLesson = lessons[index - 1]
@@ -257,33 +256,25 @@ export function SequentialCourse({
             <section
               id={`lesson-${lesson.id}`}
               key={lesson.id}
-              className={`scroll-mt-20 overflow-hidden rounded-2xl border transition-colors ${
-                isUnlocked ? 'border-white/10 bg-white/5' : 'border-white/7 bg-white/[0.025]'
-              }`}
+              className="scroll-mt-20 overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition-colors"
             >
               <div className="flex items-center gap-4 p-6 pb-4">
                 <div
                   className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 text-xs font-bold"
                   style={{
-                    backgroundColor: isCompleted
-                      ? completeColor
-                      : isUnlocked
-                        ? accentColor
-                        : 'rgba(255,255,255,0.08)',
-                    color: isCompleted ? '#000' : isUnlocked ? '#fff' : 'rgba(255,255,255,0.35)',
+                    backgroundColor: isCompleted ? completeColor : accentColor,
+                    color: isCompleted ? '#000' : '#fff',
                   }}
                 >
                   {isCompleted ? '✓' : lesson.id}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className={`text-sm font-semibold leading-snug ${isUnlocked ? 'text-white' : 'text-white/35'}`}>
+                  <h2 className="text-sm font-semibold leading-snug text-white">
                     {lesson.title}
                   </h2>
                   {!isCompleted && (
                     <p className="mt-1 text-xs text-white/40">
-                      {isUnlocked
-                        ? isSaving ? 'Saving your progress…' : 'Watch to the end to complete this lesson'
-                        : 'Locked — complete the previous lesson first'}
+                      {isSaving ? 'Saving your progress…' : 'Watch to the end to mark this lesson complete'}
                     </p>
                   )}
                 </div>
@@ -292,13 +283,10 @@ export function SequentialCourse({
                     style={{ borderColor: completeColor, backgroundColor: `color-mix(in srgb, ${completeColor} 13.3333%, transparent)`, color: '#000' }}>
                     ✓ Complete
                   </span>
-                ) : !isUnlocked ? (
-                  <span aria-hidden="true" className="text-xl opacity-50">🔒</span>
                 ) : null}
               </div>
 
-              {isUnlocked && (
-                <>
+              <>
                   <div className="mx-6 mb-4 aspect-video overflow-hidden rounded-xl bg-black">
                     <CourseVideo
                       lesson={lesson}
@@ -330,7 +318,7 @@ export function SequentialCourse({
                           ← Previous
                         </button>
                       )}
-                      {nextLesson && isCompleted && (
+                      {nextLesson && (
                         <button
                           type="button"
                           onClick={() => goToLesson(nextLesson.id)}
@@ -344,8 +332,7 @@ export function SequentialCourse({
                       )}
                     </div>
                   </div>
-                </>
-              )}
+              </>
             </section>
           )
         })}

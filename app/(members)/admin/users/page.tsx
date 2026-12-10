@@ -3,8 +3,11 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { db } from '@/lib/db'
 import { users, coursePurchases } from '@/lib/schema'
-import { eq, and } from 'drizzle-orm'
+import { eq, and, inArray } from 'drizzle-orm'
 import { addCoursePurchase } from '@/lib/members'
+import { normalizeCourseSlug, getCourseSlugVariants } from '@/lib/course-slugs'
+import { courses } from '@/lib/courses'
+import { courseContent } from '@/lib/course-content'
 import { revalidatePath } from 'next/cache'
 import { getAdminEmails, ADMIN_NAV } from '@/lib/admin'
 import MakeVipButton from './MakeVipButton'
@@ -13,11 +16,10 @@ import InviteUserButton from './InviteUserButton'
 import ZohoImportButton from './ZohoImportButton'
 import { notifyMembershipChanged } from '@/lib/membership-events'
 
-const COURSES = [
-  { slug: 'h2-aircraft-certification', label: 'Certification' },
-  { slug: 'h2-safety-for-aviation',    label: 'Safety' },
-  { slug: 'h2-aviation-policy',        label: 'Policy' },
-]
+// Every HySky course with paid content (badge minus its emoji, e.g. 'Safety').
+const COURSES = courses
+  .filter((c) => courseContent[c.slug])
+  .map((c) => ({ slug: c.slug, label: c.badge.replace(/^\S+\s+/, '') }))
 
 async function getCurrentEmail() {
   const user = await currentUser()
@@ -64,7 +66,7 @@ async function revokeCourse(formData: FormData) {
   const courseSlug = formData.get('courseSlug') as string
   if (userId && courseSlug) {
     await db.delete(coursePurchases).where(
-      and(eq(coursePurchases.userId, userId), eq(coursePurchases.courseSlug, courseSlug))
+      and(eq(coursePurchases.userId, userId), inArray(coursePurchases.courseSlug, getCourseSlugVariants(courseSlug)))
     )
     revalidatePath('/admin/users')
   }
@@ -93,7 +95,8 @@ export default async function AdminUsersPage({
   const purchasesByUser: Record<string, string[]> = {}
   for (const p of allPurchases) {
     if (!purchasesByUser[p.userId]) purchasesByUser[p.userId] = []
-    purchasesByUser[p.userId].push(p.courseSlug)
+    // Older purchases use alias slugs; normalize so the admin view matches real access.
+    purchasesByUser[p.userId].push(normalizeCourseSlug(p.courseSlug))
   }
 
   const visibleUsers = query
