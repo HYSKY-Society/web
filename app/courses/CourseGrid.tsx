@@ -19,7 +19,7 @@ export default function CourseGrid({ allCourses }: { allCourses: Course[] }) {
   useEffect(() => { setSignedIn(hasClerkSession()) }, [])
   useEffect(() => {
     if (!mine || owned) return
-    fetch('/api/me/access?courses', { cache: 'no-store' })
+    fetch('/api/me/access?courses=1', { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : { courseSlugs: [] }))
       .then(d => setOwned(d.courseSlugs ?? []))
       .catch(() => setOwned([]))

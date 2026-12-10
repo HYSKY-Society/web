@@ -44,7 +44,7 @@ export function EnrollButton({
   const checkMember = async () => {
     setMember({ status: 'checking' })
     try {
-      const res = await fetch('/api/me/access?perks', { cache: 'no-store' })
+      const res = await fetch('/api/me/access?perks=1', { cache: 'no-store' })
       if (res.status === 401) return setMember({ status: 'login' })
       const data = await res.json() as { canUseVipCommunity?: boolean; memberCourseCode?: string }
       setMember(data.canUseVipCommunity ? { status: 'vip', code: data.memberCourseCode || undefined } : { status: 'not-vip' })

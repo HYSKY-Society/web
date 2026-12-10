@@ -13,7 +13,6 @@ import { getAdminEmails, ADMIN_NAV } from '@/lib/admin'
 import MakeVipButton from './MakeVipButton'
 import UserSearch from './UserSearch'
 import InviteUserButton from './InviteUserButton'
-import ZohoImportButton from './ZohoImportButton'
 import { notifyMembershipChanged } from '@/lib/membership-events'
 
 // Every HySky course with paid content (badge minus its emoji, e.g. 'Safety').
@@ -131,7 +130,6 @@ export default async function AdminUsersPage({
           <p className="mt-0.5 text-xs text-white/40">Invite someone to create a HySky Connect account.</p>
         </div>
         <div className="flex flex-wrap items-start justify-end gap-3">
-          <ZohoImportButton />
           <InviteUserButton />
         </div>
       </div>
