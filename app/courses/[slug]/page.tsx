@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { EnrollButton } from '@/components/EnrollButton'
 import { CourseAdsMeasurement } from '@/components/CourseAdsMeasurement'
+import { H2_CERTIFICATION_COURSE_SLUG } from '@/lib/h2-certification-course'
 import { H2_SAFETY_COURSE_SLUG } from '@/lib/h2-safety-course'
 import { ZEFFY } from '@/lib/zeffy'
 import PublicShell from '@/app/components/PublicShell'
@@ -29,7 +30,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         ← Back to Courses
       </Link>
 
-      {slug === H2_SAFETY_COURSE_SLUG && <CourseAdsMeasurement />}
+      {(slug === H2_SAFETY_COURSE_SLUG || slug === H2_CERTIFICATION_COURSE_SLUG) && <CourseAdsMeasurement />}
 
       {/* Hero */}
       <div className="relative overflow-hidden rounded-3xl bg-white/5 border border-white/10 p-8 sm:p-12 mb-6">
