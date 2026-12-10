@@ -20,7 +20,7 @@ let sessionPreference: string | null = null
 
 function readPreference() {
   try {
-    return sessionPreference ?? window.localStorage.getItem(preferenceKey)
+    return window.localStorage.getItem(preferenceKey) ?? sessionPreference
   } catch {
     return sessionPreference
   }
@@ -32,11 +32,11 @@ function serverPreference() {
 
 function savePreference(allow: boolean) {
   const preference = allow ? 'allowed' : 'declined'
-  sessionPreference = preference
   try {
     window.localStorage.setItem(preferenceKey, preference)
+    sessionPreference = null
   } catch {
-    // The setting still applies to this visit when browser storage is unavailable.
+    sessionPreference = preference
   }
 
   const adsWindow = window as Window & { gtag?: (...args: unknown[]) => void }
@@ -80,11 +80,12 @@ export function CourseAdsMeasurement() {
               window.dataLayer = window.dataLayer || [];
               window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
               window.gtag('consent', 'default', {
-                ad_storage: 'granted',
-                ad_user_data: 'granted',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
                 ad_personalization: 'denied',
                 analytics_storage: 'denied'
               });
+              window.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
               window.gtag('js', new Date());
               window.gtag('config', '${tagId}', {
                 cookie_domain: 'auto',
