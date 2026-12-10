@@ -2,6 +2,8 @@ import { courses, getCourse } from '@/lib/courses'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { EnrollButton } from '@/components/EnrollButton'
+import { CourseAdsMeasurement } from '@/components/CourseAdsMeasurement'
+import { H2_SAFETY_COURSE_SLUG } from '@/lib/h2-safety-course'
 import { ZEFFY } from '@/lib/zeffy'
 import PublicShell from '@/app/components/PublicShell'
 
@@ -32,6 +34,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <Link href="/courses" className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-sm mb-8 transition-colors">
         ← Back to Courses
       </Link>
+
+      {slug === H2_SAFETY_COURSE_SLUG && <CourseAdsMeasurement />}
 
       {/* Hero */}
       <div className="relative overflow-hidden rounded-3xl bg-white/5 border border-white/10 p-8 sm:p-12 mb-6">
