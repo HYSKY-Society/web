@@ -32,7 +32,7 @@ export default function PublicSidebar({
                 onClick={onClose}
                 {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className={`flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-sm transition-colors ${
-                  active ? 'bg-[#5d00f5]/20 text-white' : 'text-white/55 hover:text-white hover:bg-white/6'
+                  active ? 'bg-[#6b4fd8]/20 text-white' : 'text-white/55 hover:text-white hover:bg-white/6'
                 }`}
               >
                 <SidebarIcon name={icon} />
@@ -55,7 +55,7 @@ export default function PublicSidebar({
           href="/feed"
           prefetch={false}
           onClick={onClose}
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-sm text-[#9b6dff] hover:text-white hover:bg-white/6 transition-colors"
+          className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-sm text-[#a99bf0] hover:text-white hover:bg-white/6 transition-colors"
         >
           <SidebarIcon name="feed" />
           <span className="truncate">Start Connecting</span>
@@ -67,7 +67,7 @@ export default function PublicSidebar({
           <Link
             href="/feed"
             prefetch={false}
-            className="flex items-center justify-center gap-2 w-full text-sm font-bold py-2.5 px-4 rounded-lg bg-[#5d00f5] hover:bg-[#7b33ff] transition-colors"
+            className="flex items-center justify-center gap-2 w-full text-sm font-bold py-2.5 px-4 rounded-lg bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors"
               style={{ color: '#fff' }}
           >
             Start Connecting →
@@ -77,7 +77,7 @@ export default function PublicSidebar({
             <Link href="/sign-in" prefetch={false} className="block w-full text-center text-sm font-semibold py-2 px-4 rounded-lg border border-white/15 text-white/70 hover:text-white hover:border-white/30 transition-colors">
               Log In
             </Link>
-            <Link href="/sign-up" prefetch={false} className="block w-full text-center text-sm font-bold py-2 px-4 rounded-lg bg-[#5d00f5] hover:bg-[#7b33ff] transition-colors" style={{ color: '#fff' }}>
+            <Link href="/sign-up" prefetch={false} className="block w-full text-center text-sm font-bold py-2 px-4 rounded-lg bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors" style={{ color: '#fff' }}>
               Join Free
             </Link>
           </div>

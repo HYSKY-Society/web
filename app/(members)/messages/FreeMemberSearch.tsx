@@ -41,7 +41,7 @@ export default function FreeMemberSearch() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search members…"
-          className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#5d00f5]/55"
+          className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#6b4fd8]/55"
         />
       </label>
 
@@ -60,11 +60,11 @@ export default function FreeMemberSearch() {
                   type="button"
                   onClick={() => setUpgradeOpen(true)}
                   aria-label={`Message ${name} — VIP upgrade required`}
-                  className="flex w-full items-center gap-3 rounded-xl border border-white/8 px-3 py-3 text-left transition-colors hover:border-[#5d00f5]/35 hover:bg-white/5"
+                  className="flex w-full items-center gap-3 rounded-xl border border-white/8 px-3 py-3 text-left transition-colors hover:border-[#6b4fd8]/35 hover:bg-white/5"
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#5d00f5]/20 bg-cover bg-center text-xs font-bold text-[#9b6dff]"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#6b4fd8]/20 bg-cover bg-center text-xs font-bold text-[#a99bf0]"
                     style={member.avatarUrl ? { backgroundImage: `url("${member.avatarUrl}")` } : undefined}
                   >
                     {member.avatarUrl ? null : initials(name)}

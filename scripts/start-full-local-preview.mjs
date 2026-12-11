@@ -35,12 +35,10 @@ export default {
   },
 }
 `)
-// Use a local font fallback instead of downloading a font on first render.
+// Add the local-preview banner (brand fonts load from Google Fonts).
 const layout = await readFile(path.join(target, 'app/layout.tsx'), 'utf8')
 await writeFile(path.join(target, 'app/layout.tsx'), layout
-  .replace("import { Space_Grotesk } from 'next/font/google'", '')
-  .replace("const spaceGrotesk = Space_Grotesk({ subsets: ['latin'] })", "const spaceGrotesk = { className: '', style: { fontFamily: 'Arial, sans-serif' } }")
-  .replace('<body className={spaceGrotesk.className}>', '<body className={spaceGrotesk.className}><div style={{position:"fixed",bottom:0,left:0,right:0,zIndex:9999,background:"#312600",color:"#ffe799",padding:"6px 12px",fontSize:12,textAlign:"center"}}>LOCAL PREVIEW · Mock Clerk + local database · No live accounts or payments</div>'))
+  .replace('<body className={publicSans.className}>', '<body className={publicSans.className}><div style={{position:"fixed",bottom:0,left:0,right:0,zIndex:9999,background:"#312600",color:"#ffe799",padding:"6px 12px",fontSize:12,textAlign:"center"}}>LOCAL PREVIEW · Mock Clerk + local database · No live accounts or payments</div>'))
 await writeFile(path.join(target, 'lib/pusher-client.ts'), "export function getPusher(): never { throw new Error('Realtime disabled in local preview') }\n")
 await writeFile(path.join(target, 'lib/pusher.ts'), `
 export const pusherServer = { trigger: async () => {}, authorizeChannel: () => ({}) }

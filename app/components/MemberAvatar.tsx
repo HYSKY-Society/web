@@ -26,7 +26,7 @@ export default function MemberAvatar({
   className?: string
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
-  const colors = ['bg-[#5d00f5]', 'bg-accent-cyan', 'bg-amber-500', 'bg-emerald-500', 'bg-rose-500']
+  const colors = ['bg-[#6b4fd8]', 'bg-[#5a3fb0]', 'bg-[#453b5f]', 'bg-[#2a2540]']
   const colorIndex = (name ?? '?').charCodeAt(0) % colors.length
   const showImage = Boolean(url && url !== failedUrl)
 

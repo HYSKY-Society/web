@@ -15,7 +15,7 @@ function Avatar({ name, url, size = 36 }: { name: string; url: string | null; si
   return (
     <div
       className="rounded-full overflow-hidden flex items-center justify-center shrink-0 font-bold text-white select-none text-xs"
-      style={{ width: size, height: size, background: url ? undefined : '#5d00f530', border: '1px solid #5d00f540' }}
+      style={{ width: size, height: size, background: url ? undefined : '#6b4fd830', border: '1px solid #6b4fd840' }}
     >
       {url ? <img src={url} alt={name} className="w-full h-full object-cover" /> : initials}
     </div>
@@ -93,7 +93,7 @@ export default function DMChatClient({
             <div key={msg.id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
               <div
                 className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                  isMine ? 'bg-[#5d00f5] text-white rounded-br-sm' : 'bg-white/8 text-white/85 rounded-bl-sm'
+                  isMine ? 'bg-[#6b4fd8] text-white rounded-br-sm' : 'bg-white/8 text-white/85 rounded-bl-sm'
                 }`}
               >
                 {msg.content}
@@ -123,7 +123,7 @@ export default function DMChatClient({
             onClick={send}
             disabled={!input.trim() || sending}
             className="w-8 h-8 rounded-lg flex items-center justify-center transition-all disabled:opacity-30"
-            style={{ background: input.trim() ? '#5d00f5' : 'rgba(255,255,255,.06)' }}
+            style={{ background: input.trim() ? '#6b4fd8' : 'rgba(255,255,255,.06)' }}
           >
             <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 24 24">
               <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />

@@ -14,7 +14,7 @@ const sectors = [
 ]
 
 const h2 = 'font-black uppercase leading-[.92] tracking-[-1px] mb-6'
-const eyebrow = 'text-[#5d00f5] text-xs font-bold uppercase tracking-[2.5px] mb-4'
+const eyebrow = 'text-[#6b4fd8] text-xs font-bold uppercase tracking-[2.5px] mb-4'
 
 export default function AboutPage() {
   return (
@@ -22,7 +22,7 @@ export default function AboutPage() {
       <header className="relative section-dark px-[6%] pt-24 pb-20" style={{ background: 'var(--bg-page-deep)' }}>
         <div className={eyebrow}>HySky Connect</div>
         <h1 className="font-black uppercase leading-[.9] tracking-[-2px] mb-8" style={{ fontSize: 'clamp(3rem, 8vw, 7rem)' }}>
-          Where Hydrogen<br />Meets <span style={{ color: '#5d00f5' }}>Aviation</span>
+          Where Hydrogen<br />Meets <span style={{ color: '#6b4fd8' }}>Aviation</span>
         </h1>
         <p className="text-white/60 text-lg leading-relaxed max-w-[560px] mb-10">
           Connecting hydrogen and aviation to enable <span className="whitespace-nowrap">zero-carbon</span> flight.
@@ -41,7 +41,7 @@ export default function AboutPage() {
         <div>
           <div className={eyebrow}>Why we exist</div>
           <h2 className={h2} style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>
-            Zero-carbon flight can&apos;t happen in <span style={{ color: '#5d00f5' }}>silos</span>
+            Zero-carbon flight can&apos;t happen in <span style={{ color: '#6b4fd8' }}>silos</span>
           </h2>
           <p className="text-white/60 text-lg leading-relaxed">
             Aircraft teams exploring hydrogen don&apos;t know where to buy it, how it will be delivered and refueled, or which fuel cell and storage suppliers to work with. Meanwhile, hydrogen producers and logistics companies don&apos;t see aviation as a customer, so deals and partnerships that would make hydrogen flight real never start.
@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div className={eyebrow}>Who&apos;s here</div>
           <ul className="space-y-3">
             {sectors.map(s => (
-              <li key={s} className="text-white/70 text-lg flex gap-3"><span style={{ color: '#5d00f5' }}>•</span>{s}</li>
+              <li key={s} className="text-white/70 text-lg flex gap-3"><span style={{ color: '#6b4fd8' }}>•</span>{s}</li>
             ))}
           </ul>
         </div>
@@ -71,11 +71,11 @@ export default function AboutPage() {
       <section id="membership" className="px-[6%] py-24" style={{ borderTop: '1px solid var(--border-muted)' }}>
         <div className={eyebrow}>Membership</div>
         <h2 className={h2} style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>
-          Choose your <span style={{ color: '#5d00f5' }}>tier</span>
+          Choose your <span style={{ color: '#6b4fd8' }}>tier</span>
         </h2>
         <p className="text-white/50 mb-10">Annual, tax-deductible donation. Tiers and prices are on our membership page.</p>
         {/* Tiers live only on Zeffy so they stay current without site changes. */}
-        <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className="inline-block font-black px-8 py-4 rounded-full bg-[#5d00f5] hover:bg-[#7b33ff] transition-colors" style={{ color: '#fff' }}>
+        <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className="inline-block font-black px-8 py-4 rounded-full bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors" style={{ color: '#fff' }}>
           See Membership Tiers →
         </a>
         <p className="text-white/50 mt-8">

@@ -3,9 +3,9 @@ import { redirect } from 'next/navigation'
 import { db } from '@/lib/db'
 import {
   feedPosts, feedPostLikes, feedPostReplies,
-  userProfiles, users, hyskySessions, pendingTiers,
+  userProfiles, users, pendingTiers,
 } from '@/lib/schema'
-import { eq, desc, asc, inArray, and, gte, ne, or, notInArray, like, isNull } from 'drizzle-orm'
+import { eq, desc, asc, inArray, and, ne, or, notInArray, like, isNull } from 'drizzle-orm'
 import Link from 'next/link'
 import { events as allEvents } from '@/lib/events'
 import { FLYING_HY_WIX_URL } from '@/lib/flying-hy-url'
@@ -76,9 +76,9 @@ function EventPill({ label, date, href, location, timeZone }: { label: string; d
     <>
       <div
         className="shrink-0 w-10 h-10 rounded-lg flex flex-col items-center justify-center text-center"
-        style={{ background: 'rgba(93,0,245,.2)', border: '1px solid rgba(93,0,245,.25)' }}
+        style={{ background: 'rgba(107, 79, 216,.2)', border: '1px solid rgba(107, 79, 216,.25)' }}
       >
-        <span className="event-pill-month text-[9px] font-bold leading-none text-[#9b6dff]">
+        <span className="event-pill-month text-[9px] font-bold leading-none text-[#a99bf0]">
           {new Date(date).toLocaleDateString('en-US', { month: 'short', timeZone: timeZone ?? undefined }).toUpperCase()}
         </span>
         <span className="text-sm font-black leading-none text-white mt-0.5">
@@ -203,7 +203,7 @@ export default async function FeedPage() {
   const canUseVipCommunity = hasVipCommunityAccess(viewerTier)
   const canModerateFeed = isFeedModerator(clerkEmail)
 
-  const [rawPosts, myLikesRes, myProfile, upcomingSessions, _blogPosts] = await Promise.all([
+  const [rawPosts, myLikesRes, myProfile, _blogPosts] = await Promise.all([
     db
       .select({
         id: feedPosts.id,
@@ -236,13 +236,6 @@ export default async function FeedPage() {
       .from(userProfiles)
       .where(eq(userProfiles.userId, clerkUser.id))
       .limit(1),
-
-    db
-      .select()
-      .from(hyskySessions)
-      .where(and(eq(hyskySessions.isPublished, true), gte(hyskySessions.sessionDate, now)))
-      .orderBy(asc(hyskySessions.sessionDate))
-      .limit(3),
 
     getRecentBlogPosts(14, 5),
   ])
@@ -444,12 +437,6 @@ export default async function FeedPage() {
       date: event.date,
       href: event.slug === 'flying-hy-2026' ? FLYING_HY_WIX_URL : `/events/${event.slug}`,
     })),
-    ...upcomingSessions.map((session) => ({
-        key: `monthly-${session.id}`,
-        label: session.title,
-        date: session.sessionDate.toISOString(),
-        href: '/hysky-monthly',
-      })),
   ]
     .filter((event) => new Date(event.date) >= now)
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
@@ -476,7 +463,7 @@ export default async function FeedPage() {
         ) : (
           <div
             className="rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between"
-            style={{ background: 'rgba(93,0,245,.08)', border: '1px solid rgba(155,109,255,.22)' }}
+            style={{ background: 'rgba(107, 79, 216,.08)', border: '1px solid rgba(155,109,255,.22)' }}
           >
             <div>
               <p className="text-sm font-semibold text-white">Want to share an update?</p>
@@ -488,7 +475,7 @@ export default async function FeedPage() {
                 href="https://www.zeffy.com/en-US/ticketing/hysky-societys-membership"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold px-4 py-2 rounded-lg bg-[#5d00f5] hover:bg-[#7b33ff] text-white transition-colors"
+                className="text-xs font-semibold px-4 py-2 rounded-lg bg-[#6b4fd8] hover:bg-[#5a3fb0] text-white transition-colors"
               >
                 Explore VIP
               </a>
@@ -557,7 +544,7 @@ export default async function FeedPage() {
             ))}
             <Link
               href="/courses"
-              className="block text-xs text-[#9b6dff] hover:underline mt-1"
+              className="block text-xs text-[#a99bf0] hover:underline mt-1"
             >
               Browse all courses →
             </Link>

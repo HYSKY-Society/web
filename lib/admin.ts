@@ -19,10 +19,5 @@ export function isFeedModerator(email: string): boolean {
 
 export const ADMIN_NAV = [
   { href: '/admin',              label: 'Overview' },
-  { href: '/admin/users',        label: 'Users' },
-  { href: '/admin/codes',        label: 'Discount Codes' },
-  { href: '/admin/sponsors',     label: 'Sponsors' },
-  { href: '/admin/hysky-monthly',label: 'HySky Monthly' },
-  { href: '/admin/podcast',      label: 'Podcast' },
-  { href: '/admin/migration',    label: 'Migration' },
+  { href: '/admin/users',        label: 'Members' },
 ]

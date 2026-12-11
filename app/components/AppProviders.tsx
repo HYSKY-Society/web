@@ -31,7 +31,7 @@ export default function AppProviders({
       signInUrl="/sign-in"
       signUpUrl="/sign-up"
       appearance={{
-        variables: { fontFamily },
+        variables: { fontFamily, colorPrimary: '#6b4fd8', colorText: '#2a2540' },
         elements: { profileSection__danger: { display: 'none' } },
       }}
     >

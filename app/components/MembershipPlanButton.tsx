@@ -35,7 +35,7 @@ function FullVipDialog({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
       aria-label="Your VIP membership"
     >
       <div
-        className="section-dark w-full max-w-md rounded-2xl border border-white/12 bg-[#09090f] p-6 text-center shadow-2xl"
+        className="section-dark w-full max-w-md rounded-2xl border border-white/12 bg-[#2a2540] p-6 text-center shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <h2 className="text-xl font-bold text-white">You&apos;re a full VIP member</h2>
@@ -45,7 +45,7 @@ function FullVipDialog({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 rounded-xl bg-[#5d00f5] px-6 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+          className="mt-6 rounded-xl bg-[#6b4fd8] px-6 py-2.5 text-sm font-semibold text-white transition-transform"
         >
           Got it
         </button>
@@ -63,12 +63,12 @@ export default function MembershipPlanButton({ tierLabel, isVip }: { tierLabel: 
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mx-1 flex w-[calc(100%-0.5rem)] items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-white/6 focus:outline-none focus:ring-2 focus:ring-[#5d00f5]/50"
+        className="mx-1 flex w-[calc(100%-0.5rem)] items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-white/6 focus:outline-none focus:ring-2 focus:ring-[#6b4fd8]/50"
         aria-label={`View membership plan: ${tierLabel}`}
       >
         <SidebarIcon name="plan" />
         <span className="text-xs text-white/35">
-          Plan: <span className="font-medium text-[#9b6dff]">{tierLabel}</span>
+          Plan: <span className="font-medium text-[#a99bf0]">{tierLabel}</span>
         </span>
       </button>
 

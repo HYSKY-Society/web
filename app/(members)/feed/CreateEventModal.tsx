@@ -154,7 +154,7 @@ function EventModal({ onClose, editing, onSuccess }: Omit<Props, 'isOpen'>) {
               maxLength={140}
               required
               placeholder="HySky Chapter Meetup"
-              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
               style={{ background: '#fff', border: '1px solid #ccc', color: '#000' }}
             />
           </div>
@@ -198,7 +198,7 @@ function EventModal({ onClose, editing, onSuccess }: Omit<Props, 'isOpen'>) {
               value={date}
               onChange={(e) => setDate(e.target.value)}
               required
-              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
               style={{ background: '#fff', border: '1px solid #ccc', color: '#000', colorScheme: 'light' }}
             />
           </div>
@@ -210,7 +210,7 @@ function EventModal({ onClose, editing, onSuccess }: Omit<Props, 'isOpen'>) {
               value={timeZone}
               onChange={(e) => setTimeZone(e.target.value)}
               required
-              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
               style={{ background: '#fff', border: '1px solid #ccc', color: '#000', colorScheme: 'light' }}
             >
               <optgroup label="Common time zones">
@@ -241,7 +241,7 @@ function EventModal({ onClose, editing, onSuccess }: Omit<Props, 'isOpen'>) {
               maxLength={140}
               required
               placeholder="Online, or a city like Detroit, MI"
-              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
               style={{ background: '#fff', border: '1px solid #ccc', color: '#000' }}
             />
           </div>
@@ -254,7 +254,7 @@ function EventModal({ onClose, editing, onSuccess }: Omit<Props, 'isOpen'>) {
               onChange={(e) => setLink(e.target.value)}
               required
               placeholder="https://…"
-              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
               style={{ background: '#fff', border: '1px solid #ccc', color: '#000' }}
             />
           </div>
@@ -267,7 +267,7 @@ function EventModal({ onClose, editing, onSuccess }: Omit<Props, 'isOpen'>) {
               rows={3}
               maxLength={500}
               placeholder="What's happening at this event?"
-              className="w-full resize-none rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+              className="w-full resize-none rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
               style={{ background: '#fff', border: '1px solid #ccc', color: '#000' }}
             />
           </div>

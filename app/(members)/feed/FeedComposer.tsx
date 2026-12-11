@@ -21,11 +21,11 @@ interface Props {
 type Attachment = { url: string; name: string; type: string }
 
 function fileIcon(type: string) {
-  if (type === 'application/pdf') return '📄'
-  if (type.includes('word')) return '📝'
-  if (type.includes('presentation') || type.includes('powerpoint')) return '📊'
-  if (type.includes('sheet') || type.includes('excel') || type === 'text/csv') return '📋'
-  return '📎'
+  if (type === 'application/pdf') return 'PDF'
+  if (type.includes('word')) return 'DOC'
+  if (type.includes('presentation') || type.includes('powerpoint')) return 'PPT'
+  if (type.includes('sheet') || type.includes('excel') || type === 'text/csv') return 'XLS'
+  return 'FILE'
 }
 
 export default function FeedComposer({ avatarUrl, displayName, mentionMembers }: Props) {
@@ -219,10 +219,10 @@ export default function FeedComposer({ avatarUrl, displayName, mentionMembers }:
     >
       <div className="flex gap-3">
         {/* Avatar */}
-        <div className="shrink-0 w-9 h-9 rounded-full overflow-hidden bg-[#5d00f5]/30 flex items-center justify-center mt-0.5">
+        <div className="shrink-0 w-9 h-9 rounded-full overflow-hidden bg-[#6b4fd8]/30 flex items-center justify-center mt-0.5">
           {avatarUrl
             ? <img src={avatarUrl} alt="" className="w-full h-full object-cover" />
-            : <span className="text-sm font-bold text-[#9b6dff]">{(displayName ?? '?')[0].toUpperCase()}</span>
+            : <span className="text-sm font-bold text-[#a99bf0]">{(displayName ?? '?')[0].toUpperCase()}</span>
           }
         </div>
 
@@ -335,7 +335,7 @@ export default function FeedComposer({ avatarUrl, displayName, mentionMembers }:
               placeholder="Share something with the HySky community… Type @ to tag a member."
               maxLength={MAX}
               rows={3}
-              className="w-full resize-none rounded-xl px-3 py-2.5 text-sm text-white placeholder-white/25 focus:outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+              className="w-full resize-none rounded-xl px-3 py-2.5 text-sm text-white placeholder-white/25 focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
               style={{ background: 'var(--surface-subtle)', border: '1px solid var(--border-muted)' }}
               aria-autocomplete="list"
               aria-expanded={mentionQuery !== null && mentionMatches.length > 0}
@@ -359,13 +359,13 @@ export default function FeedComposer({ avatarUrl, displayName, mentionMembers }:
                       selectMention(member)
                     }}
                     className={`w-full flex items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
-                      index === activeMention ? 'bg-[#5d00f5]/20' : 'hover:bg-white/6'
+                      index === activeMention ? 'bg-[#6b4fd8]/20' : 'hover:bg-white/6'
                     }`}
                   >
-                    <div className="w-8 h-8 shrink-0 rounded-full overflow-hidden bg-[#5d00f5]/25 flex items-center justify-center">
+                    <div className="w-8 h-8 shrink-0 rounded-full overflow-hidden bg-[#6b4fd8]/25 flex items-center justify-center">
                       {member.avatarUrl
                         ? <img src={member.avatarUrl} alt="" className="w-full h-full object-cover" />
-                        : <span className="text-xs font-bold text-[#9b6dff]">{member.name[0].toUpperCase()}</span>}
+                        : <span className="text-xs font-bold text-[#a99bf0]">{member.name[0].toUpperCase()}</span>}
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-white truncate">{member.name}</p>
@@ -428,7 +428,7 @@ export default function FeedComposer({ avatarUrl, displayName, mentionMembers }:
             <button
               type="submit"
               disabled={!canSubmit}
-              className="px-4 py-1.5 rounded-lg text-sm font-semibold bg-[#5d00f5] hover:bg-[#7b33ff] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="px-4 py-1.5 rounded-lg text-sm font-semibold bg-[#6b4fd8] hover:bg-[#5a3fb0] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               style={{ color: '#fff' }}
             >
               {isPending ? 'Posting…' : 'Post'}

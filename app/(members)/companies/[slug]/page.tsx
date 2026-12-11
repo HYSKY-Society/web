@@ -26,7 +26,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
 
       <div className="mb-6 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#5d00f5] text-2xl font-black text-white">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#6b4fd8] text-2xl font-black text-white">
             {company.initials}
           </div>
           <div className="min-w-0 flex-1">
@@ -34,12 +34,12 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
               <h1 className="text-2xl font-bold sm:text-3xl">{company.name}</h1>
             </div>
             {company.category ? (
-              <p className="font-medium text-[#9b6dff]">{company.category}</p>
+              <p className="font-medium text-[#a99bf0]">{company.category}</p>
             ) : null}
             <div className="mt-4 flex flex-col gap-2 text-sm text-white/50 sm:flex-row sm:flex-wrap sm:gap-5">
               {companyLocation(company) && <span className="flex items-center gap-2"><SidebarIcon name="location" className="h-4 w-4" />{companyLocation(company)}</span>}
               {company.website && (
-                <a href={companyWebsiteHref(company.website)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition-colors hover:text-[#9b6dff]">
+                <a href={companyWebsiteHref(company.website)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition-colors hover:text-[#a99bf0]">
                   <SidebarIcon name="globe" className="h-4 w-4" />{company.website.replace(/^https?:\/\/(www\.)?/, '')}
                 </a>
               )}
@@ -65,13 +65,13 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {company.contacts.map((contact) => (
-              <Link key={contact.memberId} href={`/members/${contact.memberId}`} className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/4 p-3.5 transition-colors hover:border-[#5d00f5]/35 hover:bg-white/7">
+              <Link key={contact.memberId} href={`/members/${contact.memberId}`} className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/4 p-3.5 transition-colors hover:border-[#6b4fd8]/35 hover:bg-white/7">
                 <MemberAvatar name={contact.name} url={contact.avatarUrl} size={40} />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-white">{contact.name}</p>
                   {contact.title && <p className="truncate text-xs text-white/45">{contact.title}</p>}
                   {canSeeContactDetails && contact.emails.map((email) => (
-                    <p key={email} className="truncate text-[11px] text-[#9b6dff]">{email}</p>
+                    <p key={email} className="truncate text-[11px] text-[#a99bf0]">{email}</p>
                   ))}
                   {canSeeContactDetails && contact.phoneNumbers.map((phoneNumber) => (
                     <p key={phoneNumber} className="truncate text-[11px] text-white/45">{phoneNumber}</p>

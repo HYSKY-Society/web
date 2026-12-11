@@ -3,7 +3,7 @@
 import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 
-const BRAND = '#3f11fa'
+const BRAND = '#5a3fb0'
 
 function pad(n: number) { return String(n).padStart(2, '0') }
 

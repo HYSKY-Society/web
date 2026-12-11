@@ -19,7 +19,7 @@ function Field({
           defaultValue={defaultValue ?? ''}
           placeholder={placeholder}
           rows={4}
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#5d00f5]/50 resize-none transition-colors"
+          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#6b4fd8]/50 resize-none transition-colors"
         />
       ) : (
         <input
@@ -27,7 +27,7 @@ function Field({
           name={name}
           defaultValue={defaultValue ?? ''}
           placeholder={placeholder}
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#5d00f5]/50 transition-colors"
+          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#6b4fd8]/50 transition-colors"
         />
       )}
       {hint && <p className="text-white/30 text-xs mt-1">{hint}</p>}
@@ -127,7 +127,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
           {/* Avatar preview */}
           <div
             className="relative w-20 h-20 rounded-full overflow-hidden shrink-0 flex items-center justify-center font-black text-2xl text-white select-none"
-            style={{ background: avatarUrl ? undefined : '#5d00f520', border: '2px solid #5d00f540' }}
+            style={{ background: avatarUrl ? undefined : '#6b4fd820', border: '2px solid #6b4fd840' }}
           >
             {avatarUrl
               ? <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" />
@@ -152,7 +152,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
-              className="px-4 py-2 rounded-lg text-sm font-medium border border-white/15 text-white/70 hover:text-white hover:border-[#5d00f5]/60 hover:bg-[#5d00f5]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="px-4 py-2 rounded-lg text-sm font-medium border border-white/15 text-white/70 hover:text-white hover:border-[#6b4fd8]/60 hover:bg-[#6b4fd8]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {uploading ? 'Uploading…' : 'Upload Photo'}
             </button>
@@ -193,7 +193,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
           <button
             type="button"
             onClick={() => openUserProfile()}
-            className="rounded-lg border border-white/12 px-3 py-1.5 text-xs font-medium text-white/55 transition-colors hover:border-[#5d00f5]/50 hover:bg-[#5d00f5]/10 hover:text-white"
+            className="rounded-lg border border-white/12 px-3 py-1.5 text-xs font-medium text-white/55 transition-colors hover:border-[#6b4fd8]/50 hover:bg-[#6b4fd8]/10 hover:text-white"
           >
             Manage Account
           </button>
@@ -254,7 +254,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
               name="isVisible"
               value="true"
               defaultChecked={profile?.isVisible ?? true}
-              className="w-4 h-4 accent-[#5d00f5]"
+              className="w-4 h-4 accent-[#6b4fd8]"
             />
             <div>
               <div className="text-sm font-medium text-white">Show me in the member directory</div>
@@ -269,7 +269,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
         <button
           type="submit"
           disabled={pending || uploading}
-          className="bg-[#5d00f5] hover:bg-[#7c2fff] disabled:opacity-50 text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-colors"
+          className="bg-[#6b4fd8] hover:bg-[#5a3fb0] disabled:opacity-50 text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-colors"
         >
           {pending ? 'Saving…' : 'Save Profile'}
         </button>

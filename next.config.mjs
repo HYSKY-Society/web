@@ -9,6 +9,8 @@ const nextConfig = {
       { source: '/sponsors', destination: '/', permanent: false },
       { source: '/donate', destination: 'https://www.hysky.org', permanent: false },
       { source: '/calendar', destination: '/feed', permanent: false },
+      { source: '/chat/:path*', destination: '/feed', permanent: false },
+      { source: '/forum/:path*', destination: '/feed', permanent: false },
     ]
   },
   images: {

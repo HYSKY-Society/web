@@ -31,7 +31,7 @@ export default function MakeVipButton({ action, userId, userEmail, currentTier }
         className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
           isVip
             ? 'border-red-500/40 bg-red-500/10 text-red-500 hover:bg-red-500/20'
-            : 'border-[#5d00f5]/40 bg-[#5d00f5] text-white hover:bg-[#7130f7]'
+            : 'border-[#6b4fd8]/40 bg-[#6b4fd8] text-white hover:bg-[#5a3fb0]'
         }`}
       >
         {buttonLabel}

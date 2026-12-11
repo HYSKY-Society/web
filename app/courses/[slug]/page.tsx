@@ -1,6 +1,7 @@
 import { courses, getCourse } from '@/lib/courses'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import ReadingMaterials from '@/components/ReadingMaterials'
 import { EnrollButton } from '@/components/EnrollButton'
 import { ZEFFY } from '@/lib/zeffy'
 import PublicShell from '@/app/components/PublicShell'
@@ -17,8 +18,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const contentPath = `/courses/${course.slug}/content`
 
   const accent = course.accent
-  const accentLight = course.accentLight
-  const badgeLabel = course.badge
   const embedUrl = course.zeffyEmbedUrl ?? ZEFFY.membership
   return (
     <PublicShell>
@@ -29,32 +28,27 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
 
       {/* Hero */}
       <div className="relative overflow-hidden rounded-3xl bg-white/5 border border-white/10 p-8 sm:p-12 mb-6">
-        <div className="absolute z-0 pointer-events-none -top-24 -right-24 w-96 h-96 rounded-full blur-3xl opacity-[0.12]" style={{ backgroundColor: accent }} />
-        <div className="absolute z-0 pointer-events-none -bottom-24 -left-24 w-64 h-64 rounded-full blur-3xl opacity-[0.04]" style={{ backgroundColor: accent }} />
         <div className="relative z-10">
-          <div className="course-category-badge inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-5" style={{ backgroundColor: `color-mix(in srgb, ${accent} 14.5098%, transparent)`, color: accentLight }}>
-            {badgeLabel}
-          </div>
           <h1 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight">{course.title}</h1>
           <p className="text-white/55 text-lg leading-relaxed max-w-2xl mb-8">{course.tagline}</p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
             {course.highlights.map((h) => (
-              <div key={h.label} className="bg-black/20 rounded-xl p-4 border border-white/8">
-                <div className="text-xl mb-1">{h.icon}</div>
-                <div className="text-white/40 text-xs mb-0.5">{h.label}</div>
+              <div key={h.label} className="bg-[#ffffff] rounded-xl p-4 border border-[#dbe0f7]">
+                <div className="text-white/60 text-xs uppercase tracking-wider mb-1">{h.label}</div>
                 <div className="text-white font-semibold text-sm">{h.value}</div>
               </div>
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2 mb-8">
+          <ul className="space-y-2 mb-8">
             {course.keyFeatures.map((f) => (
-              <span key={f} className="text-xs px-3 py-1.5 rounded-full border text-white/60 border-white/15 bg-white/5">
-                ✓ {f}
-              </span>
+              <li key={f} className="flex gap-2 text-sm text-white/70">
+                <span className="text-[#6b4fd8]">✓</span>
+                <span>{f}</span>
+              </li>
             ))}
-          </div>
+          </ul>
 
           <EnrollButton
             hasAccess={false}
@@ -95,7 +89,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       {course.overview && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
           <h2 className="font-bold text-xl mb-4 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
             Overview
           </h2>
           <p className="text-white/60 leading-relaxed whitespace-pre-line">{course.overview}</p>
@@ -106,7 +99,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       {course.objectives.length > 0 && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
           <h2 className="font-bold text-xl mb-5 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
             Learning Objectives
           </h2>
           <ul className="space-y-3">
@@ -124,17 +116,15 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       {course.audience.length > 0 && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
           <h2 className="font-bold text-xl mb-5 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
             Who This Course is For
           </h2>
-          <div className="grid sm:grid-cols-2 gap-2">
+          <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 list-disc pl-5 marker:text-[#6b4fd8]">
             {course.audience.map((a) => (
-              <div key={a} className="flex gap-2 text-white/60 text-sm">
-                <span style={{ color: accentLight }}>→</span>
+              <li key={a} className="text-white/60 text-sm">
                 {a}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
@@ -142,7 +132,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       {course.outline.length > 0 && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
           <h2 className="font-bold text-xl mb-6 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
             Course Outline
           </h2>
           <div className="space-y-5">
@@ -171,7 +160,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       {course.lectures && course.lectures.length > 0 && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
           <h2 className="font-bold text-xl mb-6 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
             Lectures
           </h2>
           <div className="space-y-3">
@@ -187,7 +175,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                   <div className={`text-sm font-medium leading-snug ${lecture.upcoming ? 'text-white/35' : 'text-white/90'}`}>
                     {lecture.title}
                     {lecture.upcoming && (
-                      <span className="ml-2 text-xs px-2 py-0.5 rounded-full border border-white/15 text-white/35">Upcoming</span>
+                      <span className="ml-2 text-xs text-white/50">(Upcoming)</span>
                     )}
                   </div>
                 </div>
@@ -199,51 +187,13 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
 
       {/* Reading Materials */}
       {course.readingMaterials && course.readingMaterials.length > 0 && (
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
-          <h2 className="font-bold text-xl mb-5 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
-            Reading Material, Guides & Templates
-          </h2>
-          <ul className="space-y-2">
-            {course.readingMaterials.map((item) => (
-              <li key={item.label}>
-                <div className="flex gap-2 text-sm">
-                  <span style={{ color: accentLight }} className="shrink-0 mt-0.5">·</span>
-                  {item.url ? (
-                    <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-white/65 hover:text-white transition-colors">
-                      {item.label}
-                    </a>
-                  ) : (
-                    <span className="text-white/65">{item.label}</span>
-                  )}
-                </div>
-                {item.children && (
-                  <ul className="ml-5 mt-1 space-y-1">
-                    {item.children.map((child) => (
-                      <li key={child.label} className="flex gap-2 text-sm">
-                        <span className="text-white/25 shrink-0">◦</span>
-                        {child.url ? (
-                          <a href={child.url} target="_blank" rel="noopener noreferrer" className="text-white/45 hover:text-white/70 transition-colors">
-                            {child.label}
-                          </a>
-                        ) : (
-                          <span className="text-white/45">{child.label}</span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ReadingMaterials items={course.readingMaterials} />
       )}
 
       {/* Instructors */}
       {course.instructors.length > 0 && (
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
           <h2 className="font-bold text-xl mb-6 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
             Instructors
           </h2>
           <div className="space-y-6">

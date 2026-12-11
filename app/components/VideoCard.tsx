@@ -36,7 +36,7 @@ export default function VideoCard({ youtubeUrl, title }: { youtubeUrl: string; t
       />
       <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/15 transition-colors">
         <div
-          className="w-16 h-16 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"
+          className="w-16 h-16 rounded-full flex items-center justify-center shadow-xl group- transition-transform"
           style={{ background: '#FF0000' }}
         >
           <svg viewBox="0 0 24 24" className="w-7 h-7 fill-white" style={{ marginLeft: '3px' }}>

@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm'
 import { notFound } from 'next/navigation'
 import PrintButton from './PrintButton'
 
-const BRAND = '#3f11fa'
+const BRAND = '#5a3fb0'
 
 function pad(n: number) { return String(n).padStart(2, '0') }
 

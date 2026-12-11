@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import SidebarIcon from '@/app/components/SidebarIcon'
 
 export default function ContactEmailAction({ email }: { email: string }) {
   const [copied, setCopied] = useState(false)
@@ -35,7 +36,7 @@ export default function ContactEmailAction({ email }: { email: string }) {
         className="group flex w-full min-w-0 items-center gap-3 text-left text-sm text-white/60 transition-colors hover:text-white"
         aria-label={`Copy ${email}`}
       >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/8 text-base transition-colors group-hover:bg-[#5d00f5]/20">✉️</span>
+        <SidebarIcon name="messages" className="h-4 w-4 shrink-0 text-[#6b4fd8]" />
         <span className="min-w-0">
           <span className="block truncate">{email}</span>
           <span className="block text-[11px] text-white/35">{copied ? 'Copied to clipboard!' : 'Click to copy email'}</span>

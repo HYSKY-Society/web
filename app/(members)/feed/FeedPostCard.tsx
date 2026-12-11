@@ -167,7 +167,7 @@ function renderLine(line: string, mentions: MentionRef[]) {
         <Link
           key={key++}
           href={`/members/${mention.id}`}
-          className="inline-flex rounded-md bg-[#5d00f5]/15 px-1 font-semibold text-[#8b4dff] hover:bg-[#5d00f5]/25 hover:underline"
+          className="inline-flex rounded-md bg-[#6b4fd8]/15 px-1 font-semibold text-[#5a3fb0] hover:bg-[#6b4fd8]/25 hover:underline"
         >
           {token}
         </Link>
@@ -181,7 +181,7 @@ function renderLine(line: string, mentions: MentionRef[]) {
     } else {
       nodes.push(
         <a key={key++} href={token} target="_blank" rel="noopener noreferrer"
-          className="text-[#9b6dff] hover:underline break-all">
+          className="text-[#a99bf0] hover:underline break-all">
           {token}
         </a>
       )
@@ -265,12 +265,12 @@ function EventCard({ event, description }: { event: EventMeta; description: stri
           className="inline-flex items-center gap-1.5 mb-2 text-[10px] font-bold uppercase tracking-[0.1em] px-2 py-0.5 rounded"
           style={{ background: '#f0f0f0', color: '#000' }}
         >
-          📅 Event
+          Event
         </div>
         <h3 className="text-base font-bold leading-snug mb-2" style={{ color: '#000' }}>{event.title}</h3>
         <div className="flex flex-col gap-1 mb-2 text-sm" style={{ color: '#333' }}>
           <span className="inline-flex items-center gap-1.5">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5d00f5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b4fd8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
               <line x1="16" y1="2" x2="16" y2="6" />
               <line x1="8" y1="2" x2="8" y2="6" />
@@ -280,7 +280,7 @@ function EventCard({ event, description }: { event: EventMeta; description: stri
           </span>
           {event.location && (
             <span className="inline-flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5d00f5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b4fd8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
@@ -310,11 +310,11 @@ function EventCard({ event, description }: { event: EventMeta; description: stri
 // ── File attachment list ─────────────────────────────────────────────────────
 
 function fileAttachmentIcon(type: string): string {
-  if (type === 'application/pdf') return '📄'
-  if (type.includes('word')) return '📝'
-  if (type.includes('presentation') || type.includes('powerpoint')) return '📊'
-  if (type.includes('sheet') || type.includes('excel') || type === 'text/csv') return '📋'
-  return '📎'
+  if (type === 'application/pdf') return 'PDF'
+  if (type.includes('word')) return 'DOC'
+  if (type.includes('presentation') || type.includes('powerpoint')) return 'PPT'
+  if (type.includes('sheet') || type.includes('excel') || type === 'text/csv') return 'XLS'
+  return 'FILE'
 }
 
 function FileAttachmentList({ files }: { files: { url: string; name: string; type: string }[] }) {
@@ -360,7 +360,7 @@ function ImageGallery({ urls }: { urls: string[] }) {
             }`}
             style={{ aspectRatio: urls.length === 1 ? '16/9' : '1/1' }}
           >
-            <img src={url} alt="" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            <img src={url} alt="" className="w-full h-full object-cover transition-transform duration-300" />
           </button>
         ))}
       </div>
@@ -442,7 +442,7 @@ function AuthorHoverCard({
     >
       <Link
         href={`/members/${author.id}`}
-        className={`${size === 'sm' ? 'text-sm' : 'text-xs'} font-semibold text-white hover:text-[#9b6dff] transition-colors`}
+        className={`${size === 'sm' ? 'text-sm' : 'text-xs'} font-semibold text-white hover:text-[#a99bf0] transition-colors`}
       >
         {name}
       </Link>
@@ -454,10 +454,10 @@ function AuthorHoverCard({
           onMouseLeave={leave}
         >
           <div className="flex items-center gap-3 mb-3">
-            <div className="shrink-0 w-12 h-12 rounded-full overflow-hidden bg-[#5d00f5]/30 flex items-center justify-center">
+            <div className="shrink-0 w-12 h-12 rounded-full overflow-hidden bg-[#6b4fd8]/30 flex items-center justify-center">
               {author.avatar
                 ? <img src={author.avatar} alt="" className="w-full h-full object-cover" />
-                : <span className="text-lg font-bold text-[#9b6dff]">{name[0].toUpperCase()}</span>
+                : <span className="text-lg font-bold text-[#a99bf0]">{name[0].toUpperCase()}</span>
               }
             </div>
             <div className="min-w-0 flex-1">
@@ -477,7 +477,7 @@ function AuthorHoverCard({
             </Link>
             <button
               onClick={() => openDM(author.id, name, author.avatar)}
-              className="flex-1 text-center text-xs py-1.5 rounded-lg font-medium bg-[#5d00f5] hover:bg-[#7b33ff] transition-colors"
+              className="flex-1 text-center text-xs py-1.5 rounded-lg font-medium bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors"
               style={{ color: '#fff' }}
             >
               Message
@@ -493,10 +493,10 @@ function AuthorHoverCard({
 
 function Avatar({ author }: { author: PostAuthor }) {
   return (
-    <div className="shrink-0 w-9 h-9 rounded-full overflow-hidden bg-[#5d00f5]/30 flex items-center justify-center">
+    <div className="shrink-0 w-9 h-9 rounded-full overflow-hidden bg-[#6b4fd8]/30 flex items-center justify-center">
       {author.avatar
         ? <img src={author.avatar} alt="" className="w-full h-full object-cover" />
-        : <span className="text-sm font-bold text-[#9b6dff]">{authorDisplayName(author)[0].toUpperCase()}</span>
+        : <span className="text-sm font-bold text-[#a99bf0]">{authorDisplayName(author)[0].toUpperCase()}</span>
       }
     </div>
   )
@@ -674,7 +674,7 @@ export default function FeedPostCard({
                 maxLength={3000}
                 rows={4}
                 autoFocus
-                className="w-full resize-none rounded-lg px-3 py-2 text-sm text-white/85 focus:outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+                className="w-full resize-none rounded-lg px-3 py-2 text-sm text-white/85 focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
                 style={{ background: 'var(--surface-subtle)', border: '1px solid var(--border-muted)' }}
               />
               {editError && <p className="mt-1 text-xs text-red-400">{editError}</p>}
@@ -691,7 +691,7 @@ export default function FeedPostCard({
                   type="button"
                   onClick={handleSaveEdit}
                   disabled={editPending || !editText.trim()}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#5d00f5] hover:bg-[#7b33ff] transition-colors disabled:opacity-40"
+                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors disabled:opacity-40"
                   style={{ color: '#fff' }}
                 >
                   {editPending ? 'Saving…' : 'Save'}
@@ -725,7 +725,7 @@ export default function FeedPostCard({
             disabled={likePending}
             aria-label={likeCount > 0 ? `${likeCount} likes. Hover to see who liked this post.` : 'Like this post'}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              liked ? 'text-[#9b6dff] bg-[#5d00f5]/15' : 'text-white/45 hover:text-white hover:bg-white/6'
+              liked ? 'text-[#a99bf0] bg-[#6b4fd8]/15' : 'text-white/45 hover:text-white hover:bg-white/6'
             }`}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill={liked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">

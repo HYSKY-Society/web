@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useChatCtx, type OnlineUser } from '@/app/components/ChatProvider'
+import SidebarIcon from '@/app/components/SidebarIcon'
 
 type Conversation = {
   userId: string
@@ -47,7 +48,7 @@ function Avatar({
       style={{
         width: size,
         height: size,
-        backgroundColor: url ? undefined : `hsl(${hashCode(userId) % 360},55%,35%)`,
+        backgroundColor: url ? undefined : ['#6b4fd8', '#5a3fb0', '#453b5f', '#2a2540'][Math.abs(hashCode(userId)) % 4],
         backgroundImage: url ? `url("${url}")` : undefined,
         fontSize: size * 0.32,
       }}
@@ -165,7 +166,7 @@ export default function NetworkClient() {
             value={messageQuery}
             onChange={(event) => setMessageQuery(event.target.value)}
             placeholder="Search messages or people…"
-            className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#5d00f5]/55"
+            className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#6b4fd8]/55"
           />
         </label>
 
@@ -177,7 +178,7 @@ export default function NetworkClient() {
             <p className="px-5 py-12 text-center text-sm text-white/35">Loading messages…</p>
           ) : filteredConversations.length === 0 ? (
             <div className="px-6 py-14 text-center">
-              <div className="mb-3 text-3xl" aria-hidden="true">💬</div>
+              <SidebarIcon name="messages" className="mx-auto mb-3 h-8 w-8 text-[#6b4fd8]" />
               <p className="font-semibold text-white">{messageQuery ? 'No matching conversations' : 'Start something good'}</p>
               <p className="mt-1 text-sm text-white/40">{messageQuery ? 'Try another person or phrase.' : 'Choose a member and start a conversation.'}</p>
             </div>
@@ -204,7 +205,7 @@ export default function NetworkClient() {
                     </span>
                   </span>
                   {conversation.unreadCount > 0 ? (
-                    <span className="flex min-h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#5d00f5] px-1.5 text-[10px] font-bold text-white" style={{ color: '#fff' }}>
+                    <span className="flex min-h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#6b4fd8] px-1.5 text-[10px] font-bold text-white" style={{ color: '#fff' }}>
                       {conversation.unreadCount > 99 ? '99+' : conversation.unreadCount}
                     </span>
                   ) : null}
@@ -228,7 +229,7 @@ export default function NetworkClient() {
             value={memberQuery}
             onChange={(event) => setMemberQuery(event.target.value)}
             placeholder="Search members…"
-            className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#5d00f5]/55"
+            className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#6b4fd8]/55"
           />
         </label>
 
@@ -252,7 +253,7 @@ export default function NetworkClient() {
                     type="button"
                     onClick={() => openDM(member.id, name, member.avatarUrl)}
                     aria-label={`Message ${name}`}
-                    className="flex w-full items-center gap-3 rounded-xl border border-white/8 px-3 py-3 text-left transition-colors hover:border-[#5d00f5]/35 hover:bg-white/5"
+                    className="flex w-full items-center gap-3 rounded-xl border border-white/8 px-3 py-3 text-left transition-colors hover:border-[#6b4fd8]/35 hover:bg-white/5"
                   >
                     <span className="relative">
                       <Avatar name={name} url={member.avatarUrl} userId={member.id} size={42} />

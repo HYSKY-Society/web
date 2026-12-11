@@ -9,6 +9,7 @@ import { isAdmin } from '@/lib/admin'
 import ContactEmailAction from './ContactEmailAction'
 import { getZohoProfileDetails } from '@/lib/zoho-crm'
 import MemberAvatar from '@/app/components/MemberAvatar'
+import SidebarIcon from '@/app/components/SidebarIcon'
 
 function uniqueContactValues(values: Array<string | null | undefined>) {
   return [...new Map(
@@ -37,8 +38,8 @@ function TierBadge({ tier }: { tier: string }) {
   const styles: Record<string, string> = {
     free:                  'bg-white/8 text-white/50',
     instructor:            'bg-amber-500/20 text-amber-300',
-    member_courses:        'bg-[#5d00f5]/20 text-[#9b6dff]',
-    member_courses_events: 'bg-[#5d00f5]/25 text-[#b38fff]',
+    member_courses:        'bg-[#6b4fd8]/20 text-[#a99bf0]',
+    member_courses_events: 'bg-[#6b4fd8]/25 text-[#a99bf0]',
     member_full:           'vip-tier-badge bg-accent-cyan/15 text-accent-cyan',
   }
   return (
@@ -104,7 +105,7 @@ export default async function MemberProfilePage({ params }: { params: Promise<{ 
             {member.location && (
               <div className="flex flex-wrap gap-4 text-sm text-white/40">
                 <span className="flex items-center gap-1.5">
-                  <span>📍</span> {member.location}
+                  {member.location}
                 </span>
               </div>
             )}
@@ -112,7 +113,7 @@ export default async function MemberProfilePage({ params }: { params: Promise<{ 
           {isOwnProfile ? (
             <Link
               href="/profile"
-              className="shrink-0 text-sm text-[#9b6dff] hover:text-white border border-[#5d00f5]/40 hover:border-[#5d00f5] px-4 py-2 rounded-lg transition-colors"
+              className="shrink-0 text-sm text-[#a99bf0] hover:text-white border border-[#6b4fd8]/40 hover:border-[#6b4fd8] px-4 py-2 rounded-lg transition-colors"
             >
               Edit Profile
             </Link>
@@ -163,31 +164,30 @@ export default async function MemberProfilePage({ params }: { params: Promise<{ 
             {contactEmails.map((email) => <ContactEmailAction key={email} email={email} />)}
             {contactPhones.map((phoneNumber) => (
               <a key={phoneNumber} href={`tel:${phoneNumber}`} className="flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors group">
-                <span className="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center text-base group-hover:bg-[#5d00f5]/20 transition-colors">📞</span>
-                <span>{phoneNumber}</span>
+                                <span>{phoneNumber}</span>
               </a>
             ))}
             {companyWebsites.map((companyWebsite) => (
               <a key={companyWebsite} href={companyWebsite} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors group">
-                <span className="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center text-base group-hover:bg-[#5d00f5]/20 transition-colors">🌐</span>
+                <SidebarIcon name="globe" className="h-4 w-4 shrink-0 text-[#6b4fd8]" />
                 <span className="truncate">{companyWebsite.replace(/^https?:\/\/(www\.)?/, '')}</span>
               </a>
             ))}
             {member.linkedinUrl && (
               <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors group">
-                <span className="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center text-base group-hover:bg-[#5d00f5]/20 transition-colors">in</span>
+                <span className="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center text-base group-hover:bg-[#6b4fd8]/20 transition-colors">in</span>
                 <span className="truncate">{member.linkedinUrl.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, '')}</span>
               </a>
             )}
             {member.twitterUrl && (
               <a href={member.twitterUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors group">
-                <span className="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center font-bold text-xs group-hover:bg-[#5d00f5]/20 transition-colors">𝕏</span>
+                <span className="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center font-bold text-xs group-hover:bg-[#6b4fd8]/20 transition-colors">𝕏</span>
                 <span className="truncate">{member.twitterUrl.replace(/^https?:\/\/(www\.)?(twitter|x)\.com\//, '@')}</span>
               </a>
             )}
             {member.website && (
               <a href={member.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors group">
-                <span className="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center text-base group-hover:bg-[#5d00f5]/20 transition-colors">🌐</span>
+                <SidebarIcon name="globe" className="h-4 w-4 shrink-0 text-[#6b4fd8]" />
                 <span className="truncate">{member.website.replace(/^https?:\/\/(www\.)?/, '')}</span>
               </a>
             )}

@@ -30,9 +30,9 @@ export default async function AdminPage() {
   const clerkCount = clerkUsersRes.data?.length ?? 0
 
   const stats = [
-    { label: 'Total Members', value: total, color: 'text-[#5d00f5]' },
-    { label: 'Free Tier', value: freeCount, color: 'text-amber-400' },
-    { label: 'Paid Tier', value: paidCount, color: 'text-emerald-400' },
+    { label: 'Total Members', value: total, color: 'text-[#6b4fd8]' },
+    { label: 'Free Tier', value: freeCount, color: 'text-[#a99bf0]' },
+    { label: 'Paid Tier', value: paidCount, color: 'text-[#5a3fb0]' },
     { label: 'Clerk Accounts', value: clerkCount, color: 'text-accent-cyan' },
   ]
 
@@ -40,7 +40,7 @@ export default async function AdminPage() {
     <div className="text-white max-w-3xl">
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-1.5">Admin</h1>
-        <p className="text-white/40 text-sm">Manage members, companies, tiers, and discount codes.</p>
+        <p className="text-white/40 text-sm">Manage members, companies, and tiers.</p>
       </div>
 
       {/* Sub-nav */}
@@ -50,7 +50,7 @@ export default async function AdminPage() {
             key={l.href}
             href={l.href}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              l.href === '/admin' ? 'bg-[#5d00f5] text-white' : 'text-white/50 hover:text-white'
+              l.href === '/admin' ? 'bg-[#6b4fd8] text-white' : 'text-white/50 hover:text-white'
             }`}
           >
             {l.label}
@@ -73,31 +73,13 @@ export default async function AdminPage() {
         {isDirectoryAdmin(userEmail) && (
           <AddMemberDialog action={addMember} />
         )}
-        {isDirectoryAdmin(userEmail) && (
-          <Link
-            href="/admin/directory"
-            className="group bg-white/5 border border-white/10 hover:border-accent-cyan/50 rounded-2xl p-6 transition-all hover:bg-white/8"
-          >
-            <div className="text-2xl mb-3">🏢</div>
-            <h2 className="font-semibold mb-1 group-hover:text-accent-cyan transition-colors">Directory Management</h2>
-            <p className="text-white/40 text-sm">Edit people and companies, change company links, or remove directory records.</p>
-          </Link>
-        )}
         <Link
           href="/admin/users"
-          className="group bg-white/5 border border-white/10 hover:border-[#5d00f5]/50 rounded-2xl p-6 transition-all hover:bg-white/8"
+          className="group bg-white/5 border border-white/10 hover:border-[#6b4fd8]/50 rounded-2xl p-6 transition-all hover:bg-white/8"
         >
           <div className="text-2xl mb-3">👥</div>
-          <h2 className="font-semibold mb-1 group-hover:text-[#9b6dff] transition-colors">User Management</h2>
-          <p className="text-white/40 text-sm">View all members, search by email, and change membership tiers.</p>
-        </Link>
-        <Link
-          href="/admin/codes"
-          className="group bg-white/5 border border-white/10 hover:border-[#5d00f5]/50 rounded-2xl p-6 transition-all hover:bg-white/8"
-        >
-          <div className="text-2xl mb-3">🎟️</div>
-          <h2 className="font-semibold mb-1 group-hover:text-[#9b6dff] transition-colors">Discount Codes</h2>
-          <p className="text-white/40 text-sm">Create and manage discount codes that grant paid membership on sign-up.</p>
+          <h2 className="font-semibold mb-1 group-hover:text-[#5a3fb0] transition-colors">Members</h2>
+          <p className="text-white/40 text-sm">Set VIP and course access, edit profiles and companies, and invite people.</p>
         </Link>
       </div>
     </div>

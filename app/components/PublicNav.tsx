@@ -22,7 +22,7 @@ export default function PublicNav() {
           href="/sign-up"
           prefetch={false}
           className="text-sm font-semibold px-4 py-2 rounded-full text-white transition-all"
-          style={{ background: '#5d00f5' }}
+          style={{ background: '#6b4fd8' }}
         >
           Join Free
         </Link>

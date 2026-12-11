@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     const result = await syncZohoDirectory()
     revalidatePath('/members')
     revalidatePath('/companies')
-    revalidatePath('/admin/directory')
+    revalidatePath('/admin/users')
     console.log('[cron/zoho-sync] completed', result)
     return Response.json({ ok: true, result })
   } catch (error) {

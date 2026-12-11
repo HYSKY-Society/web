@@ -7,6 +7,7 @@ import { useChatCtx } from './ChatProvider'
 import DMWindow from './DMWindow'
 import GMWindow from './GMWindow'
 import type { OnlineUser } from './ChatProvider'
+import SidebarIcon from '@/app/components/SidebarIcon'
 
 type GroupMember = { userId: string; displayName: string | null; avatarUrl: string | null }
 type MyGroup = { id: string; name: string; createdBy: string; members: GroupMember[] }
@@ -25,7 +26,7 @@ function Avatar({ name, url, size = 36 }: { name: string; url: string | null; si
   const initials = (name || 'M').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()
   return (
     <div
-      style={{ width: size, height: size, background: url ? undefined : '#5d00f520', border: '1px solid #5d00f550', fontSize: size * 0.35 }}
+      style={{ width: size, height: size, background: url ? undefined : '#6b4fd820', border: '1px solid #6b4fd850', fontSize: size * 0.35 }}
       className="rounded-full overflow-hidden flex items-center justify-center shrink-0 font-bold text-white select-none"
     >
       {url ? <img src={url} alt={name} className="w-full h-full object-cover" /> : initials}
@@ -71,7 +72,7 @@ function OnlineRow({
       >
         <div className="relative shrink-0">
           <Avatar name={user.displayName ?? 'M'} url={user.avatarUrl} size={34} />
-          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-400 border-2 border-[#0d0a1f]" />
+          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-400 border-2 border-[#ffffff]" />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-white truncate">{user.displayName ?? 'Member'}</p>
@@ -91,7 +92,7 @@ function OnlineRow({
               onToggleGroupMenu()
             }}
             title="Add to group"
-            className="w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-lg leading-none bg-[#5d00f5] hover:bg-[#7b33ff] transition-colors"
+            className="w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-lg leading-none bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors"
           >
             +
           </button>
@@ -131,7 +132,7 @@ function OnlineRow({
               )}
               <button
                 onClick={() => onAddToGroup('new')}
-                className="w-full text-left px-3 py-2 text-xs text-[#9b6dff] hover:bg-white/8 transition-colors font-medium"
+                className="w-full text-left px-3 py-2 text-xs text-[#a99bf0] hover:bg-white/8 transition-colors font-medium"
               >
                 + New Group
               </button>
@@ -157,7 +158,7 @@ function MemberPips({ members }: { members: GroupMember[] }) {
             key={m.userId}
             title={m.displayName ?? 'Member'}
             className="w-5 h-5 rounded-full overflow-hidden flex items-center justify-center shrink-0"
-            style={{ background: m.avatarUrl ? undefined : '#5d00f530', border: '1px solid #5d00f560', fontSize: 9 }}
+            style={{ background: m.avatarUrl ? undefined : '#6b4fd830', border: '1px solid #6b4fd860', fontSize: 9 }}
           >
             {m.avatarUrl
               ? <img src={m.avatarUrl} alt="" className="w-full h-full object-cover" />
@@ -196,7 +197,7 @@ function GroupRow({
 
   return (
     <div className="flex items-start gap-2 px-2 py-2 rounded-lg hover:bg-white/6 group/row transition-colors">
-      <span className="text-base shrink-0 mt-0.5">👥</span>
+      <SidebarIcon name="members" className="h-4 w-4 shrink-0 mt-0.5" />
       <div className="flex-1 min-w-0">
         {editing ? (
           <input
@@ -205,7 +206,7 @@ function GroupRow({
             onChange={e => setVal(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') setEditing(false) }}
             onBlur={save}
-            className="w-full bg-white/10 rounded px-2 py-0.5 text-sm text-white outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+            className="w-full bg-white/10 rounded px-2 py-0.5 text-sm text-white outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
           />
         ) : (
           <button onClick={onOpen} className="w-full text-left text-sm font-medium text-white truncate block">
@@ -217,18 +218,18 @@ function GroupRow({
       <div className="flex items-center gap-0.5 opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0 mt-0.5">
         <button
           onClick={() => { setVal(group.name); setEditing(v => !v) }}
-          className="w-6 h-6 flex items-center justify-center text-white/35 hover:text-white transition-colors text-xs"
+          className="h-6 px-1 flex items-center justify-center text-white/50 hover:text-white transition-colors text-xs"
           title="Rename"
         >
-          ✏️
+          <span className="text-[11px]">Edit</span>
         </button>
         {group.createdBy === myId && (
           <button
             onClick={onDelete}
-            className="w-6 h-6 flex items-center justify-center text-white/35 hover:text-red-400 transition-colors text-xs"
+            className="h-6 px-1 flex items-center justify-center text-white/50 hover:text-red-600 transition-colors text-xs"
             title="Delete group"
           >
-            🗑️
+            <span className="text-[11px]">Delete</span>
           </button>
         )}
       </div>
@@ -375,7 +376,7 @@ export default function ChatBar() {
             }}
           >
             {toast.isGroup
-              ? <span className="text-2xl shrink-0">👥</span>
+              ? <SidebarIcon name="members" className="h-6 w-6 shrink-0" />
               : <Avatar name={toast.fromName} url={toast.fromAvatar} size={36} />
             }
             <div className="flex-1 min-w-0">
@@ -424,13 +425,13 @@ export default function ChatBar() {
               <div className="shrink-0 flex items-center gap-1 p-2 border-b border-white/8">
                 <button
                   onClick={() => setTab('dm')}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors ${tab === 'dm' ? 'bg-[#5d00f5] text-white' : 'text-white/40 hover:text-white hover:bg-white/6'}`}
+                  className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors ${tab === 'dm' ? 'bg-[#6b4fd8] text-white' : 'text-white/40 hover:text-white hover:bg-white/6'}`}
                 >
                   DM
                 </button>
                 <button
                   onClick={() => setTab('gm')}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors ${tab === 'gm' ? 'bg-[#5d00f5] text-white' : 'text-white/40 hover:text-white hover:bg-white/6'}`}
+                  className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors ${tab === 'gm' ? 'bg-[#6b4fd8] text-white' : 'text-white/40 hover:text-white hover:bg-white/6'}`}
                 >
                   Groups
                 </button>
@@ -447,9 +448,8 @@ export default function ChatBar() {
                     <p className="px-5 py-12 text-center text-xs text-white/35">Loading conversations…</p>
                   ) : conversations.length === 0 ? (
                     <div className="flex h-full flex-col items-center justify-center px-4 text-center">
-                      <span className="mb-3 text-4xl">✨</span>
                       <p className="text-sm font-semibold text-white">Your next great connection is waiting</p>
-                      <a href="/network" className="mt-3 rounded-lg bg-[#5d00f5] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#7b33ff]">
+                      <a href="/network" className="mt-3 rounded-lg bg-[#6b4fd8] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5a3fb0]">
                         Browse Members →
                       </a>
                     </div>
@@ -474,14 +474,14 @@ export default function ChatBar() {
                               </span>
                             </span>
                             {conversation.unreadCount > 0 && (
-                              <span className="flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#5d00f5] px-1 text-[9px] font-bold text-white">
+                              <span className="flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#6b4fd8] px-1 text-[9px] font-bold text-white">
                                 {conversation.unreadCount > 9 ? '9+' : conversation.unreadCount}
                               </span>
                             )}
                           </button>
                         ))}
                       </div>
-                      <Link href="/members" className="mt-auto block px-2 pt-3 text-center text-xs font-semibold text-[#9b6dff] hover:text-white">
+                      <Link href="/members" className="mt-auto block px-2 pt-3 text-center text-xs font-semibold text-[#a99bf0] hover:text-white">
                         Browse Members →
                       </Link>
                     </div>
@@ -490,7 +490,7 @@ export default function ChatBar() {
                   <div className="px-2 py-2">
                     <button
                       onClick={handleNewGroup}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#9b6dff] hover:bg-white/6 transition-colors mb-1"
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#a99bf0] hover:bg-white/6 transition-colors mb-1"
                     >
                       <span className="text-base font-bold">+</span> New Group
                     </button>
@@ -520,10 +520,10 @@ export default function ChatBar() {
           <button
             onClick={() => setPanelOpen(p => !p)}
             title="Messaging"
-            className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl relative shadow-2xl transition-transform hover:scale-105 active:scale-95"
-            style={{ background: '#5d00f5', boxShadow: '0 8px 32px #5d00f540' }}
+            className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl relative shadow-2xl transition-transform active:scale-95"
+            style={{ background: '#6b4fd8' }}
           >
-            💬
+            <SidebarIcon name="messages" className="h-6 w-6" />
             <span className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white ${hasOthersOnline ? 'bg-green-500' : 'bg-white/25'}`} />
             {totalUnread > 0 && (
               <span

@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import ThemeToggle from './ThemeToggle'
 import NotificationBell from './NotificationBell'
 
 function SidebarArrow({ expanded }: { expanded: boolean }) {
@@ -56,33 +55,24 @@ export default function AppTopBar({
         aria-label="HySky Connect home"
       >
         <Image
-          src="/hysky-connect-dark.png"
+          src="/hysky-connect-logo.png"
           alt="HySky Connect"
           fill
           priority
           sizes="(min-width: 640px) 230px, 170px"
-          className="theme-logo-dark object-contain object-left"
-        />
-        <Image
-          src="/hysky-connect-light.png"
-          alt="HySky Connect"
-          fill
-          priority
-          sizes="(min-width: 640px) 230px, 170px"
-          className="theme-logo-light object-contain object-left"
+          className="object-contain object-left"
         />
       </Link>
 
-      {/* Right side: theme toggle + optional auth buttons */}
+      {/* Right side: notifications + optional auth buttons */}
       <div className="flex items-center gap-1 ml-auto">
         {myId && <NotificationBell myId={myId} canOpenDirectMessages={canOpenDirectMessages} />}
-        <ThemeToggle />
         {!isLoggedIn && (
           <>
             <Link href="/sign-in" prefetch={false} className="text-sm font-medium px-3 py-1.5 rounded-lg text-white/55 hover:text-white hover:bg-white/6 transition-colors">
               Log In
             </Link>
-            <Link href="/sign-up" prefetch={false} className="hidden sm:block text-sm font-bold px-4 py-1.5 rounded-lg bg-[#5d00f5] hover:bg-[#7b33ff] transition-colors" style={{ color: '#fff' }}>
+            <Link href="/sign-up" prefetch={false} className="hidden sm:block text-sm font-bold px-4 py-1.5 rounded-lg bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors" style={{ color: '#fff' }}>
               Join Free
             </Link>
           </>

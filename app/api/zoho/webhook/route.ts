@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       : await syncZohoDirectory()
     revalidatePath('/members')
     revalidatePath('/companies')
-    revalidatePath('/admin/directory')
+    revalidatePath('/admin/users')
     console.log('[zoho/webhook] completed', result)
     return Response.json({ ok: true, result })
   } catch (error) {

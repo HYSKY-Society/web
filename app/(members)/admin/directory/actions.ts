@@ -96,7 +96,7 @@ export async function addMember(_state: AddMemberState, formData: FormData): Pro
     }
     return {
       message: result.existing ? 'This member is already in Connect. Their membership has not changed.' : 'Member added to Connect and Clerk. No email was sent.',
-      href: `/admin/directory?view=people&person=${encodeURIComponent(`${result.kind}:${result.id}`)}#selected-person`,
+      href: `/admin/users?view=people&person=${encodeURIComponent(`${result.kind}:${result.id}`)}#selected-person`,
     }
   } catch (error) {
     // Clerk API errors are objects; expose only a useful message, never raw
@@ -120,14 +120,14 @@ function accountIdFor(company: Awaited<ReturnType<typeof selectedCompany>>) {
 }
 
 function refreshDirectory() {
-  revalidatePath('/admin/directory')
+  revalidatePath('/admin/users')
   revalidatePath('/members')
   revalidatePath('/companies')
 }
 
 function savedRedirect(formData: FormData, kind: 'person' | 'company') {
   const returnTo = value(formData, 'returnTo')
-  if (!returnTo.startsWith('/admin/directory?') || /[\r\n]/.test(returnTo)) return
+  if (!returnTo.startsWith('/admin/users?') || /[\r\n]/.test(returnTo)) return
   const url = new URL(returnTo, 'https://connect.hysky.org')
   url.searchParams.set('saved', kind)
   redirect(`${url.pathname}${url.search}`)

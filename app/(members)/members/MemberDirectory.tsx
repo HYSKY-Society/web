@@ -4,13 +4,14 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { type Tier, type MemberListItem, TIER_LABELS } from '@/lib/tiers'
 import MemberAvatar from '@/app/components/MemberAvatar'
+import SidebarIcon from '@/app/components/SidebarIcon'
 
 function TierChip({ tier }: { tier: string }) {
   const styles: Record<string, string> = {
     free:                  'bg-white/8 text-white/40',
     instructor:            'bg-amber-500/15 text-amber-300',
-    member_courses:        'bg-[#5d00f5]/20 text-[#9b6dff]',
-    member_courses_events: 'bg-[#5d00f5]/25 text-[#b38fff]',
+    member_courses:        'bg-[#6b4fd8]/20 text-[#a99bf0]',
+    member_courses_events: 'bg-[#6b4fd8]/25 text-[#a99bf0]',
     member_full:           'vip-tier-badge bg-accent-cyan/15 text-accent-cyan',
   }
   return (
@@ -56,14 +57,14 @@ export default function MemberDirectory({
           placeholder="Search by name, company, role, location…"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#5d00f5]/50 transition-colors"
+          className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#6b4fd8]/50 transition-colors"
         />
         {query && (
           <button onClick={() => setQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 text-lg leading-none">×</button>
         )}
       </div>
         <div className="flex shrink-0 rounded-xl border border-white/10 bg-white/5 p-1" role="group" aria-label="Choose directory type">
-          <Link href="/members" aria-current="page" className="rounded-lg bg-[#5d00f5] px-4 py-2 text-xs font-semibold text-white">
+          <Link href="/members" aria-current="page" className="rounded-lg bg-[#6b4fd8] px-4 py-2 text-xs font-semibold text-white">
             People
           </Link>
           <Link href="/companies" className="rounded-lg px-4 py-2 text-xs font-semibold text-white/45 transition-colors hover:bg-white/5 hover:text-white">
@@ -73,10 +74,10 @@ export default function MemberDirectory({
       </div>
 
       {!canAccessProfiles && (
-        <div className="mb-6 flex items-center gap-3 bg-[#5d00f5]/8 border border-[#5d00f5]/20 rounded-xl px-4 py-3 text-sm text-white/60">
-          <span className="text-[#9b6dff]">🔒</span>
+        <div className="mb-6 flex items-center gap-3 bg-[#6b4fd8]/8 border border-[#6b4fd8]/20 rounded-xl px-4 py-3 text-sm text-white/60">
+          <SidebarIcon name="lock" className="h-4 w-4 shrink-0 text-[#6b4fd8]" />
           Full profiles and direct messages are available with VIP Connect.{' '}
-          <a href="https://www.zeffy.com/en-US/ticketing/hysky-societys-membership" target="_blank" rel="noopener noreferrer" className="text-[#9b6dff] hover:underline ml-1">Explore VIP →</a>
+          <a href="https://www.zeffy.com/en-US/ticketing/hysky-societys-membership" target="_blank" rel="noopener noreferrer" className="text-[#a99bf0] hover:underline ml-1">Explore VIP →</a>
         </div>
       )}
 
@@ -87,7 +88,7 @@ export default function MemberDirectory({
         {filtered.map(m => {
           const name = m.displayName || 'HySky Member'
           const card = (
-            <div className="group bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col gap-3 transition-all hover:border-[#5d00f5]/40 hover:bg-white/8 cursor-pointer">
+            <div className="group bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col gap-3 transition-all hover:border-[#6b4fd8]/40 hover:bg-white/8 cursor-pointer">
               <div className="flex items-start gap-3">
                 <MemberAvatar name={name} url={m.avatarUrl} size={48} />
                 <div className="min-w-0 flex-1">
@@ -98,17 +99,17 @@ export default function MemberDirectory({
               <div className="flex flex-wrap gap-1.5 text-xs text-white/40">
                 {m.company && (
                   <span className="flex items-center gap-1">
-                    <span>🏢</span>{m.company}
+                    {m.company}
                   </span>
                 )}
                 {m.jobTitle && !m.company && (
                   <span className="flex items-center gap-1">
-                    <span>💼</span>{m.jobTitle}
+                    {m.jobTitle}
                   </span>
                 )}
                 {m.location && (
                   <span className="flex items-center gap-1 ml-auto">
-                    <span>📍</span>{m.location}
+                    {m.location}
                   </span>
                 )}
               </div>
@@ -117,7 +118,7 @@ export default function MemberDirectory({
                 {showActivationStatus && m.isPending ? (
                   <span className="text-amber-500/80 text-xs">Not signed in yet</span>
                 ) : (
-                  <span className="text-[#9b6dff] text-xs group-hover:underline">View profile →</span>
+                  <span className="text-[#a99bf0] text-xs group-hover:underline">View profile →</span>
                 )}
               </div>
             </div>

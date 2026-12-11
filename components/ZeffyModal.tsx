@@ -25,7 +25,7 @@ export function ZeffyModal({
   title,
   options,
   heroImage,
-  heroAccent = '#5d00f5',
+  heroAccent = '#6b4fd8',
   compact = false,
 }: ZeffyModalProps) {
   const [selectedIdx, setSelectedIdx] = useState(0)
@@ -64,7 +64,7 @@ export function ZeffyModal({
             ? 'min(660px, calc(100dvh - 2rem))'
             : 'min(760px, calc(100dvh - 1rem))',
           border: '1px solid rgba(255,255,255,.12)',
-          background: '#09090f',
+          background: '#2a2540',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -128,7 +128,7 @@ export function ZeffyModal({
                   onClick={() => setSelectedIdx(i)}
                   className={`flex-1 flex items-center justify-center text-xs font-semibold px-3 py-2 rounded-lg transition-all ${
                     selectedIdx === i
-                      ? 'bg-[#5d00f5]'
+                      ? 'bg-[#6b4fd8]'
                       : 'bg-white/6 hover:bg-white/10'
                   }`}
                   style={{ color: '#ffffff', opacity: selectedIdx === i ? 1 : 0.7 }}

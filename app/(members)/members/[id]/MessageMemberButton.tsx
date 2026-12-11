@@ -32,7 +32,7 @@ export default function MessageMemberButton({
       <button
         type="button"
         onClick={handleClick}
-        className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-white bg-[#5d00f5] hover:bg-[#7b33ff] px-4 py-2 rounded-lg transition-colors"
+        className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-white bg-[#6b4fd8] hover:bg-[#5a3fb0] px-4 py-2 rounded-lg transition-colors"
         aria-label={`Message ${name}`}
       >
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

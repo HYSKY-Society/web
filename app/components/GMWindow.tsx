@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useChatCtx } from './ChatProvider'
 import { getPusher } from '@/lib/pusher-client'
+import SidebarIcon from '@/app/components/SidebarIcon'
 
 type GroupMember = { userId: string; displayName: string | null; avatarUrl: string | null }
 
@@ -22,7 +23,7 @@ function MemberAvatar({ member }: { member: GroupMember }) {
     <div
       title={member.displayName ?? 'Member'}
       className="w-5 h-5 rounded-full overflow-hidden flex items-center justify-center shrink-0"
-      style={{ background: member.avatarUrl ? undefined : '#5d00f530', border: '1px solid #5d00f560', fontSize: 9 }}
+      style={{ background: member.avatarUrl ? undefined : '#6b4fd830', border: '1px solid #6b4fd860', fontSize: 9 }}
     >
       {member.avatarUrl
         ? <img src={member.avatarUrl} alt="" className="w-full h-full object-cover" />
@@ -125,11 +126,11 @@ export default function GMWindow({
         className="relative flex items-center gap-2 h-10 px-3 rounded-t-xl text-sm font-semibold text-white transition-colors hover:bg-white/5"
         style={{ background: 'var(--bg-panel)', border: '1px solid var(--border-dim)', borderBottom: 'none', maxWidth: 192 }}
       >
-        <span className="text-base">👥</span>
+        <SidebarIcon name="members" className="h-4 w-4" />
         <span className="truncate max-w-[100px]">{groupName}</span>
         {unread > 0 && (
           <span
-            className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#5d00f5] text-[9px] font-bold flex items-center justify-center"
+            className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#6b4fd8] text-[9px] font-bold flex items-center justify-center"
             style={{ color: '#fff' }}
           >
             {unread > 9 ? '9+' : unread}
@@ -151,7 +152,7 @@ export default function GMWindow({
       >
         {/* Title row */}
         <div className="flex items-center gap-2 px-3 pt-2.5 pb-1.5">
-          <span className="text-base">👥</span>
+          <SidebarIcon name="members" className="h-4 w-4" />
           {editing ? (
             <input
               autoFocus
@@ -160,7 +161,7 @@ export default function GMWindow({
               onKeyDown={e => { if (e.key === 'Enter') saveRename(); if (e.key === 'Escape') setEditing(false) }}
               onBlur={saveRename}
               onClick={e => e.stopPropagation()}
-              className="flex-1 bg-white/10 rounded px-1.5 py-0.5 text-sm font-semibold text-white outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+              className="flex-1 bg-white/10 rounded px-1.5 py-0.5 text-sm font-semibold text-white outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
             />
           ) : (
             <span className="flex-1 text-sm font-semibold text-white truncate">{groupName}</span>
@@ -168,9 +169,9 @@ export default function GMWindow({
           <button
             title="Rename"
             onClick={e => { e.stopPropagation(); setEditVal(groupName); setEditing(v => !v) }}
-            className="w-5 h-5 flex items-center justify-center text-white/25 hover:text-white transition-colors text-xs"
+            className="h-5 px-1 flex items-center justify-center text-white/50 hover:text-white transition-colors text-xs"
           >
-            ✏️
+            <span className="text-[11px]">Edit</span>
           </button>
           <button
             title="Close"
@@ -216,7 +217,7 @@ export default function GMWindow({
               )}
               <div
                 className={`max-w-[85%] text-[12px] px-3 py-1.5 rounded-2xl leading-relaxed ${
-                  isMine ? 'bg-[#5d00f5] rounded-br-sm' : 'bg-white/8 text-white/85 rounded-bl-sm'
+                  isMine ? 'bg-[#6b4fd8] rounded-br-sm' : 'bg-white/8 text-white/85 rounded-bl-sm'
                 }`}
                 style={isMine ? { color: '#fff' } : undefined}
               >
@@ -245,7 +246,7 @@ export default function GMWindow({
             onClick={send}
             disabled={!input.trim() || sending}
             className="shrink-0 w-6 h-6 rounded-lg flex items-center justify-center disabled:opacity-25 transition-colors"
-            style={{ background: input.trim() ? '#5d00f5' : 'transparent' }}
+            style={{ background: input.trim() ? '#6b4fd8' : 'transparent' }}
           >
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24" style={{ color: '#fff' }}>
               <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />

@@ -1,35 +1,10 @@
 import type { Metadata } from 'next'
-import { Space_Grotesk } from 'next/font/google'
-import Script from 'next/script'
+import { Public_Sans, Orbitron } from 'next/font/google'
 import AppProviders from './components/AppProviders'
 import './globals.css'
 
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'] })
-
-const themeInitScript = `
-(function () {
-  try {
-    var storedTheme = localStorage.getItem('theme')
-    var cookieMatch = document.cookie.match(/(?:^|; )hysky-theme=(light|dark)(?:;|$)/)
-    var cookieTheme = cookieMatch ? cookieMatch[1] : null
-    var theme = storedTheme === 'light' || storedTheme === 'dark'
-      ? storedTheme
-      : (cookieTheme || 'light')
-    var cookie = 'hysky-theme=' + theme + '; Path=/; Max-Age=31536000; SameSite=Lax'
-    var sharedDomain = location.hostname === 'hysky.org' || location.hostname.endsWith('.hysky.org')
-
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('theme', theme)
-    document.cookie = cookie
-
-    if (sharedDomain) {
-      document.cookie = cookie + '; Domain=.hysky.org; Secure'
-    }
-  } catch (_) {
-    // The static light theme remains as the safe fallback when storage is unavailable.
-  }
-})()
-`
+const publicSans = Public_Sans({ subsets: ['latin'], variable: '--font-body' })
+const orbitron = Orbitron({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-heading' })
 
 export const metadata: Metadata = {
   title: { default: 'HySky Connect', template: 'HySky Connect' },
@@ -38,12 +13,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
-      <head>
-        <Script id="theme-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body className={spaceGrotesk.className}>
-        <AppProviders fontFamily={spaceGrotesk.style.fontFamily}>
+    <html lang="en" data-theme="light" className={`${publicSans.variable} ${orbitron.variable}`} suppressHydrationWarning>
+      <body className={publicSans.className}>
+        <AppProviders fontFamily={publicSans.style.fontFamily}>
           {children}
         </AppProviders>
       </body>

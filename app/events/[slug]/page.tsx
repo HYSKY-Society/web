@@ -32,13 +32,12 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         <div
           className="relative overflow-hidden rounded-3xl p-8 sm:p-12 mb-6"
           style={{
-            background: 'linear-gradient(135deg, rgba(93,0,245,.35), rgb(var(--accent-teal) / .12))',
-            border: '1px solid rgba(93,0,245,.4)',
+            background: 'linear-gradient(135deg, rgba(107, 79, 216,.35), rgb(var(--accent-teal) / .12))',
+            border: '1px solid rgba(107, 79, 216,.4)',
           }}
         >
-          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl opacity-15" style={{ backgroundColor: '#5d00f5' }} />
           <div className="relative">
-            <div className="event-category-badge inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-5 bg-[#5d00f5]/25 text-[#9b6dff]">
+            <div className="event-category-badge inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full mb-5 bg-[#6b4fd8]/25 text-[#a99bf0]">
               <SidebarIcon name="plane" className="h-4 w-4" /> Featured Event
             </div>
             {event.subtitle && <div className="text-white/50 text-sm mb-1">{event.subtitle}</div>}
@@ -69,7 +68,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
               label="Get Your Ticket →"
               options={options}
               title={`${event.title} — Registration`}
-              className="btn-teal-glow inline-flex items-center gap-2 text-white font-bold px-10 py-4 rounded-xl text-base transition-all hover:scale-[1.03]"
+              className="btn-teal-glow inline-flex items-center gap-2 text-white font-bold px-10 py-4 rounded-xl text-base transition-all"
             />
           </div>
         </div>
@@ -79,7 +78,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         {event.sponsorshipEmbedSlug && (
           <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
             <h2 className="font-bold text-xl mb-5 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#5d00f5]" />
+              <span className="w-2 h-2 rounded-full bg-[#6b4fd8]" />
               Ticket Options
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -88,7 +87,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                 <h3 className="font-semibold text-white mb-1">Attendee</h3>
                 <p className="text-white/50 text-sm">Join as an attendee and be part of the world&apos;s largest hydrogen aviation conference.</p>
               </div>
-              <div className="border border-[#5d00f5]/30 bg-[#5d00f5]/8 rounded-xl p-5">
+              <div className="border border-[#6b4fd8]/30 bg-[#6b4fd8]/8 rounded-xl p-5">
                 <SidebarIcon name="trophy" className="mb-2 h-6 w-6" />
                 <h3 className="font-semibold text-white mb-1">Sponsor</h3>
                 <p className="text-white/50 text-sm">Gain visibility among 240+ industry professionals and demonstrate your commitment to hydrogen aviation.</p>
@@ -98,14 +97,14 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         )}
 
         {/* Bottom CTA */}
-        <div className="rounded-3xl p-8 sm:p-12 text-center" style={{ background: 'linear-gradient(135deg, rgba(93,0,245,.2), rgba(93,0,245,.05))', border: '1px solid rgba(93,0,245,.3)' }}>
+        <div className="rounded-3xl p-8 sm:p-12 text-center" style={{ background: 'linear-gradient(135deg, rgba(107, 79, 216,.2), rgba(107, 79, 216,.05))', border: '1px solid rgba(107, 79, 216,.3)' }}>
           <h2 className="font-bold text-2xl mb-2">Ready to join?</h2>
           <p className="text-white/50 mb-6">Secure your spot at {event.title}.</p>
           <EventRegisterButton
             label="Get Your Ticket →"
             options={options}
             title={`${event.title} — Registration`}
-            className="inline-flex items-center gap-2 text-white font-bold px-10 py-4 rounded-xl transition-all hover:scale-[1.03] hover:shadow-2xl text-base bg-[#5d00f5]"
+            className="inline-flex items-center gap-2 text-white font-bold px-10 py-4 rounded-xl transition-all text-base bg-[#6b4fd8]"
           />
         </div>
       </div>

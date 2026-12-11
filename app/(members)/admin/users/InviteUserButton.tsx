@@ -62,7 +62,7 @@ export default function InviteUserButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-lg bg-[#5d00f5] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#7130f7]"
+        className="rounded-lg bg-[#6b4fd8] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#5a3fb0]"
       >
         Invite User
       </button>
@@ -78,8 +78,8 @@ export default function InviteUserButton() {
           }}
         >
           <div
-            className="invite-user-modal w-full max-w-md rounded-2xl border border-white/15 bg-[#0b0b13] p-6 text-white shadow-2xl"
-            style={{ backgroundColor: '#0b0b13', color: '#fff', colorScheme: 'dark' }}
+            className="invite-user-modal w-full max-w-md rounded-2xl border border-white/15 bg-[#2a2540] p-6 text-white shadow-2xl"
+            style={{ backgroundColor: '#2a2540', color: '#fff', colorScheme: 'dark' }}
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
@@ -103,7 +103,7 @@ export default function InviteUserButton() {
                 <button
                   type="button"
                   onClick={close}
-                  className="mt-5 w-full rounded-lg bg-[#5d00f5] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#7130f7]"
+                  className="mt-5 w-full rounded-lg bg-[#6b4fd8] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#5a3fb0]"
                 >
                   Done
                 </button>
@@ -138,7 +138,7 @@ export default function InviteUserButton() {
                   <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="rounded-lg bg-[#5d00f5] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#7130f7] disabled:cursor-wait disabled:opacity-60"
+                    className="rounded-lg bg-[#6b4fd8] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#5a3fb0] disabled:cursor-wait disabled:opacity-60"
                   >
                     {status === 'sending' ? 'Sending…' : 'Send Invitation'}
                   </button>

@@ -121,7 +121,7 @@ export default function ReplyComposer({
           placeholder={canTagMembers ? 'Write a reply… Use @ to tag a member' : 'Write a reply…'}
           rows={2}
           maxLength={1000}
-          className="w-full resize-none rounded-xl px-3 py-2 pr-10 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#5d00f5]/60"
+          className="w-full resize-none rounded-xl px-3 py-2 pr-10 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"
           style={{ background: 'var(--surface-subtle)', border: '1px solid var(--border-muted)' }}
         />
 
@@ -131,7 +131,7 @@ export default function ReplyComposer({
             title="Tag a member (@)"
             aria-label="Tag a member"
             onClick={startMention}
-            className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-lg text-sm font-bold text-[#9b6dff] transition-colors hover:bg-[#5d00f5]/15"
+            className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-lg text-sm font-bold text-[#a99bf0] transition-colors hover:bg-[#6b4fd8]/15"
           >
             @
           </button>
@@ -149,10 +149,10 @@ export default function ReplyComposer({
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => selectMention(member)}
                 className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left transition-colors ${
-                  index === activeMention ? 'bg-[#5d00f5]/20' : 'hover:bg-white/5'
+                  index === activeMention ? 'bg-[#6b4fd8]/20' : 'hover:bg-white/5'
                 }`}
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#5d00f5]/25 text-xs font-bold text-[#9b6dff]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#6b4fd8]/25 text-xs font-bold text-[#a99bf0]">
                   {member.avatarUrl
                     ? <img src={member.avatarUrl} alt="" className="h-full w-full object-cover" />
                     : member.name[0]?.toUpperCase()}
@@ -171,7 +171,7 @@ export default function ReplyComposer({
         type="button"
         onClick={submitReply}
         disabled={!content.trim() || isPending}
-        className="rounded-lg bg-[#5d00f5] px-3 py-2 text-xs font-semibold transition-colors hover:bg-[#7b33ff] disabled:opacity-40"
+        className="rounded-lg bg-[#6b4fd8] px-3 py-2 text-xs font-semibold transition-colors hover:bg-[#5a3fb0] disabled:opacity-40"
         style={{ color: '#fff' }}
       >
         {isPending ? '…' : 'Reply'}

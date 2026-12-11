@@ -10,7 +10,7 @@ function Avatar({ name, url, size = 28 }: { name: string; url: string | null; si
   const initials = (name || 'M').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()
   return (
     <div
-      style={{ width: size, height: size, background: url ? undefined : '#5d00f520', border: '1px solid #5d00f550', fontSize: size * 0.38 }}
+      style={{ width: size, height: size, background: url ? undefined : '#6b4fd820', border: '1px solid #6b4fd850', fontSize: size * 0.38 }}
       className="rounded-full overflow-hidden flex items-center justify-center shrink-0 font-bold text-white select-none"
     >
       {url ? <img src={url} alt={name} className="w-full h-full object-cover" /> : initials}
@@ -98,7 +98,7 @@ export default function DMWindow({ userId, name, avatar }: { userId: string; nam
         <span className="truncate max-w-[100px]">{name}</span>
         {unread > 0 && (
           <span
-            className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#5d00f5] text-[9px] font-bold flex items-center justify-center"
+            className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#6b4fd8] text-[9px] font-bold flex items-center justify-center"
             style={{ color: '#fff' }}
           >
             {unread > 9 ? '9+' : unread}
@@ -142,7 +142,7 @@ export default function DMWindow({ userId, name, avatar }: { userId: string; nam
               <div
                 className={`max-w-[84%] text-[12px] px-3 py-1.5 rounded-2xl leading-relaxed ${
                   isMine
-                    ? 'bg-[#5d00f5] rounded-br-sm'
+                    ? 'bg-[#6b4fd8] rounded-br-sm'
                     : 'bg-white/8 text-white/85 rounded-bl-sm'
                 }`}
                 style={isMine ? { color: '#fff' } : undefined}
@@ -172,7 +172,7 @@ export default function DMWindow({ userId, name, avatar }: { userId: string; nam
             onClick={send}
             disabled={!input.trim() || sending}
             className="shrink-0 w-6 h-6 rounded-lg flex items-center justify-center disabled:opacity-25 transition-colors"
-            style={{ background: input.trim() ? '#5d00f5' : 'transparent' }}
+            style={{ background: input.trim() ? '#6b4fd8' : 'transparent' }}
           >
             <svg
               className="w-3 h-3"

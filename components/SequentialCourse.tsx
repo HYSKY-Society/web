@@ -127,8 +127,8 @@ export function SequentialCourse({
   guidebook?: { title: string; url: string }
   theme?: { accent: string; accentHover?: string; complete?: string }
 }) {
-  const accentColor = theme?.accent ?? '#5d00f5'
-  const accentHoverColor = theme?.accentHover ?? '#7130f7'
+  const accentColor = theme?.accent ?? '#6b4fd8'
+  const accentHoverColor = theme?.accentHover ?? '#5a3fb0'
   const completeColor = theme?.complete ?? 'rgb(var(--accent-teal))'
   const [completed, setCompleted] = useState(() => new Set(initialCompletedLessonIds))
   const [savingLessonId, setSavingLessonId] = useState<string | null>(null)
@@ -213,7 +213,7 @@ export function SequentialCourse({
       {guidebook && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-5" style={{ borderColor: `color-mix(in srgb, ${completeColor} 40.0000%, transparent)`, backgroundColor: `color-mix(in srgb, ${completeColor} 10.1961%, transparent)` }}>
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: '#000' }}>Course resource</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-white/60">Course resource</div>
             <div className="mt-1 font-semibold text-white">{guidebook.title}</div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -279,10 +279,7 @@ export function SequentialCourse({
                   )}
                 </div>
                 {isCompleted ? (
-                  <span className="shrink-0 rounded-full border px-3 py-1 text-xs font-bold"
-                    style={{ borderColor: completeColor, backgroundColor: `color-mix(in srgb, ${completeColor} 13.3333%, transparent)`, color: '#000' }}>
-                    ✓ Complete
-                  </span>
+                  <span className="shrink-0 text-xs font-semibold text-[#6b4fd8]">✓ Complete</span>
                 ) : null}
               </div>
 

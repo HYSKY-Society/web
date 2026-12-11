@@ -34,7 +34,7 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by company, specialty, or location…"
-            className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white placeholder-white/30 outline-none transition-colors focus:border-[#5d00f5]/50"
+            className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white placeholder-white/30 outline-none transition-colors focus:border-[#6b4fd8]/50"
           />
         </label>
         <label>
@@ -42,7 +42,7 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
           <select
             value={country}
             onChange={(event) => setCountry(event.target.value)}
-            className="h-full min-h-11 rounded-xl border border-white/10 bg-[var(--bg-card)] px-4 text-sm text-white outline-none focus:border-[#5d00f5]/50"
+            className="h-full min-h-11 rounded-xl border border-white/10 bg-[var(--bg-card)] px-4 text-sm text-white outline-none focus:border-[#6b4fd8]/50"
           >
             {countries.map((option) => <option key={option}>{option}</option>)}
           </select>
@@ -51,7 +51,7 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
           <Link href="/members" className="rounded-lg px-4 py-2 text-xs font-semibold text-white/45 transition-colors hover:bg-white/5 hover:text-white">
             People
           </Link>
-          <Link href="/companies" aria-current="page" className="rounded-lg bg-[#5d00f5] px-4 py-2 text-xs font-semibold text-white">
+          <Link href="/companies" aria-current="page" className="rounded-lg bg-[#6b4fd8] px-4 py-2 text-xs font-semibold text-white">
             Companies
           </Link>
         </div>
@@ -64,11 +64,11 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
           <Link
             key={company.slug}
             href={`/companies/${company.slug}`}
-            className="group flex min-h-64 flex-col rounded-2xl border border-white/10 bg-white/5 p-5 transition-all hover:-translate-y-0.5 hover:border-[#5d00f5]/40 hover:bg-white/8"
+            className="group flex min-h-64 flex-col rounded-2xl border border-white/10 bg-white/5 p-5 transition-all hover:-translate-y-0.5 hover:border-[#6b4fd8]/40 hover:bg-white/8"
           >
             <div className="flex items-start gap-3">
               <div
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-black text-white ${index % 2 === 0 ? 'bg-[#5d00f5]' : 'bg-accent-cyan'}`}
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-black text-white ${index % 2 === 0 ? 'bg-[#6b4fd8]' : 'bg-accent-cyan'}`}
                 style={index % 2 === 0 ? undefined : { color: '#071018' }}
               >
                 {company.initials}
@@ -76,7 +76,7 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
               <div className="min-w-0 flex-1">
                 <h2 className="text-base font-bold leading-tight text-white">{company.name}</h2>
                 {company.category ? (
-                  <p className="mt-1 text-xs font-medium text-[#9b6dff]">{company.category}</p>
+                  <p className="mt-1 text-xs font-medium text-[#a99bf0]">{company.category}</p>
                 ) : null}
               </div>
             </div>
@@ -96,7 +96,7 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
 
             <div className="mt-auto flex items-center justify-between border-t border-white/8 pt-4 text-xs">
               <span className="text-white/40">{company.contacts.length} Connect contact{company.contacts.length === 1 ? '' : 's'}</span>
-              <span className="font-medium text-[#9b6dff] group-hover:underline">View company →</span>
+              <span className="font-medium text-[#a99bf0] group-hover:underline">View company →</span>
             </div>
           </Link>
         ))}

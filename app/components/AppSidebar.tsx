@@ -43,7 +43,7 @@ function SidebarItem({
             : `gap-2.5 px-3 py-1.5 ${sub ? 'ml-2' : ''}`
         } ${
           active
-            ? 'bg-[#5d00f5]/20 text-white'
+            ? 'bg-[#6b4fd8]/20 text-white'
             : 'text-white/55 hover:text-white hover:bg-white/6'
         } ${locked ? 'opacity-55' : ''}`}
       >
@@ -55,7 +55,7 @@ function SidebarItem({
       {/* Tooltip — only in collapsed mode; nav is overflow-visible when collapsed */}
       {collapsed && (
         <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 z-[200] opacity-0 group-hover/item:opacity-100 transition-opacity duration-150">
-          <div className="sidebar-tooltip bg-[#1a1428] text-white/90 text-xs font-semibold px-2.5 py-1.5 rounded-lg whitespace-nowrap border border-white/10 shadow-xl">
+          <div className="sidebar-tooltip bg-[#2a2540] text-white/90 text-xs font-semibold px-2.5 py-1.5 rounded-lg whitespace-nowrap border border-white/10 shadow-xl">
             {label}
           </div>
         </div>
@@ -68,7 +68,7 @@ function ProfileAvatar({ avatarUrl, initials }: { avatarUrl: string | null; init
   return (
     <span
       aria-hidden="true"
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#5d00f5]/25 bg-cover bg-center text-xs font-bold text-white ring-1 ring-white/15"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#6b4fd8]/25 bg-cover bg-center text-xs font-bold text-white ring-1 ring-white/15"
       style={avatarUrl ? { backgroundImage: `url("${avatarUrl}")` } : undefined}
     >
       {avatarUrl ? null : initials}
@@ -141,7 +141,7 @@ export default function AppSidebar({
             onClick={onClose}
             aria-label="Edit My Profile"
             title="My Profile"
-            className="rounded-full transition-opacity hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[#9b6dff]"
+            className="rounded-full transition-opacity hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[#a99bf0]"
           >
             <ProfileAvatar avatarUrl={data.avatarUrl} initials={initials} />
           </Link>
@@ -153,12 +153,12 @@ export default function AppSidebar({
               onClick={onClose}
               aria-label="Edit My Profile"
               title="My Profile"
-              className="rounded-full transition-opacity hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[#9b6dff]"
+              className="rounded-full transition-opacity hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-[#a99bf0]"
             >
               <ProfileAvatar avatarUrl={data.avatarUrl} initials={initials} />
             </Link>
-            <Link href="/profile" onClick={onClose} className="min-w-0 flex-1 rounded focus:outline-none focus:ring-2 focus:ring-[#9b6dff]">
-              <p className="truncate text-sm font-medium text-white hover:text-[#bda2ff]">
+            <Link href="/profile" onClick={onClose} className="min-w-0 flex-1 rounded focus:outline-none focus:ring-2 focus:ring-[#a99bf0]">
+              <p className="truncate text-sm font-medium text-white hover:text-[#a99bf0]">
                 {data.displayName || data.email}
               </p>
               {data.displayName ? (

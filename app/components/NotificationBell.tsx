@@ -216,7 +216,7 @@ export default function NotificationBell({ myId, canOpenDirectMessages }: { myId
               <p className="text-[11px] text-white/35">{unreadCount ? `${unreadCount} unread` : 'You are all caught up'}</p>
             </div>
             {unreadCount > 0 && (
-              <button onClick={markAllRead} className="text-xs font-medium text-[#9b6dff] hover:text-white transition-colors">
+              <button onClick={markAllRead} className="text-xs font-medium text-[#a99bf0] hover:text-white transition-colors">
                 Mark all read
               </button>
             )}
@@ -234,18 +234,18 @@ export default function NotificationBell({ myId, canOpenDirectMessages }: { myId
                 <button
                   key={item.id}
                   onClick={() => openNotification(item)}
-                  className={`w-full flex items-start gap-3 px-4 py-3 text-left border-b border-white/6 hover:bg-white/6 transition-colors ${item.readAt ? '' : 'bg-[#5d00f5]/10'}`}
+                  className={`w-full flex items-start gap-3 px-4 py-3 text-left border-b border-white/6 hover:bg-white/6 transition-colors ${item.readAt ? '' : 'bg-[#6b4fd8]/10'}`}
                 >
-                  <div className="relative shrink-0 w-10 h-10 rounded-full overflow-hidden bg-[#5d00f5]/25 flex items-center justify-center">
+                  <div className="relative shrink-0 w-10 h-10 rounded-full overflow-hidden bg-[#6b4fd8]/25 flex items-center justify-center">
                     {item.actor?.avatarUrl
                       ? <img src={item.actor.avatarUrl} alt="" className="w-full h-full object-cover" />
-                      : <span className="text-sm font-bold text-[#9b6dff]">{name[0]?.toUpperCase()}</span>}
+                      : <span className="text-sm font-bold text-[#a99bf0]">{name[0]?.toUpperCase()}</span>}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-white/75 leading-snug">{notificationText(item)}</p>
                     <p className="text-[11px] text-white/30 mt-1">{timeAgo(item.createdAt)}</p>
                   </div>
-                  {!item.readAt && <span className="w-2 h-2 rounded-full bg-[#5d00f5] mt-2 shrink-0" />}
+                  {!item.readAt && <span className="w-2 h-2 rounded-full bg-[#6b4fd8] mt-2 shrink-0" />}
                 </button>
               )
             })}

@@ -27,7 +27,7 @@ export default function CourseGrid({ allCourses }: { allCourses: Course[] }) {
 
   const courses = mine ? allCourses.filter(c => owned?.includes(c.slug)) : allCourses
   const tab = (active: boolean) =>
-    `px-4 py-2 rounded-full text-sm font-semibold transition-colors ${active ? 'bg-[#5d00f5]' : 'border border-white/15 text-white/60 hover:text-white'}`
+    `px-4 py-2 rounded-full text-sm font-semibold transition-colors ${active ? 'bg-[#6b4fd8]' : 'border border-white/15 text-white/60 hover:text-white'}`
 
   return (
     <>
@@ -54,12 +54,8 @@ export default function CourseGrid({ allCourses }: { allCourses: Course[] }) {
               href={course.externalLink ?? (mine ? `/courses/${course.slug}/content` : `/courses/${course.slug}`)}
               target={course.externalLink ? '_blank' : undefined}
               rel={course.externalLink ? 'noopener noreferrer' : undefined}
-              className="group relative overflow-hidden bg-white/5 border border-white/10 rounded-2xl p-7 transition-all hover:bg-white/8 hover:scale-[1.01] hover:shadow-xl"
+              className="group relative overflow-hidden bg-white/5 border border-white/10 rounded-2xl p-7 transition-all hover:bg-white/8"
             >
-              <div
-                className="absolute top-0 right-0 w-40 h-40 rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"
-                style={{ backgroundColor: course.accent }}
-              />
               <div className="relative">
                 {course.image && (
                   <div className="-mx-7 -mt-7 mb-5 h-36 overflow-hidden border-b border-white/10 bg-black/20 sm:h-40">
@@ -72,19 +68,13 @@ export default function CourseGrid({ allCourses }: { allCourses: Course[] }) {
                     />
                   </div>
                 )}
-                <div
-                  className="course-category-badge inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider mb-4 px-2.5 py-1 rounded-full"
-                  style={{ backgroundColor: `color-mix(in srgb, ${course.accent} 14.5098%, transparent)`, color: course.accentLight }}
-                >
-                  {course.badge}
-                </div>
                 <h2 className="font-bold text-lg text-white mb-2 leading-snug">
                   {course.title}
                 </h2>
                 <p className="text-white/45 text-sm leading-relaxed mb-5">{course.tagline}</p>
                 <div
                   className="flex items-center gap-1 text-sm font-medium transition-colors"
-                  style={{ color: course.accent === '#5d00f5' ? course.accentLight : course.accent }}
+                  style={{ color: course.accent === '#6b4fd8' ? course.accentLight : course.accent }}
                 >
                   View course{' '}
                   <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
