@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import ExternalCourseLanding from './ExternalCourseLanding'
 import { courses, getCourse } from '@/lib/courses'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -14,10 +16,25 @@ export function generateStaticParams() {
   return courses.map((course) => ({ slug: course.slug }))
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const course = getCourse((await params).slug)
+  if (!course?.externalLandingPage) return {}
+
+  return {
+    title: { absolute: `${course.title} | On Demand | HySky Society` },
+    description: course.tagline,
+    alternates: { canonical: `https://connect.hysky.org/courses/${course.slug}` },
+  }
+}
+
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const course = getCourse(slug)
   if (!course) notFound()
+
+  if (course.externalLandingPage && course.externalLink) {
+    return <ExternalCourseLanding course={course} enrollmentUrl={course.externalLink} />
+  }
 
   const contentPath = `/courses/${course.slug}/content`
 

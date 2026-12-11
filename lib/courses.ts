@@ -29,6 +29,7 @@ export type Course = {
   image?: string
   imageAlt?: string
   externalLink?: string
+  externalLandingPage?: boolean
   buyLink: string
   zeffyEmbedUrl?: string   // Zeffy checkout shown in the pop-up
   zeffyMatch?: string[]    // words in the Zeffy purchase that identify this course (webhook)
@@ -532,6 +533,7 @@ Participants will gain clarity on the roles of NASA, FAA, DOE, DOT, DoD, and Con
     image: '/courses/advanced-hydrogen-aerospace-technologies-design.jpg',
     imageAlt: 'Advanced hydrogen aerospace aircraft illuminated against a black background',
     externalLink: 'https://aiaa.mycrowdwisdom.com/diweb/catalog/item?id=14691996',
+    externalLandingPage: true,
     buyLink: 'https://aiaa.mycrowdwisdom.com/diweb/catalog/item?id=14691996',
     badge: 'Aerospace Technology',
     accent: 'rgb(var(--accent-teal))',
@@ -567,10 +569,10 @@ Participants will gain clarity on the roles of NASA, FAA, DOE, DOT, DoD, and Con
       { label: 'AIAA Student Member Price', price: '$495 USD' },
     ],
     outline: [
-      { title: 'Hydrogen and Cryogenic Fundamentals', points: ['4 hours'] },
-      { title: 'Hydrogen for Fixed-Wing Design', points: ['6 hours'] },
-      { title: 'Hydrogen-Powered eVTOL Design', points: ['8 hours'] },
-      { title: 'Airport Compatibility and Hydrogen Infrastructure', points: ['2 hours'] },
+      { title: 'Hydrogen and Cryogenic Fundamentals', points: ['4 hours', 'Study liquid hydrogen properties and the storage, insulation, transfer, and safety decisions that affect aircraft systems.'] },
+      { title: 'Hydrogen for Fixed-Wing Design', points: ['6 hours', 'Compare propulsion options and examine how fuel storage and powertrain integration affect aircraft layout, weight, and performance.'] },
+      { title: 'Hydrogen-Powered eVTOL Design', points: ['8 hours', 'Explore fuel cell and battery sizing, hybrid powertrains, and the demands of vertical takeoff, cruise, and landing.'] },
+      { title: 'Airport Compatibility and Hydrogen Infrastructure', points: ['2 hours', 'Consider airport fueling, ground operations, infrastructure, and the practical challenges of introducing hydrogen aircraft.'] },
     ],
     instructors: [],
     ceus: '20 hours / AIAA Certificate of Completion',

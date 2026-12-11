@@ -48,12 +48,14 @@ export default function CourseGrid({ allCourses }: { allCourses: Course[] }) {
       )}
 
       <div className="grid sm:grid-cols-2 gap-6">
-          {courses.map((course) => (
+          {courses.map((course) => {
+            const directExternalLink = course.externalLandingPage ? undefined : course.externalLink
+            return (
             <Link
               key={course.slug}
-              href={course.externalLink ?? (mine ? `/courses/${course.slug}/content` : `/courses/${course.slug}`)}
-              target={course.externalLink ? '_blank' : undefined}
-              rel={course.externalLink ? 'noopener noreferrer' : undefined}
+              href={directExternalLink ?? (mine ? `/courses/${course.slug}/content` : `/courses/${course.slug}`)}
+              target={directExternalLink ? '_blank' : undefined}
+              rel={directExternalLink ? 'noopener noreferrer' : undefined}
               className="group relative overflow-hidden bg-white/5 border border-white/10 rounded-2xl p-7 transition-all hover:bg-white/8"
             >
               <div className="relative">
@@ -81,7 +83,8 @@ export default function CourseGrid({ allCourses }: { allCourses: Course[] }) {
                 </div>
               </div>
             </Link>
-          ))}
+            )
+          })}
       </div>
     </>
   )
