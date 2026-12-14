@@ -28,7 +28,7 @@ export default function AboutPage() {
           Connecting hydrogen and aviation to enable <span className="whitespace-nowrap">zero-carbon</span> flight.
         </p>
         <div className="flex flex-wrap gap-4 items-center">
-          <a href="#membership" className="bg-accent-cyan hover:bg-white text-black font-black px-8 py-4 rounded-full text-base transition-all">
+          <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className="bg-accent-cyan hover:bg-white text-black font-black px-8 py-4 rounded-full text-base transition-all">
             Join Now
           </a>
           <Link href="/sign-in" prefetch={false} className="border border-black text-black hover:shadow-[0_0_20px_rgba(0,0,0,.2)] px-7 py-4 rounded-full text-base font-bold transition-all">
