@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useClerkSignedIn } from './useClerkSignedIn'
 import AppTopBar from './AppTopBar'
 import PublicSidebar from './PublicSidebar'
+import AppShell, { type SidebarData } from './AppShell'
 
 export default function PublicShellClient({
   children, isLoggedIn,
@@ -11,6 +12,20 @@ export default function PublicShellClient({
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const hasSession = useClerkSignedIn()
   const signedIn = isLoggedIn || hasSession
+  const [memberData, setMemberData] = useState<SidebarData | null>(null)
+
+  // Signed-in members get the same left menu as inside HySky Connect; visitors never make this call.
+  useEffect(() => {
+    if (!signedIn) return
+    let cancelled = false
+    fetch('/api/me/sidebar', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: SidebarData | null) => { if (!cancelled && data?.myId) setMemberData(data) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [signedIn])
+
+  if (memberData) return <AppShell sidebarData={memberData} noPadding>{children}</AppShell>
 
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: 'var(--bg-page)' }}>
