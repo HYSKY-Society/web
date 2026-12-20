@@ -12,9 +12,6 @@ export type OutlineSection = {
 
 export type Lecture = {
   title: string
-  videoUrl?: string
-  slidesUrl?: string
-  upcoming?: boolean
 }
 
 export type ReadingMaterial = {

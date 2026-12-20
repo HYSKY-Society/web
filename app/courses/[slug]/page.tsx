@@ -189,7 +189,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </h2>
           <div className="space-y-5">
             {course.outline.map((section, i) => (
-              <div key={section.title} className="border border-white/8 rounded-xl p-5">
+              <div key={section.title} className="rounded-xl p-5">
                 <div className="flex gap-3 mb-3">
                   <span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-[#fff]" style={{ backgroundColor: accent }}>
                     {i + 1}
@@ -217,21 +217,14 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </h2>
           <div className="space-y-3">
             {course.lectures.map((lecture, i) => (
-              <div key={lecture.title} className="flex items-start gap-4 border border-white/8 rounded-xl p-4">
+              <div key={lecture.title} className="flex items-start gap-4 rounded-xl p-4">
                 <span
                   className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-[#fff] mt-0.5"
-                  style={{ backgroundColor: lecture.upcoming ? '#ffffff15' : accent }}
+                  style={{ backgroundColor: accent }}
                 >
                   {i + 1}
                 </span>
-                <div className="flex-1 min-w-0">
-                  <div className={`text-sm font-medium leading-snug ${lecture.upcoming ? 'text-[#2a2540]/60' : 'text-[#2a2540]/90'}`}>
-                    {lecture.title}
-                    {lecture.upcoming && (
-                      <span className="ml-2 text-xs text-[#2a2540]/70">(Upcoming)</span>
-                    )}
-                  </div>
-                </div>
+                <div className="flex-1 min-w-0 text-sm font-medium leading-snug text-[#2a2540]/90">{lecture.title}</div>
               </div>
             ))}
           </div>
