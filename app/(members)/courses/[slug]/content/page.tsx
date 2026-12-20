@@ -8,6 +8,7 @@ import { getCourseContent } from '@/lib/course-content'
 import { SequentialCourse } from '@/components/SequentialCourse'
 import ReadingMaterials from '@/components/ReadingMaterials'
 import WorkshopContent from './WorkshopContent'
+import { CourseAdsMeasurement } from '@/components/CourseAdsMeasurement'
 import { getWorkshopPageData } from '@/lib/course-sections'
 import { canEditSections } from './sectionActions'
 import CourseCommunity from './CourseCommunity'
@@ -92,6 +93,7 @@ export default async function CourseContentPage({ params, searchParams }: { para
         <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Upon Completion</div>
         <div className="text-white font-semibold text-sm">{content.completion}</div>
       </div>
+      <CourseAdsMeasurement />
     </div>
   )
 }
