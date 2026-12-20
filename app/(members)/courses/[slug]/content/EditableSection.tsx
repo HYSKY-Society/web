@@ -9,8 +9,8 @@ import { ZeffyModal } from '@/components/ZeffyModal'
 // A course checkout a code's Enroll button can open (VIP Members page).
 export type Checkout = { slug: string; title: string; embedUrl: string }
 
-const card = 'rounded-[28px] bg-[#eef0fc] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff]'
-const inset = 'bg-[#e6e9fb] shadow-[inset_5px_5px_10px_rgba(69,59,95,.14),inset_-5px_-5px_10px_#ffffff]'
+const card = 'rounded-[28px] bg-[#eef0fc] border border-[#dcdff5] shadow-[0_2px_8px_rgba(69,59,95,.08)]'
+const inset = 'bg-[#e6e9fb] border border-[#d6d9f2]'
 const primary = 'inline-flex min-h-11 items-center justify-center rounded-full bg-[#5a3fb0] px-6 py-2.5 text-sm font-semibold text-[#fff] transition-colors hover:bg-[#453b5f] disabled:opacity-50'
 const ghost = 'inline-flex min-h-10 items-center justify-center rounded-full border border-[#5a3fb0] px-4 py-2 text-sm font-semibold text-[#5a3fb0] transition-colors hover:bg-[#f1f3ff] disabled:opacity-50'
 const field = 'w-full rounded-xl border border-[#c9cdeb] bg-[#fff] px-3 py-2 text-sm text-[#2a2540] outline-none focus:border-[#6b4fd8]'
