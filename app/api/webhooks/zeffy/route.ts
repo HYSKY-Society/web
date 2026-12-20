@@ -4,6 +4,7 @@ import { setUserTierByEmail, getUserByEmail, addCoursePurchase, addEventPurchase
 import type { Tier } from '@/lib/members'
 import { grantNewsSubscriptionByEmail } from '@/lib/news'
 import { courses } from '@/lib/courses'
+import { findUserByExactName, sendCourseLinkDm } from '@/lib/course-purchase-dm'
 
 // Zeffy webhook payload: PaymentCompletedEvent
 // { type: "payment.completed", data: { description, campaign_type, items[], buyer: { email } } }
@@ -101,9 +102,16 @@ export async function POST(req: NextRequest) {
     }
 
   } else if (courseSlug) {
-    if (courseBuyer) {
-      await addCoursePurchase(courseBuyer.id, courseSlug)
-      console.log(`[zeffy-webhook] Course: granted ${email} access to ${courseSlug}`)
+    // Exact email match first; if none, the one account with the buyer's exact
+    // first and last name (only when no other account has that name).
+    const firstName = String(buyer?.first_name ?? buyer?.firstName ?? '')
+    const lastName = String(buyer?.last_name ?? buyer?.lastName ?? '')
+    const matched = courseBuyer ?? await findUserByExactName(firstName, lastName)
+    if (matched) {
+      await addCoursePurchase(matched.id, courseSlug)
+      console.log(`[zeffy-webhook] Course: granted ${courseBuyer ? 'email' : 'name'} match access to ${courseSlug}`)
+      const course = courses.find((c) => c.slug === courseSlug)
+      if (course) await sendCourseLinkDm(matched.id, course).catch((e) => console.error('[zeffy-webhook] Course DM failed', e))
     } else {
       await addPendingPurchase(email, { courseSlug })
       console.log(`[zeffy-webhook] Course: no account yet, ${email} pending ${courseSlug}`)
