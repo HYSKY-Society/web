@@ -1,17 +1,19 @@
 'use server'
 import { currentUser } from '@clerk/nextjs/server'
 import { db } from '@/lib/db'
-import { feedPosts, feedPostLikes, feedPostReplies, notifications, userProfiles, users, pendingTiers } from '@/lib/schema'
+import { feedPosts, feedPostLikes, feedPostReplies, notifications, userProfiles, pendingTiers } from '@/lib/schema'
 import { createNotification, notifyNewPost, removeNotification } from '@/lib/notifications'
-import { eq, and, inArray, sql, ne, or, notInArray } from 'drizzle-orm'
+import { eq, and, inArray, sql } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
-import { getUserTier, canUseCommunity } from '@/lib/members'
+import { getUserTier, canUseCommunity, OPEN_COMMUNITY } from '@/lib/members'
 import { isFeedModerator } from '@/lib/admin'
 import { fetchLinkPreview } from '@/lib/link-preview'
 import { fromDateTimeLocal, isValidTimeZone } from '@/lib/event-time'
 import { canUseCourseCommunity, communityHref, courseOfPost, courseTagLine, getClassmates, postHref } from '@/lib/course-feed'
 
+// Every signed-in member may post while OPEN_COMMUNITY is on, so skip the tier lookup then.
 async function canPublish(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>): Promise<boolean> {
+  if (OPEN_COMMUNITY) return true
   const tier = await getUserTier(user.id)
   return canUseCommunity(tier)
 }
