@@ -114,8 +114,7 @@ export default function AppSidebar({
         />
 
         <SidebarSection label="Discover" collapsed={collapsed} />
-        <SidebarItem href="/courses" icon="courses" label="Course Catalog" onClick={onClose} collapsed={collapsed} />
-        <SidebarItem href="/courses?view=mine" icon="graduation" label="My Courses" onClick={onClose} collapsed={collapsed} />
+        <SidebarItem href="/courses" icon="graduation" label="Courses" onClick={onClose} collapsed={collapsed} />
 
         <SidebarSection label="Membership" collapsed={collapsed} />
         <SidebarItem
