@@ -56,6 +56,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const accent = course.accent
   const embedUrl = course.zeffyEmbedUrl ?? ZEFFY.membership
   const price = course.listPrice ?? course.fees[0]?.price ?? ''
+  const classCount = course.highlights.find((h) => h.label === 'Classes')?.value
   return (
     <PublicShell>
     <CourseBuyerRedirect slug={course.slug} />
@@ -74,7 +75,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <div className="mt-7 flex flex-wrap items-center gap-5">
             <EnrollButton
               autoOpen
-              label={`Enroll · ${price}`}
+              label={`Register · ${price}`}
               courseSlug={course.slug}
               courseTitle={course.title}
               courseImage={course.image}
@@ -121,9 +122,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ['Log in', 'Log in or create a free HySky Connect account. Use the same email when you buy.'],
-            ['Enroll', `${price} for non-VIP${course.vipPrice ? `, ${course.vipPrice} for VIP members (code on the VIP Members page)` : ''}.`],
-            ['Check your email', 'Check your email for your receipt.'],
-            ['Start learning', 'Your course opens right after you pay, and stays under Courses → My Courses.'],
+            ['Register', `Buy one ticket for all ${classCount ? classCount.toLowerCase() : 'classes'}. ${price} for non-VIP${course.vipPrice ? `, ${course.vipPrice} for VIP members` : ''}.`],
+            ['Check your email', 'Check your email for your receipt and course link.'],
+            ['Watch on demand', 'Open the course under Courses → My Courses and watch at your own pace.'],
           ].map(([step, text], i) => (
             <li key={step} className={`rounded-2xl p-5 ${inset}`}>
               <span className={`${grotesk.className} inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#453b5f] text-sm font-bold text-[#fff]`}>{i + 1}</span>
