@@ -50,7 +50,14 @@ export async function requestCertificate(_prev: CertificateRequestState, formDat
   ]
 
   const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) return { error: 'Requests are not available right now. Please email d@hy-sky.net.' }
+  if (!apiKey) {
+    // Local preview has no email key: log the request so the flow can still be tested.
+    if (process.env.NODE_ENV !== 'production') {
+      console.log('[certificate request]', Object.fromEntries(rows))
+      return { success: true }
+    }
+    return { error: 'Requests are not available right now. Please email d@hy-sky.net.' }
+  }
 
   const { error } = await new Resend(apiKey).emails.send({
     from: FROM_EMAIL,
