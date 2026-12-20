@@ -66,8 +66,7 @@ export default async function CourseContentPage({ params, searchParams }: { para
       </Link>
 
       <div
-        className="relative overflow-hidden rounded-3xl p-8 sm:p-10 mb-8"
-        style={{ background: '#ffffff', border: '1px solid #dbe0f7' }}
+        className="relative overflow-hidden rounded-[28px] p-8 sm:p-10 mb-8 bg-[#eef0fc] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff]"
       >
         <div className="relative">
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">{course.title}</h1>
@@ -89,7 +88,7 @@ export default async function CourseContentPage({ params, searchParams }: { para
         </div>
       )}
 
-      <div className="mt-8 rounded-2xl p-6 text-center border border-white/10 bg-white/5">
+      <div className="mt-8 rounded-[28px] p-6 text-center bg-[#eef0fc] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff]">
         <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Upon Completion</div>
         <div className="text-white font-semibold text-sm">{content.completion}</div>
       </div>

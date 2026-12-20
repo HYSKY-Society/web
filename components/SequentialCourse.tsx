@@ -211,7 +211,7 @@ export function SequentialCourse({
   return (
     <>
       {guidebook && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-5">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-[#eef0fc] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff] p-5">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-white/60">Course resource</div>
             <div className="mt-1 font-semibold text-white">{guidebook.title}</div>
@@ -223,7 +223,7 @@ export function SequentialCourse({
         </div>
       )}
 
-      <div className="mb-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+      <div className="mb-6 rounded-[28px] bg-[#eef0fc] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff] p-5">
         <div className="mb-2 flex items-center justify-between gap-4 text-sm">
           <span className="font-semibold">Course progress</span>
           <span className="text-white/55">{completedCount} of {lessons.length} lessons complete</span>
@@ -256,7 +256,7 @@ export function SequentialCourse({
             <section
               id={`lesson-${lesson.id}`}
               key={lesson.id}
-              className="scroll-mt-20 overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition-colors"
+              className="scroll-mt-20 overflow-hidden rounded-[28px] bg-[#eef0fc] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff] transition-colors"
             >
               <div className="flex items-center gap-4 p-6 pb-4">
                 <div
