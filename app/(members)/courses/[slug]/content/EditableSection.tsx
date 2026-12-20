@@ -214,7 +214,7 @@ function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
           <ZeffyModal
             isOpen={enrolling}
             onClose={() => setEnrolling(false)}
-            title={`${checkout.title}: ${code} copied, paste at checkout`}
+            title={`${checkout.title}: use code ${code} at checkout`}
             options={[{ label: checkout.title, icon: '', embedUrl: checkout.embedUrl }]}
           />
         </>
