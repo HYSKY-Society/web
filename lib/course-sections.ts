@@ -13,9 +13,10 @@ export const SECTION_INFO: Record<SectionKey, { title: string; empty: string }> 
 }
 
 // text: a paragraph. link: a hyperlink or button. video: a Vimeo/YouTube link shown as a player. file: an uploaded file.
+// code: a discount (or other) code shown with a Copy button; the code is stored in body.
 export type SectionItem = {
   id: string
-  kind: 'text' | 'link' | 'video' | 'file'
+  kind: 'text' | 'link' | 'video' | 'file' | 'code'
   title: string
   body?: string
   url?: string
@@ -124,4 +125,23 @@ export async function getSessionMedia(courseSlug: string): Promise<Record<number
 
 export async function saveSessionMedia(courseSlug: string, session: number, media: SessionMedia) {
   await saveRow(courseSlug, `session-${session}`, JSON.stringify(media))
+}
+
+// VIP Members page items, kept in the same table under a fixed key (not a real course).
+const VIP_KEY = 'vip-members'
+
+export async function getVipSection(): Promise<SectionItem[]> {
+  await ensureTable()
+  const rows = await db.select().from(courseSections)
+    .where(and(eq(courseSections.courseSlug, VIP_KEY), eq(courseSections.section, 'items')))
+  try {
+    const parsed = JSON.parse(rows[0]?.items ?? '[]')
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export async function saveVipSection(items: SectionItem[]) {
+  await saveRow(VIP_KEY, 'items', JSON.stringify(items))
 }

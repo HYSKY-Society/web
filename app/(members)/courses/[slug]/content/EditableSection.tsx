@@ -3,7 +3,7 @@ import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { upload } from '@vercel/blob/client'
 import type { SectionItem } from '@/lib/course-sections'
-import { saveSection } from './sectionActions'
+import { saveSection, saveVipItems } from './sectionActions'
 
 const card = 'rounded-[28px] bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff]'
 const inset = 'bg-[#e6e9fb] shadow-[inset_5px_5px_10px_rgba(69,59,95,.14),inset_-5px_-5px_10px_#ffffff]'
@@ -12,7 +12,7 @@ const ghost = 'inline-flex min-h-10 items-center justify-center rounded-full bor
 const field = 'w-full rounded-xl border border-[#c9cdeb] bg-[#fff] px-3 py-2 text-sm text-[#2a2540] outline-none focus:border-[#6b4fd8]'
 const textLink = 'text-[#5a3fb0] underline decoration-[#a99bf0] underline-offset-2 hover:text-[#453b5f]'
 
-const ADD_LABELS: Record<SectionItem['kind'], string> = { text: '+ Text', link: '+ Link or button', video: '+ Video', file: '+ Upload file' }
+const ADD_LABELS: Record<SectionItem['kind'], string> = { text: '+ Text', link: '+ Link or button', video: '+ Video', file: '+ Upload file', code: '+ Code' }
 
 // One editable section of the buyers-only workshop page. Buyers see the items;
 // the owner account also sees an Edit button to add, change, reorder or remove them.
@@ -25,6 +25,7 @@ export default function EditableSection({
   embeds,
   canEdit,
   headingClass,
+  vip = false,
 }: {
   courseSlug: string
   section: string
@@ -34,6 +35,7 @@ export default function EditableSection({
   embeds: Record<string, string>
   canEdit: boolean
   headingClass: string
+  vip?: boolean // VIP Members page: saves to the VIP list instead of a workshop section
 }) {
   const router = useRouter()
   const [editing, setEditing] = useState(false)
@@ -70,7 +72,7 @@ export default function EditableSection({
   function save() {
     setError(null)
     startSaving(async () => {
-      const result = await saveSection(courseSlug, section, draft)
+      const result = vip ? await saveVipItems(draft) : await saveSection(courseSlug, section, draft)
       if (!result.ok) return setError(result.error ?? 'Could not save.')
       setEditing(false)
       router.refresh()
@@ -115,6 +117,12 @@ export default function EditableSection({
                 {item.kind === 'text' ? 'Heading (optional)' : 'Title'}
                 <input className={`${field} mt-1`} value={item.title} onChange={(e) => update(item.id, { title: e.target.value })} />
               </label>
+              {item.kind === 'code' && (
+                <label className="block text-xs font-semibold text-[#453b5f]">
+                  Code
+                  <input className={`${field} mt-1 font-mono`} value={item.body ?? ''} placeholder="e.g. WORKSHOP60VIP" onChange={(e) => update(item.id, { body: e.target.value })} />
+                </label>
+              )}
               {item.kind === 'text' && (
                 <label className="block text-xs font-semibold text-[#453b5f]">
                   Text
@@ -174,7 +182,31 @@ export default function EditableSection({
   )
 }
 
+function CopyCode({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false)
+  return (
+    <div className={`mt-2 inline-flex items-center gap-3 rounded-2xl px-4 py-2 ${inset}`}>
+      <code className="font-mono text-base font-bold tracking-wider text-[#453b5f]">{code}</code>
+      <button
+        type="button"
+        className={ghost}
+        onClick={() => navigator.clipboard.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) })}
+      >
+        {copied ? 'Copied' : 'Copy'}
+      </button>
+    </div>
+  )
+}
+
 function ItemView({ item, embed }: { item: SectionItem; embed?: string }) {
+  if (item.kind === 'code') {
+    return (
+      <div className="py-1">
+        {item.title && <h3 className="text-lg font-semibold text-[#453b5f]">{item.title}</h3>}
+        {item.body && <CopyCode code={item.body} />}
+      </div>
+    )
+  }
   if (item.kind === 'text') {
     return (
       <div>

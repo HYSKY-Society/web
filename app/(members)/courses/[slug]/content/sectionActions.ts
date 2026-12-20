@@ -3,7 +3,7 @@ import { currentUser } from '@clerk/nextjs/server'
 import { revalidatePath } from 'next/cache'
 import { isDirectoryAdmin } from '@/lib/admin'
 import { getCourse } from '@/lib/courses'
-import { cleanUrl, isSectionKey, saveCourseSection, saveSessionMedia, videoEmbedUrl, type SectionItem } from '@/lib/course-sections'
+import { cleanUrl, isSectionKey, saveCourseSection, saveVipSection, saveSessionMedia, videoEmbedUrl, type SectionItem } from '@/lib/course-sections'
 
 // Only d@hy-sky.net may edit workshop sections.
 export async function canEditSections(): Promise<boolean> {
@@ -12,15 +12,12 @@ export async function canEditSections(): Promise<boolean> {
   return isDirectoryAdmin(email)
 }
 
-const KINDS = new Set(['text', 'link', 'video', 'file'])
+const KINDS = new Set(['text', 'link', 'video', 'file', 'code'])
 const clip = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
 
-export async function saveSection(courseSlug: string, section: string, raw: unknown): Promise<{ ok: boolean; error?: string }> {
-  if (!(await canEditSections())) return { ok: false, error: 'Only the HySky owner account can edit this page.' }
-  const course = getCourse(courseSlug)
-  if (!course?.workshopLanding || !isSectionKey(section)) return { ok: false, error: 'Unknown section.' }
-  if (!Array.isArray(raw) || raw.length > 100) return { ok: false, error: 'Too many items.' }
-
+// Check and tidy items sent from the editor. Returns an error message instead when something is wrong.
+function cleanItems(raw: unknown): SectionItem[] | string {
+  if (!Array.isArray(raw) || raw.length > 100) return 'Too many items.'
   const items: SectionItem[] = []
   for (const entry of raw as Record<string, unknown>[]) {
     const kind = String(entry?.kind)
@@ -30,16 +27,35 @@ export async function saveSection(courseSlug: string, section: string, raw: unkn
       kind: kind as SectionItem['kind'],
       title: clip(entry.title, 200),
       body: clip(entry.body, 5000) || undefined,
-      url: cleanUrl(entry.url),
+      url: kind === 'text' || kind === 'code' ? undefined : cleanUrl(entry.url),
       asButton: kind === 'link' ? Boolean(entry.asButton) : undefined,
     }
-    if (kind !== 'text' && !item.url) return { ok: false, error: `"${item.title || kind}" needs a full link starting with https://` }
+    if (kind !== 'text' && kind !== 'code' && !item.url) return `"${item.title || kind}" needs a full link starting with https://`
+    if (kind === 'code' && !item.body) return `"${item.title || 'Code'}" needs a code.`
     if (kind === 'text' && !item.title && !item.body) continue
     items.push(item)
   }
+  return items
+}
 
+export async function saveSection(courseSlug: string, section: string, raw: unknown): Promise<{ ok: boolean; error?: string }> {
+  if (!(await canEditSections())) return { ok: false, error: 'Only the HySky owner account can edit this page.' }
+  const course = getCourse(courseSlug)
+  if (!course?.workshopLanding || !isSectionKey(section)) return { ok: false, error: 'Unknown section.' }
+  const items = cleanItems(raw)
+  if (typeof items === 'string') return { ok: false, error: items }
   await saveCourseSection(courseSlug, section, items)
   revalidatePath(`/courses/${courseSlug}/content`)
+  return { ok: true }
+}
+
+// VIP Members page items (perks, codes, links), stored like a workshop section under "vip-members".
+export async function saveVipItems(raw: unknown): Promise<{ ok: boolean; error?: string }> {
+  if (!(await canEditSections())) return { ok: false, error: 'Only the HySky owner account can edit this page.' }
+  const items = cleanItems(raw)
+  if (typeof items === 'string') return { ok: false, error: items }
+  await saveVipSection(items)
+  revalidatePath('/vip')
   return { ok: true }
 }
 

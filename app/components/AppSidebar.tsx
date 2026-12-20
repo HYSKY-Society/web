@@ -122,6 +122,14 @@ export default function AppSidebar({
         {!collapsed && (
           <MembershipPlanButton tierLabel={tierLabel} isVip={canUseVipCommunity} />
         )}
+        <SidebarItem
+          href="/vip"
+          icon={canUseVipCommunity ? 'ticket' : 'lock'}
+          label="VIP Members"
+          onClick={onClose}
+          collapsed={collapsed}
+          locked={!canUseVipCommunity}
+        />
         <SidebarItem href="/profile" icon="profile" label="My Profile" onClick={onClose} collapsed={collapsed} />
 
         {/* ── Admin ─────────────────────────────────────────────── */}
