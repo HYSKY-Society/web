@@ -36,7 +36,6 @@ export default function NewsletterPopup() {
                 title="Signup form powered by Zeffy"
                 style={{ position: 'absolute', border: 0, top: 0, left: 0, bottom: 0, right: 0, width: '100%', height: '100%' }}
                 src="https://www.zeffy.com/en-US/embed/newsletter-form/sign-up-for-our-newsletter-291"
-                allowTransparency={true}
               />
             </div>
           </div>

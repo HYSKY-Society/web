@@ -145,7 +145,6 @@ export function ZeffyModal({
               title={options[selectedIdx].label}
               src={options[selectedIdx].embedUrl}
               style={{ position: 'absolute', border: 0, top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' }}
-              allowTransparency={true}
             />
           </div>
         </section>
