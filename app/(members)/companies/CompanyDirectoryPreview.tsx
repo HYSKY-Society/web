@@ -64,7 +64,7 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
           <Link
             key={company.slug}
             href={`/companies/${company.slug}`}
-            className="group flex min-h-64 flex-col rounded-2xl border border-white/10 bg-white/5 p-5 transition-all hover:-translate-y-0.5 hover:border-[#6b4fd8]/40 hover:bg-white/8"
+            className="group flex flex-col rounded-2xl border border-white/10 bg-white/5 p-4 transition-all hover:-translate-y-0.5 hover:border-[#6b4fd8]/40 hover:bg-white/8"
           >
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">
@@ -75,20 +75,22 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
               </div>
             </div>
 
-            <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-white/55">{company.summary}</p>
+            {company.summary && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/55">{company.summary}</p>}
 
-            <div className="mt-4 space-y-2 text-xs text-white/45">
-              <div className="flex items-start gap-2">
-                <SidebarIcon name="location" className="h-4 w-4" />
-                <span>{companyLocation(company) || 'Location not listed'}</span>
+            {/* Only show details a company actually has, so cards stay short. */}
+            {(companyLocation(company) || company.website) && (
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/45">
+                {companyLocation(company) && (
+                  <span className="flex items-center gap-1.5"><SidebarIcon name="location" className="h-3.5 w-3.5" />{companyLocation(company)}</span>
+                )}
+                {company.website && (
+                  <span className="flex min-w-0 items-center gap-1.5"><SidebarIcon name="globe" className="h-3.5 w-3.5" /><span className="truncate">{company.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></span>
+                )}
               </div>
-              <div className="flex items-center gap-2">
-                <SidebarIcon name="globe" className="h-4 w-4" />
-                <span className="truncate">{company.website || 'Website not listed'}</span>
-              </div>
-            </div>
+            )}
 
-            <div className="mt-auto flex items-center justify-between border-t border-white/8 pt-4 text-xs">
+            <div className="h-3" />
+            <div className="mt-auto flex items-center justify-between border-t border-white/8 pt-3 text-xs">
               <span className="text-white/40">{company.contacts.length} Connect contact{company.contacts.length === 1 ? '' : 's'}</span>
               <span className="font-medium text-[#a99bf0] group-hover:underline">View company →</span>
             </div>
