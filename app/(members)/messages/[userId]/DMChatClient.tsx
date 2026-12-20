@@ -104,7 +104,7 @@ export default function DMChatClient({
                     : part,
                 )}
                 <span className={`block text-[10px] mt-0.5 text-right ${isMine ? 'text-white/80' : 'text-white/60'}`}>
-                  {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  {new Date(msg.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Chicago' })}
                 </span>
               </div>
             </div>
