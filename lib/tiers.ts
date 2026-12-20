@@ -27,7 +27,7 @@ export function hasVipCommunityAccess(tier: string): boolean {
 // Messaging and feed posting are open to every signed-in member (Dec 2026).
 // Set OPEN_COMMUNITY to false to put them back behind VIP Connect.
 // Full profiles, contact details and course discounts stay VIP-only either way.
-export const OPEN_COMMUNITY = false
+export const OPEN_COMMUNITY = true
 
 export function canUseCommunity(tier: string): boolean {
   return OPEN_COMMUNITY || hasVipCommunityAccess(tier)
