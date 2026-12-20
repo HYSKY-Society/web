@@ -11,7 +11,6 @@ import Link from 'next/link'
 import { events as allEvents } from '@/lib/events'
 import { FLYING_HY_WIX_URL } from '@/lib/flying-hy-url'
 import { courses as allCourses } from '@/lib/courses'
-import { getRecentBlogPosts, type WixPost } from '@/lib/wix'
 import { getUserTier, canUseCommunity } from '@/lib/members'
 import { getAdminEmails, isFeedModerator } from '@/lib/admin'
 import { isValidTimeZone } from '@/lib/event-time'
@@ -147,51 +146,6 @@ function MemberEventsCard({ events }: { events: MemberEventItem[] }) {
   )
 }
 
-// ── Blog Post Card ────────────────────────────────────────────────────────────
-
-function BlogPostCard({ post }: { post: WixPost }) {
-  const url = post.url ? post.url.base + post.url.path : '#'
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block rounded-2xl overflow-hidden transition-all hover:border-white/20"
-      style={{ background: 'var(--bg-card)', border: '1px solid var(--border-muted)' }}
-    >
-      {post.coverMedia?.image?.url && (
-        <div className="aspect-[16/6] overflow-hidden">
-          <img
-            src={post.coverMedia.image.url}
-            alt={post.title}
-            className="w-full h-full object-cover"
-          />
-        </div>
-      )}
-      <div className="p-4">
-        <div className="flex items-center gap-2 mb-2">
-          <span
-            className="text-[10px] font-bold px-2 py-0.5 rounded"
-            style={{ background: 'rgb(var(--accent-cyan) / .12)', color: 'rgb(var(--accent-cyan))' }}
-          >
-            HySky BLOG
-          </span>
-          {post.firstPublishedDate && (
-            <span className="text-xs text-white/30">{timeLabel(post.firstPublishedDate)}</span>
-          )}
-        </div>
-        <h3 className="text-sm font-semibold text-white leading-snug mb-1.5 line-clamp-2">
-          {post.title}
-        </h3>
-        {post.excerpt && (
-          <p className="text-xs text-white/50 leading-relaxed line-clamp-3">{post.excerpt}</p>
-        )}
-        <p className="mt-2 text-xs text-accent-cyan/70">Read more →</p>
-      </div>
-    </a>
-  )
-}
-
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default async function FeedPage() {
@@ -204,7 +158,7 @@ export default async function FeedPage() {
   const canUseVipCommunity = canUseCommunity(viewerTier)
   const canModerateFeed = isFeedModerator(clerkEmail)
 
-  const [rawPosts, myLikesRes, myProfile, _blogPosts] = await Promise.all([
+  const [rawPosts, myLikesRes, myProfile] = await Promise.all([
     db
       .select({
         id: feedPosts.id,
@@ -239,8 +193,6 @@ export default async function FeedPage() {
       .from(userProfiles)
       .where(eq(userProfiles.userId, clerkUser.id))
       .limit(1),
-
-    getRecentBlogPosts(14, 5),
   ])
 
   // Fetch all signed-in members for mention autocomplete (all logged-in members can tag)
@@ -421,10 +373,8 @@ export default async function FeedPage() {
     }
   })
 
-  // Merge posts and blog posts sorted by date
   type FeedItem =
     | { kind: 'post'; post: PostData; date: Date }
-    | { kind: 'blog'; post: WixPost; date: Date }
 
   const feedItems: FeedItem[] = posts.map((p) => ({
     kind: 'post' as const,
@@ -503,9 +453,7 @@ export default async function FeedPage() {
           </div>
         ) : (
           feedItems.map((item) =>
-            item.kind === 'post'
-              ? <FeedPostCard key={item.post.id} post={item.post} canUseVipCommunity={canUseVipCommunity} canModerate={canModerateFeed} mentionMembers={mentionMembers} currentUserId={clerkUser.id} />
-              : <BlogPostCard key={item.post.id} post={item.post} />
+            <FeedPostCard key={item.post.id} post={item.post} canUseVipCommunity={canUseVipCommunity} canModerate={canModerateFeed} mentionMembers={mentionMembers} currentUserId={clerkUser.id} />
           )
         )}
       </div>
