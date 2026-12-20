@@ -15,12 +15,16 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
   const countries = ['All countries', ...Array.from(new Set(
     companies.map((company) => company.country).filter((value): value is string => Boolean(value)),
   )).sort()]
-  const normalizedQuery = query.trim().toLowerCase()
+  // Every word typed must appear somewhere on the company: name, industry, location,
+  // "What we do", website, or a contact's name or title. Word order doesn't matter.
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   const filtered = companies.filter((company) => {
     const matchesCountry = country === 'All countries' || company.country === country
-    const matchesQuery = !normalizedQuery || [company.name, company.category, companyLocation(company)]
-      .some((value) => value.toLowerCase().includes(normalizedQuery))
-    return matchesCountry && matchesQuery
+    const haystack = [
+      company.name, company.category, companyLocation(company), company.summary, company.website,
+      ...company.contacts.flatMap((contact) => [contact.name, contact.title]),
+    ].filter(Boolean).join(' ').toLowerCase()
+    return matchesCountry && words.every((word) => haystack.includes(word))
   })
 
   return (
@@ -33,7 +37,7 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by company, specialty, or location…"
+            placeholder="Search companies, what they do, location, or people…"
             className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-10 pr-4 text-sm text-white placeholder-white/30 outline-none transition-colors focus:border-[#6b4fd8]/50"
           />
         </label>
