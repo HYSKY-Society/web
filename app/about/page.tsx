@@ -10,13 +10,6 @@ import VipTiersButton from './VipTiersButton'
 // Space Grotesk headings, Violet buttons. Colors are fixed so the page
 // looks the same whatever theme a visitor's device uses.
 
-// Membership tiers are hidden for now so visitors don't think a free account costs money.
-// Set to true to show the tiers section again.
-const SHOW_MEMBERSHIP_TIERS = false
-
-const JOIN_URL = 'https://www.zeffy.com/en-US/ticketing/hysky-societys-membership'
-
-
 // Why join: what a free account gives, and what VIP adds. Keep in step with lib/tiers.ts (OPEN_COMMUNITY).
 const FREE_BENEFITS = [
   'Message hydrogen and aviation pros directly',
@@ -119,22 +112,6 @@ export default function AboutPage() {
               {courses.map((course) => <CourseCard key={course.slug} course={course} variant="brand" />)}
             </div>
           </section>
-
-          {SHOW_MEMBERSHIP_TIERS && (
-          <section id="membership" className={`${card} p-6 sm:p-10`}>
-            <h2 className={h2}>
-              Choose your <span className="text-[#6b4fd8]">tier</span>
-            </h2>
-            <p className="text-[#2a2540]/80 mb-10">Annual, tax-deductible donation. Tiers and prices are on our membership page.</p>
-            {/* Tiers live only on Zeffy so they stay current without site changes. */}
-            <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className={primaryBtn}>
-              See Membership Tiers →
-            </a>
-            <p className="text-[#2a2540]/80 mt-8">
-              Just exploring? <Link href="/sign-up" prefetch={false} className="underline hover:text-[#5a3fb0]">Join free</Link>.
-            </p>
-          </section>
-          )}
 
           {/* Closing call to action: a free account is the goal of this page. */}
           <section className={`${card} px-6 py-14 text-center sm:px-12`}>
