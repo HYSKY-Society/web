@@ -29,7 +29,6 @@ export async function requestCertificate(_prev: CertificateRequestState, formDat
 
   const name = String(formData.get('certificateName') ?? '').trim().slice(0, 120)
   const email = String(formData.get('email') ?? '').trim().slice(0, 200)
-  const organization = String(formData.get('organization') ?? '').trim().slice(0, 160)
   if (!name) return { error: 'Please enter your name as it should appear on the certificate.' }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Please enter a valid email address.' }
 
@@ -42,8 +41,9 @@ export async function requestCertificate(_prev: CertificateRequestState, formDat
   const rows: Array<[string, string]> = [
     ['Name on certificate', name],
     ['Send certificate to', email],
-    ['Organization', organization || '—'],
     ['Course', course.title],
+    ['Credit (CEU/PDH)', course.ceus],
+    ['Course ID', slug],
     ['Requested on', requestedOn],
     ['Lessons completed', `${doneCount} of ${total}`],
     ['Connect account', accountEmail],

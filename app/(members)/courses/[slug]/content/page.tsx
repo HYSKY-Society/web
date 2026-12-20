@@ -60,7 +60,7 @@ export default async function CourseContentPage({ params, searchParams }: { para
 
   const [completedLessonIds, [viewerProfile]] = await Promise.all([
     getCompletedLessonIds(user!.id, slug),
-    db.select({ displayName: userProfiles.displayName, company: userProfiles.company }).from(userProfiles).where(eq(userProfiles.userId, user!.id)).limit(1),
+    db.select({ displayName: userProfiles.displayName }).from(userProfiles).where(eq(userProfiles.userId, user!.id)).limit(1),
   ])
   const viewerEmail = user!.emailAddresses.find((e) => e.id === user!.primaryEmailAddressId)?.emailAddress ?? ''
   const viewerName = viewerProfile?.displayName?.trim() || [user!.firstName, user!.lastName].filter(Boolean).join(' ')
@@ -104,7 +104,6 @@ export default async function CourseContentPage({ params, searchParams }: { para
         courseSlug={slug}
         defaultName={viewerName}
         defaultEmail={viewerEmail}
-        defaultOrganization={viewerProfile?.company ?? ''}
       />
       <CourseAdsMeasurement />
     </div>
