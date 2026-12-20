@@ -20,6 +20,7 @@ import {
 import { ensureZohoProfileDetailsTable } from '@/lib/zoho-crm'
 import { notifyMembershipChanged } from '@/lib/membership-events'
 import { addManualMember, ManualMemberError, type AddMemberState } from '@/lib/manual-members'
+import { placeLabel } from '@/lib/place'
 
 const TIERS = new Set(['free', 'member_courses', 'member_courses_events', 'member_full'])
 
@@ -162,7 +163,7 @@ export async function savePerson(formData: FormData) {
       displayName,
       headline: nullable(formData, 'headline'),
       bio: nullable(formData, 'bio'),
-      location: nullable(formData, 'location'),
+      location: placeLabel(contactCity, contactState, contactCountry) ?? nullable(formData, 'location'),
       company: company?.name ?? null,
       jobTitle,
       website: nullable(formData, 'website'),
@@ -177,7 +178,7 @@ export async function savePerson(formData: FormData) {
         displayName,
         headline: nullable(formData, 'headline'),
         bio: nullable(formData, 'bio'),
-        location: nullable(formData, 'location'),
+        location: placeLabel(contactCity, contactState, contactCountry) ?? nullable(formData, 'location'),
         company: company?.name ?? null,
         jobTitle,
         website: nullable(formData, 'website'),

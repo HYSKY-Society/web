@@ -6,6 +6,7 @@ import { revalidatePath, updateTag } from 'next/cache'
 import { COMPANY_DIRECTORY_TAG } from '@/lib/company-directory'
 import { upsertProfileContacts } from '@/lib/profile-contacts'
 import { isAdmin } from '@/lib/admin'
+import { placeLabel } from '@/lib/place'
 
 export async function saveProfile(
   _prev: { error?: string; success?: boolean },
@@ -41,7 +42,7 @@ export async function saveProfile(
     displayName: str('displayName'),
     headline:    str('headline'),
     bio:         str('bio'),
-    location:    str('location'),
+    location:    placeLabel(str('contactCity'), str('contactState'), str('contactCountry')) ?? str('location'),
     company:     str('company'),
     jobTitle:    str('jobTitle'),
     avatarUrl:   str('avatarUrl'),

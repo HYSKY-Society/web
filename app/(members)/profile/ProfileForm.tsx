@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import { upload } from '@vercel/blob/client'
 import { useClerk } from '@clerk/nextjs'
 import { saveProfile } from './actions'
 import type { ProfileContact, UserProfile } from '@/lib/schema'
@@ -81,12 +82,15 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
     setUploading(true)
     setUploadError('')
     try {
-      const fd = new FormData()
-      fd.append('file', file)
-      const res = await fetch('/api/feed/upload', { method: 'POST', body: fd })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error ?? 'Upload failed')
-      setAvatarUrl(data.url)
+      if (!file.type.startsWith('image/')) throw new Error('Please choose an image (JPG, PNG or WebP).')
+      if (file.size > 8 * 1024 * 1024) throw new Error('Photo is too large (max 8 MB).')
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').substring(0, 80)
+      const blob = await upload(`avatars/${Date.now()}_${safeName}`, file, {
+        access: 'public',
+        handleUploadUrl: '/api/feed/upload',
+        clientPayload: JSON.stringify({ kind: 'avatar' }),
+      })
+      setAvatarUrl(blob.url)
     } catch (err) {
       setUploadError(err instanceof Error ? err.message : 'Upload failed')
     } finally {
@@ -169,7 +173,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
               <p className="text-xs text-red-400">{uploadError}</p>
             )}
             {!uploadError && (
-              <p className="text-xs text-white/25">JPG, PNG, WebP — max 4 MB</p>
+              <p className="text-xs text-white/25">JPG, PNG, WebP — max 8 MB</p>
             )}
           </div>
         </div>
@@ -215,10 +219,11 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
           <Field label="Company / Organization" name="company" defaultValue={profile?.company ?? importedDefaults.company} placeholder="e.g. Airbus" />
           <Field label="Job Title / Role" name="jobTitle" defaultValue={meaningfulTitle(profile?.jobTitle) || importedDefaults.jobTitle} placeholder="e.g. Chief Engineer" />
         </div>
-        <Field label="Location" name="location" defaultValue={profile?.location} placeholder="e.g. Toulouse, France" />
+        {/* Shown location is built from city / region / country; this keeps an older free-text location until those are filled. */}
+        <input type="hidden" name="location" value={profile?.location ?? ''} />
         <div className="grid sm:grid-cols-3 gap-4">
           <Field label="Your City" name="contactCity" defaultValue={contacts?.contactCity?.trim() || importedDefaults.contactCity} />
-          <Field label="Your State / Province" name="contactState" defaultValue={contacts?.contactState?.trim() || importedDefaults.contactState} />
+          <Field label="Your State / Region (optional)" name="contactState" defaultValue={contacts?.contactState?.trim() || importedDefaults.contactState} />
           <Field label="Your Country" name="contactCountry" defaultValue={contacts?.contactCountry?.trim() || importedDefaults.contactCountry} />
         </div>
       </div>
@@ -229,7 +234,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
         <Field label="What We Do" name="companyWhatWeDo" defaultValue={contacts?.companyWhatWeDo ?? importedDefaults.companyWhatWeDo} placeholder="Describe what your company does…" type="textarea" />
         <div className="grid sm:grid-cols-3 gap-4">
           <Field label="Company City" name="companyCity" defaultValue={contacts?.companyCity ?? importedDefaults.companyCity} />
-          <Field label="Company State / Province" name="companyState" defaultValue={contacts?.companyState ?? importedDefaults.companyState} />
+          <Field label="Company State / Region (optional)" name="companyState" defaultValue={contacts?.companyState ?? importedDefaults.companyState} />
           <Field label="Company Country" name="companyCountry" defaultValue={contacts?.companyCountry ?? importedDefaults.companyCountry} />
         </div>
       </div>

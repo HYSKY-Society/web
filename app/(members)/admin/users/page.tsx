@@ -415,17 +415,15 @@ export default async function AdminMembersPage({
 
                       {person.kind === 'active' && (
                         <>
-                          <div className="grid gap-4 md:grid-cols-2">
-                            <Field label="Headline" name="headline" defaultValue={person.headline} />
-                            <Field label="Public location" name="location" defaultValue={person.location} />
-                          </div>
+                          <Field label="Headline" name="headline" defaultValue={person.headline} />
+                          <input type="hidden" name="location" value={person.location ?? ''} />
                           <Area label="Bio" name="bio" defaultValue={person.bio} />
                         </>
                       )}
 
                       <div className="grid gap-4 md:grid-cols-3">
                         <Field label="City" name="contactCity" defaultValue={person.contactCity} />
-                        <Field label="State / province" name="contactState" defaultValue={person.contactState} />
+                        <Field label="State / region (optional)" name="contactState" defaultValue={person.contactState} />
                         <Field label="Country" name="contactCountry" defaultValue={person.contactCountry} />
                       </div>
                       <div className="grid gap-4 md:grid-cols-2">
@@ -497,7 +495,7 @@ export default async function AdminMembersPage({
                         <Field label="Website" name="website" defaultValue={company.website} />
                         <div className="grid grid-cols-3 gap-2">
                           <Field label="City" name="city" defaultValue={company.city} />
-                          <Field label="State" name="state" defaultValue={company.state} />
+                          <Field label="State / region (optional)" name="state" defaultValue={company.state} />
                           <Field label="Country" name="country" defaultValue={company.country} />
                         </div>
                       </div>

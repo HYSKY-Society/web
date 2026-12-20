@@ -30,15 +30,23 @@ export async function POST(request: Request) {
         const user = await currentUser()
         if (!user) throw new Error('Unauthorized')
         const email = user.emailAddresses.find((entry) => entry.id === user.primaryEmailAddressId)?.emailAddress ?? ''
-        const tier = await getUserTier(user.id)
-        if (!canUseCommunity(tier) && !isAdmin(email)) {
-          throw new Error('VIP Connect is required to post')
-        }
-
         let kind = 'file'
         try {
           kind = clientPayload ? (JSON.parse(clientPayload).kind ?? 'file') : 'file'
         } catch {}
+        // Every signed-in member may set a profile photo; feed uploads still need community access.
+        if (kind === 'avatar') {
+          return {
+            allowedContentTypes: IMAGE_TYPES.filter((type) => type !== 'image/svg+xml'),
+            maximumSizeInBytes: 8 * 1024 * 1024,
+            addRandomSuffix: true,
+            tokenPayload: JSON.stringify({ userId: user.id }),
+          }
+        }
+        const tier = await getUserTier(user.id)
+        if (!canUseCommunity(tier) && !isAdmin(email)) {
+          throw new Error('VIP Connect is required to post')
+        }
         const isImageUpload = kind === 'image'
 
         return {
