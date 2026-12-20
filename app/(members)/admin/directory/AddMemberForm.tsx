@@ -18,7 +18,7 @@ export default function AddMemberForm({ action, collapsible = true }: {
   return (
     <Container id="add-member" className="mb-6 rounded-2xl border border-white/10 bg-white/5 p-5">
       {collapsible
-        ? <summary className="cursor-pointer font-semibold text-accent-cyan">+ Add member</summary>
+        ? <summary className="cursor-pointer list-none font-semibold text-accent-cyan [&::-webkit-details-marker]:hidden">+ Add member</summary>
         : <h2 className="text-xl font-semibold">Add member</h2>}
       <p className="mt-3 text-sm text-white/55">Add someone manually to Connect and Clerk. Choose Free or VIP; you can change their membership later.</p>
       <form action={formAction} className="mt-4 space-y-4">
