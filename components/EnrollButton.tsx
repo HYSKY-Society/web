@@ -1,8 +1,13 @@
 'use client'
-import { useState } from 'react'
-import Link from 'next/link'
+import { useEffect, useState } from 'react'
+import { useAuth } from '@clerk/nextjs'
 import { ZeffyModal } from './ZeffyModal'
+import LoginFirst from './LoginFirst'
 import { useCheckoutUnlock, CHECKOUT_PENDING_TEXT } from './useCheckoutUnlock'
+
+// Set when the page loads with ?register=1 (back from logging in). Kept outside the component
+// because members' pages swap to the member layout once, which remounts this button.
+let pendingCheckout = false
 
 const VIP_JOIN_URL = 'https://www.zeffy.com/en-US/ticketing/hysky-societys-membership'
 
@@ -18,6 +23,7 @@ interface EnrollButtonProps {
   feeLabel?: string
   feePrice?: string
   featured?: boolean
+  autoOpen?: boolean // one button per page reopens checkout after logging in (?register=1)
 }
 
 export function EnrollButton({
@@ -32,15 +38,35 @@ export function EnrollButton({
   feeLabel,
   feePrice,
   featured = false,
+  autoOpen = false,
 }: EnrollButtonProps) {
   const [open, setOpen] = useState(false)
+  const [needsLogin, setNeedsLogin] = useState(false)
+  const { isLoaded, isSignedIn } = useAuth()
+  // Every buyer needs at least a free account: logged-out visitors are asked to log in first.
+  const openCheckout = () => (isLoaded && !isSignedIn ? setNeedsLogin(true) : setOpen(true))
+
+  useEffect(() => {
+    if (!autoOpen || !isLoaded || !isSignedIn) return
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('register') === '1') {
+      pendingCheckout = true
+      params.delete('register')
+      const rest = params.toString()
+      window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : ''))
+    }
+    // The return URL is only readable after hydration, so open checkout from the effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (pendingCheckout) setOpen(true)
+  }, [autoOpen, isLoaded, isSignedIn])
   const { checkAfterCheckout, pending } = useCheckoutUnlock(courseSlug, contentPath)
   const closeCheckout = () => {
+    pendingCheckout = false
     setOpen(false)
     void checkAfterCheckout()
   }
   const pendingNote = pending && <p role="status" className="mt-3 text-sm font-medium text-white/70">{CHECKOUT_PENDING_TEXT}</p>
-  const [member, setMember] = useState<{ status: 'checking' | 'login' | 'not-vip' | 'vip'; code?: string } | null>(null)
+  const [member, setMember] = useState<{ status: 'checking' | 'not-vip' | 'vip'; code?: string } | null>(null)
   const [copied, setCopied] = useState(false)
 
   // Only runs when someone clicks the member price, so there is no extra cost otherwise.
@@ -48,11 +74,14 @@ export function EnrollButton({
     setMember({ status: 'checking' })
     try {
       const res = await fetch('/api/me/access?perks=1', { cache: 'no-store' })
-      if (res.status === 401) return setMember({ status: 'login' })
+      if (res.status === 401) {
+        setMember(null)
+        return setNeedsLogin(true)
+      }
       const data = await res.json() as { canUseVipCommunity?: boolean; memberCourseCode?: string }
       setMember(data.canUseVipCommunity ? { status: 'vip', code: data.memberCourseCode || undefined } : { status: 'not-vip' })
     } catch {
-      setMember({ status: 'login' })
+      setMember(null)
     }
   }
 
@@ -73,7 +102,7 @@ export function EnrollButton({
       <>
         <button
           type="button"
-          onClick={() => (isMemberPrice ? checkMember() : setOpen(true))}
+          onClick={() => (isMemberPrice ? checkMember() : openCheckout())}
           aria-label={`Enroll with the ${feeLabel} option`}
           className="group w-full rounded-2xl p-5 border flex items-center justify-between gap-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{
@@ -91,12 +120,6 @@ export function EnrollButton({
         {isMemberPrice && member && (
           <div className="mt-3 rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-white/70">
             {member.status === 'checking' && <p>Checking your membership…</p>}
-            {member.status === 'login' && (
-              <p>
-                Log in to get the member price.{' '}
-                <Link href={`/sign-in?redirect_url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname : '/courses')}`} className="font-semibold underline">Log in →</Link>
-              </p>
-            )}
             {member.status === 'not-vip' && (
               <p>
                 The member price is for VIP members.{' '}
@@ -125,6 +148,7 @@ export function EnrollButton({
           </div>
         )}
         {pendingNote}
+        {needsLogin && <LoginFirst onClose={() => setNeedsLogin(false)} />}
         <ZeffyModal
           isOpen={open}
           onClose={closeCheckout}
@@ -142,13 +166,14 @@ export function EnrollButton({
   return (
     <>
       <button
-        onClick={() => setOpen(true)}
+        onClick={openCheckout}
         className={cls}
         style={{ backgroundColor: accent, boxShadow: `0 8px 32px color-mix(in srgb, ${accent} 31.3725%, transparent)` }}
       >
         Enroll Now →
       </button>
       {pendingNote}
+      {needsLogin && <LoginFirst onClose={() => setNeedsLogin(false)} />}
       <ZeffyModal
         isOpen={open}
         onClose={closeCheckout}

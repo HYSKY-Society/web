@@ -88,6 +88,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </ul>
 
           <EnrollButton
+            autoOpen
             courseSlug={course.slug}
             courseTitle={course.title}
             courseImage={course.image}
