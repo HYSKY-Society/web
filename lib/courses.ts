@@ -348,6 +348,7 @@ Students learn to assess and mitigate risks across LH₂, GH₂, fuel-cell syste
       },
       {
         name: 'Rex Alexander',
+        photo: '/courses/h2-safety-for-aviation/rex-alexander.jpg',
         role: 'Hydrogen Codes & Standards Instructor',
         bio: 'Rex provides a practical roadmap to hydrogen safety codes and standards across production, storage, transport, refueling, airports, and aviation use cases.',
       },
