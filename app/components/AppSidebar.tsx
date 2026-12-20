@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useClerk } from '@clerk/nextjs'
@@ -9,6 +10,8 @@ import type { Tier } from '@/lib/tiers'
 import type { SidebarData } from './AppShell'
 import SidebarIcon, { type SidebarIconName } from './SidebarIcon'
 import MembershipPlanButton from './MembershipPlanButton'
+import { ZeffyModal } from '@/components/ZeffyModal'
+import { ZEFFY } from '@/lib/zeffy'
 
 function SidebarSection({ label, collapsed }: { label: string; collapsed: boolean }) {
   if (collapsed) return <div className="h-3" />
@@ -20,11 +23,12 @@ function SidebarSection({ label, collapsed }: { label: string; collapsed: boolea
 }
 
 function SidebarItem({
-  href, icon, label, onClick, sub, collapsed, locked,
+  href, icon, label, onClick, sub, collapsed, locked, onOpen,
 }: {
   href: string; icon: SidebarIconName; label: string
   onClick: () => void; sub?: boolean; collapsed: boolean
   locked?: boolean
+  onOpen?: () => void // when set, the item is a button (e.g. opens the VIP checkout) instead of a link
 }) {
   const pathname = usePathname()
   const active = pathname === href
@@ -36,7 +40,7 @@ function SidebarItem({
       <Link
         href={href}
         prefetch={false}
-        onClick={onClick}
+        onClick={(e) => { if (onOpen) { e.preventDefault(); onOpen() } onClick() }}
         className={`flex items-center rounded-lg text-sm transition-colors ${
           collapsed
             ? 'justify-center w-10 h-10 mx-auto relative'
@@ -85,6 +89,7 @@ export default function AppSidebar({
   const canUseVipCommunity = hasVipCommunityAccess(data.tier)
   const canMessage = canUseCommunity(data.tier)
   const { openUserProfile, signOut } = useClerk()
+  const [vipCheckoutOpen, setVipCheckoutOpen] = useState(false)
   const initials = (data.displayName || data.email || 'M')
     .split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()
 
@@ -129,6 +134,13 @@ export default function AppSidebar({
           onClick={onClose}
           collapsed={collapsed}
           locked={!canUseVipCommunity}
+          onOpen={canUseVipCommunity ? undefined : () => setVipCheckoutOpen(true)}
+        />
+        <ZeffyModal
+          isOpen={vipCheckoutOpen}
+          onClose={() => { setVipCheckoutOpen(false); window.dispatchEvent(new Event('vip-access:check')) }}
+          title="VIP HySky Connect"
+          options={[{ label: 'VIP Membership', icon: '👥', embedUrl: ZEFFY.membership }]}
         />
         <SidebarItem href="/profile" icon="profile" label="My Profile" onClick={onClose} collapsed={collapsed} />
 
