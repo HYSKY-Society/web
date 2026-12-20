@@ -217,8 +217,8 @@ export function SequentialCourse({
             <div className="mt-1 font-semibold text-white">{guidebook.title}</div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => openSlides({ title: guidebook.title, slidesUrl: guidebook.url })} className="rounded-xl px-5 py-3 text-sm font-bold transition-colors" style={{ backgroundColor: accentColor, color: '#fff' }}>▣ View Guidebook</button>
-            <a href={slidesDownloadUrl(guidebook.url)} download className="course-download rounded-xl border bg-black px-5 py-3 text-sm font-bold transition-colors hover:bg-white/10" style={{ borderColor: completeColor, color: completeColor }}>↓ Download</a>
+            <button type="button" onClick={() => openSlides({ title: guidebook.title, slidesUrl: guidebook.url })} className="rounded-xl px-5 py-3 text-sm font-bold transition-colors" style={{ backgroundColor: accentColor, color: '#fff' }}>View Guidebook</button>
+            <a href={slidesDownloadUrl(guidebook.url)} download className="course-download rounded-xl border bg-black px-5 py-3 text-sm font-bold transition-colors hover:bg-white/10" style={{ borderColor: completeColor, color: completeColor }}>Download</a>
           </div>
         </div>
       )}
