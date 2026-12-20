@@ -1,5 +1,5 @@
 import { createHash } from 'crypto'
-import { eq } from 'drizzle-orm'
+import { and, eq, isNotNull, ne, or, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { pendingTiers, profileContacts, userProfiles, users, zohoPendingProfileDetails, zohoProfileDetails } from '@/lib/schema'
 import { ensureZohoProfileDetailsTable } from '@/lib/zoho-crm'
@@ -112,8 +112,8 @@ export async function getCompanyDirectory(options: { includeContactDetails?: boo
       contactState: zohoProfileDetails.contactState,
       contactCountry: zohoProfileDetails.contactCountry,
       primaryEmail: users.email,
-      emails: zohoProfileDetails.emails,
-      phoneNumbers: zohoProfileDetails.phoneNumbers,
+      emails: sql<string>`coalesce(${zohoProfileDetails.emails}, '[]')`,
+      phoneNumbers: sql<string>`coalesce(${zohoProfileDetails.phoneNumbers}, '[]')`,
       memberId: users.id,
       displayName: userProfiles.displayName,
       avatarUrl: userProfiles.avatarUrl,
@@ -131,10 +131,16 @@ export async function getCompanyDirectory(options: { includeContactDetails?: boo
       manualContactState: profileContacts.contactState,
       manualContactCountry: profileContacts.contactCountry,
     })
-      .from(zohoProfileDetails)
-      .innerJoin(users, eq(zohoProfileDetails.userId, users.id))
+      // Members with details imported earlier from Zoho, plus any visible member who entered a
+      // company on their own profile (Zoho is no longer connected, so this is how new companies appear).
+      .from(users)
+      .leftJoin(zohoProfileDetails, eq(zohoProfileDetails.userId, users.id))
       .leftJoin(userProfiles, eq(users.id, userProfiles.userId))
-      .leftJoin(profileContacts, eq(users.id, profileContacts.userId)),
+      .leftJoin(profileContacts, eq(users.id, profileContacts.userId))
+      .where(or(
+        isNotNull(zohoProfileDetails.userId),
+        and(isNotNull(userProfiles.company), ne(sql`trim(${userProfiles.company})`, ''), ne(userProfiles.isVisible, false)),
+      )),
     db.select({
       accountId: zohoPendingProfileDetails.accountId,
       accountName: zohoPendingProfileDetails.accountName,
