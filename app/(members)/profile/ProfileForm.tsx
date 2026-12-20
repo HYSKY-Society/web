@@ -2,28 +2,11 @@
 
 import { useState, useRef } from 'react'
 import { upload } from '@vercel/blob/client'
+import AvatarCropper from './AvatarCropper'
 import { useClerk } from '@clerk/nextjs'
 import { saveProfile } from './actions'
 import type { ProfileContact, UserProfile } from '@/lib/schema'
 
-async function shrinkAvatar(file: File, size = 400): Promise<File> {
-  try {
-    const bitmap = await createImageBitmap(file)
-    const side = Math.min(bitmap.width, bitmap.height)
-    const canvas = document.createElement('canvas')
-    canvas.width = size
-    canvas.height = size
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return file
-    ctx.fillStyle = '#ffffff'
-    ctx.fillRect(0, 0, size, size)
-    ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size)
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85))
-    return blob ? new File([blob], 'avatar.jpg', { type: 'image/jpeg' }) : file
-  } catch {
-    return file
-  }
-}
 
 function Field({
   label, name, defaultValue, placeholder, type = 'text', hint,
@@ -90,6 +73,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
   const [avatarUrl,   setAvatarUrl]   = useState<string>(profile?.avatarUrl ?? '')
   const [uploading,   setUploading]   = useState(false)
   const [uploadError, setUploadError] = useState<string>('')
+  const [cropFile, setCropFile] = useState<File | null>(null)
   const sameText = (a?: string | null, b?: string | null) => (a ?? '').trim().toLowerCase() === (b ?? '').trim().toLowerCase()
   const myCity = contacts?.contactCity?.trim() || importedDefaults.contactCity
   const companyCityNow = contacts?.companyCity ?? importedDefaults.companyCity
@@ -99,17 +83,22 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
   const initials = (clerkName || clerkEmail || 'M')
     .split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()
 
-  async function handleAvatarChange(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleAvatarChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
+    if (fileInputRef.current) fileInputRef.current.value = ''
     if (!file) return
-    setUploading(true)
     setUploadError('')
+    if (!file.type.startsWith('image/')) return setUploadError('Please choose an image (JPG, PNG or WebP).')
+    if (file.size > 20 * 1024 * 1024) return setUploadError('Photo is too large (max 20 MB).')
+    setCropFile(file)
+  }
+
+  // The cropper hands back a 400x400 JPEG (~50 KB), framed by the member.
+  async function uploadCroppedAvatar(file: File) {
+    setCropFile(null)
+    setUploading(true)
     try {
-      if (!file.type.startsWith('image/')) throw new Error('Please choose an image (JPG, PNG or WebP).')
-      if (file.size > 8 * 1024 * 1024) throw new Error('Photo is too large (max 8 MB).')
-      // Shrink to a 400x400 square JPEG (~50 KB) before upload to keep storage tiny.
-      const small = await shrinkAvatar(file)
-      const blob = await upload(`avatars/${Date.now()}.jpg`, small, {
+      const blob = await upload(`avatars/${Date.now()}.jpg`, file, {
         access: 'public',
         handleUploadUrl: '/api/feed/upload',
         clientPayload: JSON.stringify({ kind: 'avatar' }),
@@ -119,9 +108,9 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
       setUploadError(err instanceof Error ? err.message : 'Upload failed')
     } finally {
       setUploading(false)
-      if (fileInputRef.current) fileInputRef.current.value = ''
     }
   }
+
 
   async function handleAction(formData: FormData) {
     setPending(true)
@@ -148,6 +137,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
         </div>
       )}
 
+      {cropFile && <AvatarCropper file={cropFile} onCancel={() => setCropFile(null)} onCropped={uploadCroppedAvatar} />}
       {/* Avatar upload */}
       <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
         <p className="text-xs text-white/50 uppercase tracking-wider font-semibold mb-4">Profile Photo</p>
@@ -197,7 +187,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
               <p className="text-xs text-red-400">{uploadError}</p>
             )}
             {!uploadError && (
-              <p className="text-xs text-white/25">JPG, PNG, WebP — resized to 400×400</p>
+              <p className="text-xs text-white/25">JPG, PNG, WebP — drag and zoom to frame it</p>
             )}
           </div>
         </div>
