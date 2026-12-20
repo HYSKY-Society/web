@@ -299,7 +299,7 @@ export function SequentialCourse({
                         className="inline-flex items-center gap-2 course-download rounded-xl border bg-black px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10"
                         style={{ borderColor: completeColor, color: completeColor }}
                       >
-                        ▣ View Slides
+                        View Slides
                       </button>
                     ) : (
                       <span className="text-xs text-white/35">Hands-on lesson · no slide deck</span>
