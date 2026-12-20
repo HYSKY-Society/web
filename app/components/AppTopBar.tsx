@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import NotificationBell from './NotificationBell'
+import MessagesButton from './MessagesButton'
 
 function SidebarArrow({ expanded }: { expanded: boolean }) {
   return (
@@ -20,6 +21,7 @@ export default function AppTopBar({
   canOpenDirectMessages = false,
   sidebarOpen = false,
   sidebarCollapsed,
+  showMenu = true,
 }: {
   onMenuClick: () => void
   isLoggedIn?: boolean
@@ -27,6 +29,7 @@ export default function AppTopBar({
   canOpenDirectMessages?: boolean
   sidebarOpen?: boolean
   sidebarCollapsed?: boolean
+  showMenu?: boolean
 }) {
   const pathname = usePathname()
   const desktopSidebarExpanded = sidebarCollapsed === undefined ? sidebarOpen : !sidebarCollapsed
@@ -36,7 +39,8 @@ export default function AppTopBar({
       className={`fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center px-4 sm:px-6 border-b border-white/8 ${pathname === '/flying-hy' ? 'flying-hy-topbar' : ''}`}
       style={{ background: 'var(--bg-topbar)', backdropFilter: 'blur(12px)' }}
     >
-      {/* Sidebar expand/collapse control */}
+      {/* Sidebar expand/collapse control (visitors have no side menu) */}
+      {showMenu && (
       <button
         onClick={onMenuClick}
         className="mr-3 flex h-10 w-10 items-center justify-center rounded-full text-white/65 transition-colors hover:bg-black/5 hover:text-white dark:hover:bg-white/10"
@@ -46,6 +50,7 @@ export default function AppTopBar({
         <span className="lg:hidden"><SidebarArrow expanded={sidebarOpen} /></span>
         <span className="hidden lg:block"><SidebarArrow expanded={desktopSidebarExpanded} /></span>
       </button>
+      )}
 
       {/* Full HySky Connect wordmark with a wider responsive logo slot. */}
       <Link
@@ -66,14 +71,16 @@ export default function AppTopBar({
 
       {/* Right side: notifications + optional auth buttons */}
       <div className="flex items-center gap-1 ml-auto">
+        {myId && <MessagesButton canOpen={canOpenDirectMessages} />}
         {myId && <NotificationBell myId={myId} canOpenDirectMessages={canOpenDirectMessages} />}
         {!isLoggedIn && (
           <>
-            <Link href="/sign-in" prefetch={false} className="text-sm font-medium px-3 py-1.5 rounded-lg text-white/55 hover:text-white hover:bg-white/6 transition-colors">
+            <Link href="/sign-in" prefetch={false} className="text-sm font-medium px-3 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/6 transition-colors">
               Log In
             </Link>
-            <Link href="/sign-up" prefetch={false} className="hidden sm:block text-sm font-bold px-4 py-1.5 rounded-lg bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors" style={{ color: '#fff' }}>
-              Join Free
+            <Link href="/sign-up" prefetch={false} className="whitespace-nowrap text-sm font-bold px-4 py-2 rounded-full bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors" style={{ color: '#fff' }}>
+              <span className="sm:hidden">Join free</span>
+              <span className="hidden sm:inline">Create free account</span>
             </Link>
           </>
         )}

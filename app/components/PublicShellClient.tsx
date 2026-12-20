@@ -1,28 +1,23 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useClerkSignedIn } from './useClerkSignedIn'
 import AppTopBar from './AppTopBar'
 import PublicSidebar from './PublicSidebar'
-
-// Public pages skip Clerk to stay static and cheap. Clerk's readable
-// __client_uat cookie is non-zero while a member is signed in, so the
-// header can show the member view without any server or Clerk call.
-function hasClerkSession(): boolean {
-  return document.cookie.split('; ').some(c => /^__client_uat(_[^=]+)?=[1-9]/.test(c))
-}
 
 export default function PublicShellClient({
   children, isLoggedIn,
 }: { children: React.ReactNode; isLoggedIn: boolean }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [signedIn, setSignedIn] = useState(isLoggedIn)
-  useEffect(() => { if (!isLoggedIn && hasClerkSession()) setSignedIn(true) }, [isLoggedIn])
+  const hasSession = useClerkSignedIn()
+  const signedIn = isLoggedIn || hasSession
 
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: 'var(--bg-page)' }}>
-      <AppTopBar onMenuClick={() => setSidebarOpen(open => !open)} isLoggedIn={signedIn} sidebarOpen={sidebarOpen} />
-      <PublicSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} isLoggedIn={signedIn} />
-      {sidebarOpen && (
+      <AppTopBar onMenuClick={() => setSidebarOpen(open => !open)} isLoggedIn={signedIn} sidebarOpen={sidebarOpen} showMenu={signedIn} />
+      {/* Visitors see one page (About Us) with no side menu; signed-in members keep it. */}
+      {signedIn && <PublicSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} isLoggedIn={signedIn} />}
+      {signedIn && sidebarOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-30"
           onClick={() => setSidebarOpen(false)}

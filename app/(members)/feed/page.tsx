@@ -5,7 +5,8 @@ import {
   feedPosts, feedPostLikes, feedPostReplies,
   userProfiles, users, pendingTiers,
 } from '@/lib/schema'
-import { eq, desc, asc, inArray, and, ne, or, notInArray, like, isNull } from 'drizzle-orm'
+import { eq, desc, asc, inArray, and, ne, or, notInArray, like, notLike, isNull } from 'drizzle-orm'
+import { COURSE_POST_TAG } from '@/lib/course-feed'
 import Link from 'next/link'
 import { events as allEvents } from '@/lib/events'
 import { FLYING_HY_WIX_URL } from '@/lib/flying-hy-url'
@@ -223,6 +224,8 @@ export default async function FeedPage() {
       .from(feedPosts)
       .leftJoin(userProfiles, eq(feedPosts.authorId, userProfiles.userId))
       .leftJoin(users, eq(feedPosts.authorId, users.id))
+      // Workshop Course Community posts stay in their own workshop page.
+      .where(notLike(feedPosts.content, `%${COURSE_POST_TAG}%`))
       .orderBy(desc(feedPosts.createdAt))
       .limit(30),
 

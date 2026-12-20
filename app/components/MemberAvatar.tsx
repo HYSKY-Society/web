@@ -26,7 +26,13 @@ export default function MemberAvatar({
   className?: string
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
-  const colors = ['bg-[#6b4fd8]', 'bg-[#5a3fb0]', 'bg-[#453b5f]', 'bg-[#2a2540]']
+  // Clearly different brand colors, each paired with initials that stay easy to read.
+  const colors = [
+    'bg-[#6b4fd8] text-[#fff]', // Violet
+    'bg-[#aecb48] text-[#2a2540]', // HySky green
+    'bg-[#2a2540] text-[#fff]', // Ink
+    'bg-[#a99bf0] text-[#2a2540]', // Lavender
+  ]
   const colorIndex = (name ?? '?').charCodeAt(0) % colors.length
   const showImage = Boolean(url && url !== failedUrl)
 
@@ -47,7 +53,7 @@ export default function MemberAvatar({
   return (
     <div
       aria-label={`${name ?? 'Member'} profile initials`}
-      className={`${colors[colorIndex]} flex shrink-0 items-center justify-center rounded-full font-bold text-white ${className}`}
+      className={`${colors[colorIndex]} flex shrink-0 items-center justify-center rounded-full font-bold ${className}`}
       style={{ width: size, height: size, fontSize: size * 0.38 }}
     >
       {initials(name)}

@@ -9,10 +9,26 @@ import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
 import { isFeedModerator } from '@/lib/admin'
 import { fetchLinkPreview } from '@/lib/link-preview'
 import { fromDateTimeLocal, isValidTimeZone } from '@/lib/event-time'
+import { canUseCourseCommunity, communityHref, courseOfPost, courseTagLine, getClassmates, postHref } from '@/lib/course-feed'
 
 async function canPublish(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>): Promise<boolean> {
   const tier = await getUserTier(user.id)
   return hasVipCommunityAccess(tier)
+}
+
+function primaryEmail(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>): string {
+  return user.emailAddresses.find((entry) => entry.id === user.primaryEmailAddressId)?.emailAddress ?? ''
+}
+
+// A post in a workshop's Course Community may only be seen or used by that workshop's members.
+async function canUsePost(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>, content: string | null | undefined) {
+  const course = courseOfPost(content)
+  return !course || canUseCourseCommunity(user.id, primaryEmail(user), course)
+}
+
+function revalidatePost(content: string | null | undefined) {
+  const course = courseOfPost(content)
+  revalidatePath(course ? `/courses/${course}/content` : '/feed')
 }
 
 function canModerate(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>): boolean {
@@ -22,10 +38,14 @@ function canModerate(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>)
 
 export async function createPost(formData: FormData) {
   const user = await currentUser()
-  if (!user || !await canPublish(user)) return
+  if (!user) return
+  // Posts from a workshop's Course Community tab carry its slug; they need course access, not VIP.
+  const courseSlug = ((formData.get('courseSlug') as string | null) ?? '').trim() || null
+  if (courseSlug ? !await canUseCourseCommunity(user.id, primaryEmail(user), courseSlug) : !await canPublish(user)) return
 
   const content = (formData.get('content') as string | null)?.trim() ?? ''
-  const imageUrls = (formData.get('imageUrls') as string | null) ?? '[]'
+  // Workshop Course Community posts are text and links only.
+  const imageUrls = courseSlug ? '[]' : (formData.get('imageUrls') as string | null) ?? '[]'
 
   // Parse file attachments (PDF, DOC, etc.)
   let attachments: { url: string; name: string; type: string }[] = []
@@ -42,6 +62,7 @@ export async function createPost(formData: FormData) {
     attachments = []
   }
 
+  if (courseSlug) attachments = []
   if (!content && imageUrls === '[]' && attachments.length === 0) return
   if (content.length > 3000) return
 
@@ -67,8 +88,10 @@ export async function createPost(formData: FormData) {
         .where(inArray(userProfiles.userId, requestedMentionIds))
     : []
 
+  // In a workshop's Course Community, only that workshop's members can be tagged.
+  const taggable = courseSlug ? new Set((await getClassmates(courseSlug)).map((m) => m.id)) : null
   const mentions = mentionCandidates.flatMap((member) =>
-    member.name && content.includes(`@${member.name}`)
+    member.name && content.includes(`@${member.name}`) && (!taggable || taggable.has(member.id))
       ? [{ id: member.id, name: member.name }]
       : []
   )
@@ -77,6 +100,7 @@ export async function createPost(formData: FormData) {
     linkPreview ? `⁣hysky-link-preview:${encodeURIComponent(JSON.stringify(linkPreview))}` : null,
     mentions.length ? `⁣hysky-mentions:${encodeURIComponent(JSON.stringify(mentions))}` : null,
     attachments.length ? `⁣hysky-files:${encodeURIComponent(JSON.stringify(attachments))}` : null,
+    courseSlug ? courseTagLine(courseSlug) : null,
   ].filter(Boolean)
   const storedContent = metadata.length ? `${content}\n${metadata.join('\n')}` : content
 
@@ -90,9 +114,19 @@ export async function createPost(formData: FormData) {
       actorId: user.id,
       type: 'mention',
       entityId: post.id,
-      href: `/feed#post-${post.id}`,
+      href: postHref(post.id, storedContent),
     }).catch(() => {})
   ))
+  if (courseSlug) {
+    // Tell only this workshop's members about a Course Community post.
+    const mentioned = new Set(mentions.map((member) => member.id))
+    const classmates = (await getClassmates(courseSlug)).filter((m) => m.id !== user.id && !mentioned.has(m.id))
+    await Promise.all(classmates.map((m) =>
+      createNotification({ userId: m.id, actorId: user.id, type: 'post', entityId: post.id, href: `${communityHref(courseSlug)}#post-${post.id}` }).catch(() => {})
+    ))
+    revalidatePath(`/courses/${courseSlug}/content`)
+    return
+  }
   await notifyNewPost(user.id, post.id, mentions.map((member) => member.id)).catch(() => {})
   revalidatePath('/feed')
 }
@@ -317,10 +351,11 @@ export async function toggleLike(postId: string): Promise<{ liked: boolean }> {
   const user = await currentUser()
   if (!user) return { liked: false }
 
-  const [post] = await db.select({ authorId: feedPosts.authorId })
+  const [post] = await db.select({ authorId: feedPosts.authorId, content: feedPosts.content })
     .from(feedPosts)
     .where(eq(feedPosts.id, postId))
     .limit(1)
+  if (post && !await canUsePost(user, post.content)) return { liked: false }
 
   const existing = await db
     .select()
@@ -341,7 +376,7 @@ export async function toggleLike(postId: string): Promise<{ liked: boolean }> {
     await db.update(feedPosts)
       .set({ likeCount: sql`${feedPosts.likeCount} + 1` })
       .where(eq(feedPosts.id, postId))
-    if (post) await createNotification({ userId: post.authorId, actorId: user.id, type: 'like', entityId: postId, href: `/feed#post-${postId}` }).catch(() => {})
+    if (post) await createNotification({ userId: post.authorId, actorId: user.id, type: 'like', entityId: postId, href: postHref(postId, post.content) }).catch(() => {})
     return { liked: true }
   }
 }
@@ -385,14 +420,23 @@ export async function createReply(postId: string, content: string, requestedMent
       : []
   )
 
-  const storedContent = mentions.length
-    ? `${trimmed}\n⁣hysky-mentions:${encodeURIComponent(JSON.stringify(mentions))}`
-    : trimmed
-
   const [post] = await db.select({ authorId: feedPosts.authorId, content: feedPosts.content })
     .from(feedPosts)
     .where(eq(feedPosts.id, postId))
     .limit(1)
+  if (!post || !await canUsePost(user, post.content)) return
+  const replyHref = postHref(postId, post.content)
+  // Replies in a workshop's Course Community may only tag that workshop's members.
+  const replyCourse = courseOfPost(post.content)
+  if (replyCourse) {
+    const taggable = new Set((await getClassmates(replyCourse)).map((m) => m.id))
+    for (let i = mentions.length - 1; i >= 0; i--) if (!taggable.has(mentions[i].id)) mentions.splice(i, 1)
+    pendingMentions.length = 0
+  }
+
+  const storedContent = mentions.length
+    ? `${trimmed}\n⁣hysky-mentions:${encodeURIComponent(JSON.stringify(mentions))}`
+    : trimmed
 
   // Extract a short preview of the original post for email notifications
   const postPreview = post
@@ -413,7 +457,7 @@ export async function createReply(postId: string, content: string, requestedMent
       actorId: user.id,
       type: 'mention',
       entityId: reply.id,
-      href: `/feed#post-${postId}`,
+      href: replyHref,
     }).catch(() => {})
   ))
 
@@ -432,7 +476,7 @@ export async function createReply(postId: string, content: string, requestedMent
             from: process.env.RESEND_FROM ?? 'HySky Connect <noreply@hy-sky.net>',
             to: member.email,
             subject: `${actorName} tagged you in a post`,
-            html: `<p>Hi ${member.name ?? 'there'},</p><p><strong>${actorName}</strong> tagged you in a reply on HySky Connect.</p>${postPreview ? `<p>Post: <em>"${postPreview}…"</em></p>` : ''}<p><a href="${process.env.NEXT_PUBLIC_APP_URL ?? 'https://hy-sky.net'}/feed#post-${postId}">View the conversation →</a></p>`,
+            html: `<p>Hi ${member.name ?? 'there'},</p><p><strong>${actorName}</strong> tagged you in a reply on HySky Connect.</p>${postPreview ? `<p>Post: <em>"${postPreview}…"</em></p>` : ''}<p><a href="${process.env.NEXT_PUBLIC_APP_URL ?? 'https://hy-sky.net'}${replyHref}">View the conversation →</a></p>`,
           }),
         })
       } catch {
@@ -442,7 +486,7 @@ export async function createReply(postId: string, content: string, requestedMent
   }
 
   if (post && !mentions.some((member) => member.id === post.authorId)) {
-    await createNotification({ userId: post.authorId, actorId: user.id, type: 'reply', entityId: postId, href: `/feed#post-${postId}` }).catch(() => {})
+    await createNotification({ userId: post.authorId, actorId: user.id, type: 'reply', entityId: postId, href: replyHref }).catch(() => {})
   }
-  revalidatePath('/feed')
+  revalidatePost(post.content)
 }

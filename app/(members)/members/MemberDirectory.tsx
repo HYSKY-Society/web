@@ -15,7 +15,7 @@ function TierChip({ tier }: { tier: string }) {
     member_full:           'vip-tier-badge bg-accent-cyan/15 text-accent-cyan',
   }
   return (
-    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${styles[tier] ?? 'bg-white/8 text-white/40'}`}>
+    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${styles[tier] ?? 'bg-white/8 text-white/40'}`}>
       {TIER_LABELS[tier as Tier] ?? tier}
     </span>
   )
@@ -116,9 +116,9 @@ export default function MemberDirectory({
               <div className="flex items-center justify-between mt-auto pt-1 border-t border-white/6">
                 <TierChip tier={m.tier} />
                 {showActivationStatus && m.isPending ? (
-                  <span className="text-amber-500/80 text-xs">Not signed in yet</span>
+                  <span className="member-pending-note text-amber-400 text-xs">Not signed in yet</span>
                 ) : (
-                  <span className="text-[#a99bf0] text-xs group-hover:underline">View profile →</span>
+                  <span className="text-accent-cyan text-xs font-semibold group-hover:underline">View profile →</span>
                 )}
               </div>
             </div>

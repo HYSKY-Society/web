@@ -30,6 +30,8 @@ export type Course = {
   imageAlt?: string
   externalLink?: string
   externalLandingPage?: boolean
+  bannerImage?: string      // large page image when it differs from the catalog thumbnail
+  workshopLanding?: boolean  // live HySky Edu workshop page (Zeffy ticket; access via Zoom email)
   buyLink: string
   zeffyEmbedUrl?: string   // Zeffy checkout shown in the pop-up
   zeffyMatch?: string[]    // words in the Zeffy purchase that identify this course (webhook)
@@ -50,6 +52,38 @@ export type Course = {
 }
 
 export const courses: Course[] = [
+  {
+    slug: 'electric-and-hybrid-flight-workshop',
+    title: 'Electric & Hybrid Flight Workshop',
+    tagline: 'Live online HySky Edu workshop, April 5, 7 & 9, 2027. From hybrid-electric architecture to power modeling and battery safety.',
+    image: '/courses/electric-hybrid-flight-workshop-card.jpg',
+    bannerImage: '/courses/electric-hybrid-flight-workshop.jpg',
+    imageAlt: 'HySky Edu Electric and Hybrid Flight Workshop: electric aircraft with battery, hydrogen fuel cell and fan icons',
+    workshopLanding: true,
+    zeffyMatch: ['hybrid flight workshop'],  // Zeffy purchase → access to the buyers-only page
+    buyLink: 'https://www.zeffy.com/en-US/ticketing/electric-and-hybrid-flight-workshop',
+    badge: 'HySky Edu Workshop',
+    accent: '#6b4fd8',
+    accentLight: '#a99bf0',
+    highlights: [
+      { icon: '', label: 'Dates', value: 'Apr 5, 7 & 9, 2027' },
+      { icon: '', label: 'Time', value: '8:00–10:00 AM Central' },
+      { icon: '', label: 'Format', value: 'Live online' },
+      { icon: '', label: 'Credit', value: '6 hours · 0.6 CEU/PDH' },
+    ],
+    keyFeatures: [],
+    overview: '',
+    objectives: [],
+    audience: [],
+    fees: [{ label: 'One ticket, all 3 sessions', price: '$325' }],
+    outline: [
+      { title: 'Hybrid-Electric Aviation', points: ['Mon Apr 5', 'Dr. Giusi Quartarone', 'Collins Aerospace', '/courses/electric-hybrid-flight-workshop/giusi-quartarone.jpg', 'Dr. Giusi Quartarone is a Technical Fellow at Collins Aerospace, working on motor-drive systems for hybrid-electric aircraft propulsion.'] },
+      { title: 'Modeling Aircraft Power', points: ['Wed Apr 7', 'Dr. Nicholas Ingarra', 'Ingarra Engineering', '/courses/electric-hybrid-flight-workshop/nick-ingarra-headshot.jpg', 'Dr. Nicholas Ingarra holds a PhD focused on batteries and fuel cells and is a licensed PE with over 20 years of experience in energy-system modeling.'] },
+      { title: 'Battery Safety for Flight', points: ['Fri Apr 9', 'Dr. Changmin Cao', 'Collins Aerospace', '/courses/electric-hybrid-flight-workshop/changmin-cao-headshot.jpg', 'Dr. Changmin Cao is a Technical Fellow at Collins Aerospace, specializing in thermal-fluid systems, fire dynamics, and multiphysics modeling.'] },
+    ],
+    instructors: [],
+    ceus: '6 hours · 0.6 CEU/PDH',
+  },
   {
     slug: 'h2-aircraft-certification',
     title: 'H2 Aircraft Certification Course',

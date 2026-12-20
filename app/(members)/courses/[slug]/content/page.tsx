@@ -7,17 +7,54 @@ import { getCourse } from '@/lib/courses'
 import { getCourseContent } from '@/lib/course-content'
 import { SequentialCourse } from '@/components/SequentialCourse'
 import ReadingMaterials from '@/components/ReadingMaterials'
+import WorkshopContent from './WorkshopContent'
+import { getCourseSections, getSessionMedia } from '@/lib/course-sections'
+import { canEditSections } from './sectionActions'
+import CourseCommunity from './CourseCommunity'
+import { getClassmates, getCourseFeed } from '@/lib/course-feed'
+import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { isFeedModerator } from '@/lib/admin'
+import { db } from '@/lib/db'
+import { userProfiles } from '@/lib/schema'
+import { eq } from 'drizzle-orm'
 
 // One shared page for every HySky course's paid content.
-export default async function CourseContentPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CourseContentPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ tab?: string }> }) {
   const { slug } = await params
   const course = getCourse(slug)
   const content = getCourseContent(slug)
-  if (!course || !content) notFound()
+  if (!course || (!content && !course.workshopLanding)) notFound()
 
   const user = await currentUser()
   const hasAccess = user ? await hasCourseAccess(user.id, slug) : false
   if (!hasAccess) redirect(`/courses/${slug}`)
+
+  // Live workshops have their own branded buyers-only page.
+  if (course.workshopLanding || !content) {
+    const tab = (await searchParams).tab === 'community' ? 'community' : 'materials'
+    const [sections, sessionMedia, canEdit] = await Promise.all([getCourseSections(slug), getSessionMedia(slug), canEditSections()])
+    let community: React.ReactNode = null
+    if (tab === 'community') {
+      const email = user!.emailAddresses.find((e) => e.id === user!.primaryEmailAddressId)?.emailAddress ?? ''
+      const [classmates, posts, tier, [profile]] = await Promise.all([
+        getClassmates(slug),
+        getCourseFeed(slug, user!.id),
+        getUserTier(user!.id),
+        db.select({ displayName: userProfiles.displayName, avatarUrl: userProfiles.avatarUrl }).from(userProfiles).where(eq(userProfiles.userId, user!.id)).limit(1),
+      ])
+      community = (
+        <CourseCommunity
+          courseSlug={slug}
+          classmates={classmates}
+          posts={posts}
+          viewer={{ id: user!.id, displayName: profile?.displayName ?? null, avatarUrl: profile?.avatarUrl ?? null }}
+          canUseVipCommunity={hasVipCommunityAccess(tier)}
+          canModerate={isFeedModerator(email)}
+        />
+      )
+    }
+    return <WorkshopContent course={course} sections={sections} sessionMedia={sessionMedia} canEdit={canEdit} tab={tab} community={community} />
+  }
 
   const completedLessonIds = await getCompletedLessonIds(user!.id, slug)
   const accent = course.accent

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { MESSAGES_TOGGLE_EVENT } from './MessagesButton'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { useChatCtx } from './ChatProvider'
@@ -240,7 +241,7 @@ function GroupRow({
 // ── ChatBar ───────────────────────────────────────────────────────────────────
 
 export default function ChatBar() {
-  const { myId, online, windows, gmWindows, toasts, totalUnread, openDM, openGM, dismissToast } = useChatCtx()
+  const { myId, windows, gmWindows, toasts, openDM, openGM, dismissToast } = useChatCtx()
   const [panelOpen,    setPanelOpen]    = useState(false)
   const [tab,          setTab]          = useState<'dm' | 'gm'>('dm')
   const [myGroups,     setMyGroups]     = useState<MyGroup[]>([])
@@ -248,6 +249,13 @@ export default function ChatBar() {
   const [messagesLoading, setMessagesLoading] = useState(true)
   const [groupMenuFor, setGroupMenuFor] = useState<string | null>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+
+  // The top-bar Messages button opens and closes the chat box.
+  useEffect(() => {
+    const toggle = () => setPanelOpen(p => !p)
+    window.addEventListener(MESSAGES_TOGGLE_EVENT, toggle)
+    return () => window.removeEventListener(MESSAGES_TOGGLE_EVENT, toggle)
+  }, [])
 
   // Close group menu when clicking outside the popup panel
   useEffect(() => {
@@ -281,7 +289,7 @@ export default function ChatBar() {
   useEffect(() => {
     if (panelOpen) {
       const initialFetch = window.setTimeout(() => {
-        void fetchGroups()
+        // Group chats are not offered, so only direct-message conversations are loaded.
         void fetchConversations()
       }, 0)
       return () => window.clearTimeout(initialFetch)
@@ -358,7 +366,6 @@ export default function ChatBar() {
     if (group) openGM(group.id, group.name)
   }
 
-  const hasOthersOnline = online.length >= 1
 
   return (
     <>
@@ -418,25 +425,15 @@ export default function ChatBar() {
           {panelOpen && (
             <div
               ref={panelRef}
-              className="absolute bottom-full right-0 mb-3 rounded-2xl shadow-2xl flex flex-col"
+              className="fixed top-[68px] right-4 z-[60] rounded-2xl shadow-2xl flex flex-col"
               style={{ width: 280, height: 380, background: 'var(--bg-panel)', border: '1px solid var(--border-dim)' }}
             >
               {/* Tabs */}
               <div className="shrink-0 flex items-center gap-1 p-2 border-b border-white/8">
-                <button
-                  onClick={() => setTab('dm')}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors ${tab === 'dm' ? 'bg-[#6b4fd8] text-white' : 'text-white/40 hover:text-white hover:bg-white/6'}`}
-                >
-                  DM
-                </button>
-                <button
-                  onClick={() => setTab('gm')}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors ${tab === 'gm' ? 'bg-[#6b4fd8] text-white' : 'text-white/40 hover:text-white hover:bg-white/6'}`}
-                >
-                  Groups
-                </button>
+                <p className="flex-1 px-2 text-sm font-semibold text-white">Messages</p>
                 <button
                   onClick={() => setPanelOpen(false)}
+                  aria-label="Close messages"
                   className="ml-1 w-6 h-6 flex items-center justify-center text-white/25 hover:text-white/70 transition-colors text-xs"
                 >✕</button>
               </div>
@@ -516,24 +513,6 @@ export default function ChatBar() {
             </div>
           )}
 
-          {/* Chat button */}
-          <button
-            onClick={() => setPanelOpen(p => !p)}
-            title="Messaging"
-            className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl relative shadow-2xl transition-transform active:scale-95"
-            style={{ background: '#6b4fd8' }}
-          >
-            <SidebarIcon name="messages" className="h-6 w-6" />
-            <span className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white ${hasOthersOnline ? 'bg-green-500' : 'bg-white/25'}`} />
-            {totalUnread > 0 && (
-              <span
-                className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-[9px] font-bold flex items-center justify-center"
-                style={{ color: '#fff' }}
-              >
-                {totalUnread > 9 ? '9+' : totalUnread}
-              </span>
-            )}
-          </button>
         </div>
       </div>
     </>

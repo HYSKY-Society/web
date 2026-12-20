@@ -1,22 +1,17 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import type { Course } from '@/lib/courses'
-
-// Same signed-in check as PublicShellClient: no server or Clerk call.
-function hasClerkSession(): boolean {
-  return document.cookie.split('; ').some(c => /^__client_uat(_[^=]+)?=[1-9]/.test(c))
-}
+import CourseCard from './CourseCard'
+import { useClerkSignedIn } from '@/app/components/useClerkSignedIn'
 
 export default function CourseGrid({ allCourses }: { allCourses: Course[] }) {
   const mine = useSearchParams().get('view') === 'mine'
-  const [signedIn, setSignedIn] = useState(false)
+  const signedIn = useClerkSignedIn()
   const [owned, setOwned] = useState<string[] | null>(null)
 
-  useEffect(() => { setSignedIn(hasClerkSession()) }, [])
   useEffect(() => {
     if (!mine || owned) return
     fetch('/api/me/access?courses=1', { cache: 'no-store' })
@@ -48,43 +43,7 @@ export default function CourseGrid({ allCourses }: { allCourses: Course[] }) {
       )}
 
       <div className="grid sm:grid-cols-2 gap-6">
-          {courses.map((course) => {
-            const directExternalLink = course.externalLandingPage ? undefined : course.externalLink
-            return (
-            <Link
-              key={course.slug}
-              href={directExternalLink ?? (mine ? `/courses/${course.slug}/content` : `/courses/${course.slug}`)}
-              target={directExternalLink ? '_blank' : undefined}
-              rel={directExternalLink ? 'noopener noreferrer' : undefined}
-              className="group relative overflow-hidden bg-white/5 border border-white/10 rounded-2xl p-7 transition-all hover:bg-white/8"
-            >
-              <div className="relative">
-                {course.image && (
-                  <div className="-mx-7 -mt-7 mb-5 h-36 overflow-hidden border-b border-white/10 bg-black/20 sm:h-40">
-                    <Image
-                      src={course.image}
-                      alt={course.imageAlt ?? course.title}
-                      width={1920}
-                      height={1080}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                )}
-                <h2 className="font-bold text-lg text-white mb-2 leading-snug">
-                  {course.title}
-                </h2>
-                <p className="text-white/45 text-sm leading-relaxed mb-5">{course.tagline}</p>
-                <div
-                  className="flex items-center gap-1 text-sm font-medium transition-colors"
-                  style={{ color: course.accent === '#6b4fd8' ? course.accentLight : course.accent }}
-                >
-                  View course{' '}
-                  <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
-                </div>
-              </div>
-            </Link>
-            )
-          })}
+          {courses.map((course) => <CourseCard key={course.slug} course={course} mine={mine} />)}
       </div>
     </>
   )

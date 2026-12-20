@@ -180,6 +180,11 @@ body {
 }
 
 /* Theme accents become black on light surfaces. */
+/* Readable amber "Not signed in yet" note on light surfaces. */
+[data-theme='light'] .member-pending-note {
+  color: #92400e;
+}
+
 [data-theme='light'] .vip-tier-badge {
   background: rgba(107, 79, 216, .12) !important;
   color: #6b4fd8 !important;

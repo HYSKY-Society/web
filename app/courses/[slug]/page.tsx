@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import ExternalCourseLanding from './ExternalCourseLanding'
+import WorkshopLanding from './WorkshopLanding'
 import { courses, getCourse } from '@/lib/courses'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import BackToCourses from '@/app/courses/BackToCourses'
 import ReadingMaterials from '@/components/ReadingMaterials'
 import { EnrollButton } from '@/components/EnrollButton'
 import { CourseAdsMeasurement } from '@/components/CourseAdsMeasurement'
@@ -18,6 +20,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const course = getCourse((await params).slug)
+  if (course?.workshopLanding) {
+    return {
+      title: { absolute: `${course.title} | HySky Edu | HySky Society` },
+      description: course.tagline,
+      alternates: { canonical: `https://connect.hysky.org/courses/${course.slug}` },
+    }
+  }
   if (!course?.externalLandingPage) return {}
 
   return {
@@ -32,6 +41,10 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const course = getCourse(slug)
   if (!course) notFound()
 
+  if (course.workshopLanding) {
+    return <WorkshopLanding course={course} />
+  }
+
   if (course.externalLandingPage && course.externalLink) {
     return <ExternalCourseLanding course={course} enrollmentUrl={course.externalLink} />
   }
@@ -43,9 +56,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   return (
     <PublicShell>
     <div className="text-white max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
-      <Link href="/courses" className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-sm mb-8 transition-colors">
-        ← Back to Courses
-      </Link>
+      <BackToCourses className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-sm mb-8 transition-colors" label="← Back to Courses" />
 
       {(slug === H2_SAFETY_COURSE_SLUG ||
         slug === H2_CERTIFICATION_COURSE_SLUG ||

@@ -397,3 +397,12 @@ export type FeedPostLike     = typeof feedPostLikes.$inferSelect
 export type FeedPostReply    = typeof feedPostReplies.$inferSelect
 export type ZeffyInvoice     = typeof zeffyInvoices.$inferSelect
 
+
+// Owner-edited sections on a buyers-only workshop page (Start Here, videos, slides, reading).
+// items is a JSON array of SectionItem (see lib/course-sections.ts).
+export const courseSections = pgTable('course_sections', {
+  courseSlug: text('course_slug').notNull(),
+  section:    text('section').notNull(),
+  items:      text('items').notNull().default('[]'),
+  updatedAt:  timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [primaryKey({ columns: [t.courseSlug, t.section] })])

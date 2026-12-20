@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import BackToCourses from '@/app/courses/BackToCourses'
 import PublicShell from '@/app/components/PublicShell'
 import type { Course } from '@/lib/courses'
 
@@ -15,9 +15,7 @@ export default function ExternalCourseLanding({
   return (
     <PublicShell>
       <article className="mx-auto max-w-6xl space-y-8 px-4 py-8 text-white sm:px-6 lg:py-12">
-        <Link href="/courses" className="inline-flex min-h-10 items-center text-sm font-medium text-white/75 underline-offset-4 hover:underline">
-          ← All HySky courses
-        </Link>
+        <BackToCourses className="inline-flex min-h-10 items-center text-sm font-medium text-white/75 underline-offset-4 hover:underline" label="← All HySky courses" />
 
         <section aria-labelledby="course-title" className="grid overflow-hidden rounded-3xl border border-white/15 bg-white/5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div className="p-6 sm:p-10">

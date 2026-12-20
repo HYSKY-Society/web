@@ -58,6 +58,7 @@ const MENTION_METADATA = /\n⁣hysky-mentions:([^\n]+)/
 const LINK_PREVIEW_METADATA = /\n⁣hysky-link-preview:([^\n]+)/
 const FILE_METADATA = /\n⁣hysky-files:([^\n]+)/
 const EVENT_METADATA = /\n⁣hysky-event:([^\n]+)/
+const COURSE_METADATA = /\n⁣hysky-course:[^\n]+/
 
 type FileAttachment = { url: string; name: string; type: string }
 type EventMeta = { title: string; date: string; timeZone: string | null; location: string | null; link: string | null; image: string | null }
@@ -129,7 +130,7 @@ function parsePostMetadata(text: string): { visibleText: string; mentions: Menti
       : []
   } catch {}
   return {
-    visibleText: text.replace(EVENT_METADATA, '').replace(FILE_METADATA, '').replace(LINK_PREVIEW_METADATA, '').replace(MENTION_METADATA, '').trimEnd(),
+    visibleText: text.replace(COURSE_METADATA, '').replace(EVENT_METADATA, '').replace(FILE_METADATA, '').replace(LINK_PREVIEW_METADATA, '').replace(MENTION_METADATA, '').trimEnd(),
     mentions,
     linkPreview,
     files,
@@ -519,12 +520,14 @@ export default function FeedPostCard({
   canModerate,
   mentionMembers,
   currentUserId,
+  shareBase = '/feed',
 }: {
   post: PostData
   canUseVipCommunity: boolean
   canModerate: boolean
   mentionMembers: MentionMember[]
   currentUserId: string
+  shareBase?: string // page the Share link points to (a workshop's Course Community tab, or the main feed)
 }) {
   const [liked, setLiked] = useState(post.isLiked)
   const [likeCount, setLikeCount] = useState(post.likeCount)
@@ -573,7 +576,7 @@ export default function FeedPostCard({
   }
 
   const handleShare = () => {
-    navigator.clipboard.writeText(`${window.location.origin}/feed#post-${post.id}`)
+    navigator.clipboard.writeText(`${window.location.origin}${shareBase}#post-${post.id}`)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }

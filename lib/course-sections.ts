@@ -1,0 +1,127 @@
+import { and, eq, sql } from 'drizzle-orm'
+import { db } from './db'
+import { courseSections } from './schema'
+
+// Sections Danielle can edit on a workshop's buyers-only page, in page order.
+// Each session's slides link and Vimeo video are stored separately (see SessionMedia).
+export const SECTION_KEYS = ['start', 'reading'] as const
+export type SectionKey = (typeof SECTION_KEYS)[number]
+
+export const SECTION_INFO: Record<SectionKey, { title: string; empty: string }> = {
+  start:   { title: 'Welcome',             empty: 'The syllabus and schedule will be posted here soon.' },
+  reading: { title: 'Recommended reading', empty: "Your instructors' reading list will be posted here before the workshop." },
+}
+
+// text: a paragraph. link: a hyperlink or button. video: a Vimeo/YouTube link shown as a player. file: an uploaded file.
+export type SectionItem = {
+  id: string
+  kind: 'text' | 'link' | 'video' | 'file'
+  title: string
+  body?: string
+  url?: string
+  asButton?: boolean
+}
+
+export type CourseSections = Record<SectionKey, SectionItem[]>
+
+let tableReady: Promise<unknown> | null = null
+
+async function ensureTable() {
+  tableReady ??= db.execute(sql`
+    CREATE TABLE IF NOT EXISTS course_sections (
+      course_slug TEXT NOT NULL,
+      section TEXT NOT NULL,
+      items TEXT NOT NULL DEFAULT '[]',
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (course_slug, section)
+    )
+  `).catch((error) => {
+    tableReady = null
+    throw error
+  })
+  await tableReady
+}
+
+export function isSectionKey(value: string): value is SectionKey {
+  return (SECTION_KEYS as readonly string[]).includes(value)
+}
+
+export async function getCourseSections(courseSlug: string): Promise<CourseSections> {
+  await ensureTable()
+  const rows = await db.select().from(courseSections).where(eq(courseSections.courseSlug, courseSlug))
+  const result = Object.fromEntries(SECTION_KEYS.map((key) => [key, [] as SectionItem[]])) as CourseSections
+  for (const row of rows) {
+    if (!isSectionKey(row.section)) continue
+    try {
+      const parsed = JSON.parse(row.items)
+      if (Array.isArray(parsed)) result[row.section] = parsed
+    } catch {}
+  }
+  return result
+}
+
+export async function saveCourseSection(courseSlug: string, section: SectionKey, items: SectionItem[]) {
+  await saveRow(courseSlug, section, JSON.stringify(items))
+}
+
+async function saveRow(courseSlug: string, section: string, json: string) {
+  await ensureTable()
+  const where = and(eq(courseSections.courseSlug, courseSlug), eq(courseSections.section, section))
+  const existing = await db.select({ s: courseSections.section }).from(courseSections).where(where)
+  if (existing.length) {
+    await db.update(courseSections).set({ items: json, updatedAt: new Date() }).where(where)
+  } else {
+    await db.insert(courseSections).values({ courseSlug, section, items: json })
+  }
+}
+
+// Only http(s) links are kept, so nothing like javascript: can be saved.
+export function cleanUrl(value: unknown): string | undefined {
+  if (typeof value !== 'string' || !value.trim()) return undefined
+  try {
+    const url = new URL(value.trim())
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.toString() : undefined
+  } catch {
+    return undefined
+  }
+}
+
+// Turn a Vimeo or YouTube page link into its player link; anything else is shown as a plain link.
+export function videoEmbedUrl(value: string): string | undefined {
+  try {
+    const url = new URL(value)
+    const host = url.hostname.replace(/^www\./, '')
+    if (host === 'player.vimeo.com') return url.toString()
+    if (host === 'vimeo.com') {
+      const [id, hash] = url.pathname.split('/').filter(Boolean)
+      if (/^\d+$/.test(id ?? '')) return `https://player.vimeo.com/video/${id}${hash ? `?h=${hash}` : ''}`
+    }
+    if (host === 'youtu.be') return `https://www.youtube-nocookie.com/embed/${url.pathname.slice(1)}`
+    if (host === 'youtube.com' && url.searchParams.get('v')) return `https://www.youtube-nocookie.com/embed/${url.searchParams.get('v')}`
+  } catch {}
+  return undefined
+}
+
+// One session's slides link (e.g. Google Drive) and recording (Vimeo), stored as section "session-<n>".
+export type SessionMedia = { slidesUrl?: string; videoUrl?: string }
+
+export async function getSessionMedia(courseSlug: string): Promise<Record<number, SessionMedia>> {
+  await ensureTable()
+  const rows = await db.select().from(courseSections).where(eq(courseSections.courseSlug, courseSlug))
+  const result: Record<number, SessionMedia> = {}
+  for (const row of rows) {
+    const match = /^session-(\d+)$/.exec(row.section)
+    if (!match) continue
+    try {
+      const parsed = JSON.parse(row.items)
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        result[Number(match[1])] = { slidesUrl: cleanUrl(parsed.slidesUrl), videoUrl: cleanUrl(parsed.videoUrl) }
+      }
+    } catch {}
+  }
+  return result
+}
+
+export async function saveSessionMedia(courseSlug: string, session: number, media: SessionMedia) {
+  await saveRow(courseSlug, `session-${session}`, JSON.stringify(media))
+}

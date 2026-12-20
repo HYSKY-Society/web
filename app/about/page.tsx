@@ -1,87 +1,99 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import PublicShell from '@/app/components/PublicShell'
+import CourseCard from '@/app/courses/CourseCard'
+import { grotesk, card } from '@/app/courses/[slug]/workshopStyle'
+import { courses } from '@/lib/courses'
+import EcosystemGraphic from './EcosystemGraphic'
+
+// The one page visitors see. HySky brand kit (Dec 2026): Mist background, neumorphic panels,
+// Space Grotesk headings, Violet buttons. Colors are fixed so the page
+// looks the same whatever theme a visitor's device uses.
+
+// Membership tiers are hidden for now so visitors don't think a free account costs money.
+// Set to true to show the tiers section again.
+const SHOW_MEMBERSHIP_TIERS = false
 
 const JOIN_URL = 'https://www.zeffy.com/en-US/ticketing/hysky-societys-membership'
 
-const sectors = [
-  'Hydrogen production',
-  'Logistics and delivery',
-  'Refueling infrastructure',
-  'Onboard hydrogen storage',
-  'Fuel cell development',
-  'Aircraft design (UAVs, eVTOLs, fixed-wing, wing-in-ground craft, and more)',
-]
 
-const h2 = 'font-black uppercase leading-[.92] tracking-[-1px] mb-6'
-const eyebrow = 'text-[#6b4fd8] text-xs font-bold uppercase tracking-[2.5px] mb-4'
+const h2 = `${grotesk.className} text-3xl font-bold leading-tight text-[#453b5f] sm:text-4xl mb-6`
+const primaryBtn = `${grotesk.className} inline-flex min-h-12 items-center justify-center rounded-full bg-[#6b4fd8] px-8 py-3 text-base font-bold text-[#fff] shadow-[6px_6px_14px_rgba(69,59,95,.25),-6px_-6px_14px_#ffffff] transition-colors hover:bg-[#5a3fb0]`
+const secondaryBtn = `${grotesk.className} inline-flex min-h-12 items-center justify-center rounded-full bg-[#e6e9fb] px-7 py-3 text-base font-bold text-[#453b5f] shadow-[6px_6px_14px_rgba(69,59,95,.18),-6px_-6px_14px_#ffffff] transition-colors hover:text-[#5a3fb0]`
 
 export default function AboutPage() {
   return (
     <PublicShell>
-      <header className="relative section-dark px-[6%] pt-24 pb-20" style={{ background: 'var(--bg-page-deep)' }}>
-        <div className={eyebrow}>HySky Connect</div>
-        <h1 className="font-black uppercase leading-[.9] tracking-[-2px] mb-8" style={{ fontSize: 'clamp(3rem, 8vw, 7rem)' }}>
-          Where Hydrogen<br />Meets <span style={{ color: '#6b4fd8' }}>Aviation</span>
-        </h1>
-        <p className="text-white/60 text-lg leading-relaxed max-w-[560px] mb-10">
-          Connecting hydrogen and aviation to enable <span className="whitespace-nowrap">zero-carbon</span> flight.
-        </p>
-        <div className="flex flex-wrap gap-4 items-center">
-          <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className="bg-accent-cyan hover:bg-white text-black font-black px-8 py-4 rounded-full text-base transition-all">
-            Join Now
-          </a>
-          <Link href="/sign-in" prefetch={false} className="border border-black text-black hover:shadow-[0_0_20px_rgba(0,0,0,.2)] px-7 py-4 rounded-full text-base font-bold transition-all">
-            Sign In
-          </Link>
-        </div>
-      </header>
+      <div className="bg-[#e4e7fa] px-4 py-8 text-[#2a2540] sm:px-8 lg:py-12">
+        <div className="mx-auto max-w-6xl space-y-12">
+          {/* Hero */}
+          <header className={`${card} px-6 py-12 sm:px-12 sm:py-16`}>
+            <h1 className="mb-6 font-black uppercase leading-[.95] text-[#453b5f]" style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}>
+              Where Hydrogen<br />Meets <span className="text-[#6b4fd8]">Aviation</span>
+            </h1>
+            <p className="max-w-[560px] text-lg leading-relaxed text-[#2a2540]/80 mb-10">
+              Connecting hydrogen and aviation to enable <span className="whitespace-nowrap">zero-carbon</span> flight.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              {/* Creating an account is the main goal of this page. */}
+              <Link href="/sign-up" prefetch={false} className={primaryBtn}>Create free account</Link>
+              <Link href="/sign-in" prefetch={false} className={secondaryBtn}>Log in</Link>
+            </div>
+          </header>
 
-      <section className="px-[6%] py-24 grid lg:grid-cols-2 gap-16 items-start">
-        <div>
-          <div className={eyebrow}>Why we exist</div>
-          <h2 className={h2} style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>
-            Zero-carbon flight can&apos;t happen in <span style={{ color: '#6b4fd8' }}>silos</span>
-          </h2>
-          <p className="text-white/60 text-lg leading-relaxed">
-            Aircraft teams exploring hydrogen don&apos;t know where to buy it, how it will be delivered and refueled, or which fuel cell and storage suppliers to work with. Meanwhile, hydrogen producers and logistics companies don&apos;t see aviation as a customer, so deals and partnerships that would make hydrogen flight real never start.
-          </p>
-        </div>
-        <div className="lg:border-l lg:pl-16" style={{ borderColor: 'var(--border-muted)' }}>
-          <div className={eyebrow}>Who&apos;s here</div>
-          <ul className="space-y-3">
-            {sectors.map(s => (
-              <li key={s} className="text-white/70 text-lg flex gap-3"><span style={{ color: '#6b4fd8' }}>•</span>{s}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+          <section className={`${card} p-6 sm:p-10`}>
+            <h2 className={h2}>
+              Zero-carbon flight can&apos;t happen in <span className="text-[#6b4fd8]">silos</span>
+            </h2>
+            <p className="max-w-3xl text-lg leading-relaxed text-[#2a2540]/85">
+              Many aircraft developers want to fly on hydrogen but don&apos;t know where to get it. Hydrogen producers don&apos;t see the aviation industry as a customer yet. That&apos;s why HySky Connect exists: to bridge both sides and connect the <span className="font-semibold text-[#6b4fd8]">hydrogen aviation ecosystem</span>.
+            </p>
+          </section>
 
-      <section className="px-[6%] pb-24">
-        <Image
-          src="/hydrogen-aviation-ecosystem.jpg"
-          alt="Hydrogen aviation ecosystem: production, logistics, refueling, onboard storage, fuel cell, and aircraft design"
-          width={1800}
-          height={1019}
-          className="w-full h-auto"
-          sizes="(min-width: 1024px) 88vw, 100vw"
-        />
-      </section>
+          <section className={card}>
+            <div className="px-6 pt-6 sm:px-10 sm:pt-10">
+              <h2 className={h2}>
+                The hydrogen aviation <span className="text-[#6b4fd8]">ecosystem</span>
+              </h2>
+            </div>
+            <EcosystemGraphic />
+          </section>
 
-      <section id="membership" className="px-[6%] py-24" style={{ borderTop: '1px solid var(--border-muted)' }}>
-        <div className={eyebrow}>Membership</div>
-        <h2 className={h2} style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>
-          Choose your <span style={{ color: '#6b4fd8' }}>tier</span>
-        </h2>
-        <p className="text-white/50 mb-10">Annual, tax-deductible donation. Tiers and prices are on our membership page.</p>
-        {/* Tiers live only on Zeffy so they stay current without site changes. */}
-        <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className="inline-block font-black px-8 py-4 rounded-full bg-[#6b4fd8] hover:bg-[#5a3fb0] transition-colors" style={{ color: '#fff' }}>
-          See Membership Tiers →
-        </a>
-        <p className="text-white/50 mt-8">
-          Just exploring? <Link href="/sign-up" prefetch={false} className="underline hover:text-white">Join free</Link>.
-        </p>
-      </section>
+          {/* Every course in lib/courses.ts shows here automatically, past and upcoming. */}
+          <section id="courses" aria-labelledby="courses-title" className="scroll-mt-24">
+            <h2 id="courses-title" className={h2}>
+              Enroll in one of our <span className="text-[#6b4fd8]">courses</span>
+            </h2>
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {courses.map((course) => <CourseCard key={course.slug} course={course} variant="brand" />)}
+            </div>
+          </section>
+
+          {SHOW_MEMBERSHIP_TIERS && (
+          <section id="membership" className={`${card} p-6 sm:p-10`}>
+            <h2 className={h2}>
+              Choose your <span className="text-[#6b4fd8]">tier</span>
+            </h2>
+            <p className="text-[#2a2540]/80 mb-10">Annual, tax-deductible donation. Tiers and prices are on our membership page.</p>
+            {/* Tiers live only on Zeffy so they stay current without site changes. */}
+            <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className={primaryBtn}>
+              See Membership Tiers →
+            </a>
+            <p className="text-[#2a2540]/80 mt-8">
+              Just exploring? <Link href="/sign-up" prefetch={false} className="underline hover:text-[#5a3fb0]">Join free</Link>.
+            </p>
+          </section>
+          )}
+
+          {/* Closing call to action: a free account is the goal of this page. */}
+          <section className={`${card} px-6 py-14 text-center sm:px-12`}>
+            <h2 className={h2}>
+              Join the <span className="text-[#6b4fd8]">community</span>
+            </h2>
+            <p className="text-lg text-[#2a2540]/80 mb-8">Creating an account is free.</p>
+            <Link href="/sign-up" prefetch={false} className={primaryBtn}>Create free account</Link>
+          </section>
+        </div>
+      </div>
     </PublicShell>
   )
 }

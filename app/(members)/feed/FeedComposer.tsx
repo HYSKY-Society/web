@@ -16,6 +16,8 @@ interface Props {
   avatarUrl?: string | null
   displayName?: string | null
   mentionMembers: MentionMember[]
+  courseSlug?: string // set on a workshop's Course Community tab: posts stay in that workshop
+  placeholder?: string
 }
 
 type Attachment = { url: string; name: string; type: string }
@@ -28,7 +30,7 @@ function fileIcon(type: string) {
   return 'FILE'
 }
 
-export default function FeedComposer({ avatarUrl, displayName, mentionMembers }: Props) {
+export default function FeedComposer({ avatarUrl, displayName, mentionMembers, courseSlug, placeholder }: Props) {
   const [content, setContent] = useState('')
   const [images, setImages] = useState<string[]>([])
   const [attachments, setAttachments] = useState<Attachment[]>([])
@@ -231,6 +233,7 @@ export default function FeedComposer({ avatarUrl, displayName, mentionMembers }:
           <input type="hidden" name="imageUrls" value={JSON.stringify(images)} />
           <input type="hidden" name="mentionUserIds" value={JSON.stringify(mentionedIds)} />
           <input type="hidden" name="attachmentUrls" value={JSON.stringify(attachments)} />
+          {courseSlug && <input type="hidden" name="courseSlug" value={courseSlug} />}
 
           {/* Formatting toolbar */}
           <div className="flex items-center gap-0.5">
@@ -262,6 +265,8 @@ export default function FeedComposer({ avatarUrl, displayName, mentionMembers }:
               @
             </button>
 
+            {/* The workshop Course Community feed is text and links only: no uploads or events. */}
+            {!courseSlug && (<>
             {/* Image picker */}
             <label
               title={images.length >= 4 ? 'Max 4 images' : 'Add image'}
@@ -311,6 +316,7 @@ export default function FeedComposer({ avatarUrl, displayName, mentionMembers }:
             </label>
 
             <CreateEventButton canUseVipCommunity={true} />
+            </>)}
 
             {uploading && (
               <span className="ml-2 text-xs text-white/35 animate-pulse">Uploading…</span>
@@ -332,7 +338,7 @@ export default function FeedComposer({ avatarUrl, displayName, mentionMembers }:
               }}
               onClick={(e) => updateMentionSearch(e.currentTarget.value, e.currentTarget.selectionStart)}
               onKeyDown={handleComposerKeyDown}
-              placeholder="Share something with the HySky community… Type @ to tag a member."
+              placeholder={placeholder ?? "Share something with the HySky community… Type @ to tag a member."}
               maxLength={MAX}
               rows={3}
               className="w-full resize-none rounded-xl px-3 py-2.5 text-sm text-white placeholder-white/25 focus:outline-none focus:ring-1 focus:ring-[#6b4fd8]/60"

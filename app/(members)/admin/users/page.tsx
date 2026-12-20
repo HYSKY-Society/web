@@ -34,9 +34,9 @@ export const dynamic = 'force-dynamic'
 const fieldClass = 'w-full rounded-lg border border-white/15 bg-black/20 px-3 py-2 text-sm text-white placeholder:text-white/25 outline-none focus:border-accent-cyan/60'
 const labelClass = 'space-y-1 text-xs font-semibold text-white/55'
 
-// Every HySky course with paid content (badge minus its emoji, e.g. 'Safety').
+// Every HySky course or workshop with a buyers-only page (badge minus its first word, e.g. 'Safety').
 const COURSES = courses
-  .filter((c) => courseContent[c.slug])
+  .filter((c) => courseContent[c.slug] || c.workshopLanding)
   .map((c) => ({ slug: c.slug, label: c.badge.replace(/^\S+\s+/, '') }))
 
 async function getCurrentEmail() {
