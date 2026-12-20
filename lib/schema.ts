@@ -166,32 +166,6 @@ export const zohoPendingProfileDetails = pgTable('zoho_pending_profile_details',
   syncedAt:          timestamp('synced_at', { withTimezone: true }).defaultNow().notNull(),
 })
 
-export const pressPosts = pgTable('press_posts', {
-  id:              text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
-  slug:            text('slug').notNull().unique(),
-  title:           text('title').notNull(),
-  author:          text('author').notNull().default('HySky News'),
-  category:        text('category').notNull().default('News Analysis'),
-  excerpt:         text('excerpt'),
-  content:         text('content'),
-  coverImageUrl:   text('cover_image_url'),
-  imageAltText:    text('image_alt_text'),
-  imageCredit:     text('image_credit'),
-  imageSourceUrl:  text('image_source_url'),
-  imageLicense:    text('image_license'),
-  imageLicenseUrl: text('image_license_url'),
-  imageCaption:    text('image_caption'),
-  imageModified:   boolean('image_modified').notNull().default(false),
-  seoTitle:        text('seo_title'),
-  seoDescription:  text('seo_description'),
-  keywords:        text('keywords'),
-  publishedAt:     timestamp('published_at', { withTimezone: true }).notNull(),
-  readTimeMinutes: integer('read_time_minutes'),
-  isPublished:     boolean('is_published').notNull().default(true),
-  createdAt:       timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
-  updatedAt:       timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
-})
-
 export const flyingHySpeakers = pgTable('flying_hy_speakers', {
   id:           text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   eventYear:    integer('event_year').notNull(),
@@ -216,28 +190,6 @@ export const flyingHyAgenda = pgTable('flying_hy_agenda', {
   sessionType:  text('session_type').notNull().default('session'),
   displayOrder: integer('display_order').notNull().default(0),
   createdAt:    timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
-})
-
-export const pendingNewsSubscriptions = pgTable('pending_news_subscriptions', {
-  email:     text('email').primaryKey(),
-  tier:      text('tier').notNull(), // monthly | annual
-  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
-  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
-})
-
-export const newsSubscriptions = pgTable('news_subscriptions', {
-  userId:    text('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),
-  tier:      text('tier').notNull().default('free'), // free | complimentary (paid VIP Connect) | monthly | annual
-  expiresAt: timestamp('expires_at', { withTimezone: true }), // null = free/complimentary (VIP status controls complimentary access)
-  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
-  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
-})
-
-export const newsArticleViews = pgTable('news_article_views', {
-  id:        text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
-  userId:    text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
-  articleId: text('article_id').notNull(),
-  viewedAt:  timestamp('viewed_at', { withTimezone: true }).defaultNow().notNull(),
 })
 
 export const directMessages = pgTable('direct_messages', {
@@ -372,8 +324,6 @@ export type PodcastEpisode = typeof podcastEpisodes.$inferSelect
 export type PendingTier = typeof pendingTiers.$inferSelect
 export type DirectMessage = typeof directMessages.$inferSelect
 export type PendingDirectMessage = typeof pendingDirectMessages.$inferSelect
-export type NewsSubscription = typeof newsSubscriptions.$inferSelect
-export type NewsArticleView  = typeof newsArticleViews.$inferSelect
 export type ChatChannel      = typeof chatChannels.$inferSelect
 export type ChatMessage      = typeof chatMessages.$inferSelect
 export type ForumThread      = typeof forumThreads.$inferSelect
