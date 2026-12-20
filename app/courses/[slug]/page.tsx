@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import ExternalCourseLanding from './ExternalCourseLanding'
 import WorkshopLanding from './WorkshopLanding'
 import { courses, getCourse } from '@/lib/courses'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import BackToCourses from '@/app/courses/BackToCourses'
 import ReadingMaterials from '@/components/ReadingMaterials'
 import { EnrollButton } from '@/components/EnrollButton'
@@ -50,6 +50,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   if (course.externalLandingPage && course.externalLink) {
     return <ExternalCourseLanding course={course} enrollmentUrl={course.externalLink} />
   }
+
+  // Partner courses without their own landing page (AIAA) live on the partner's site.
+  if (course.externalLink) redirect(course.externalLink)
 
   const contentPath = `/courses/${course.slug}/content`
 
