@@ -1,15 +1,14 @@
 'use client'
 
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 
 // After someone closes a course's Zeffy checkout, check up to 3 times over about 8 seconds
 // whether the purchase has reached us (Zeffy tells the site a few seconds after paying).
-// If it has, open the course; if not, `pending` shows a short "refresh in a minute" note.
+// If it has, open the course; if not, nothing is shown (they may simply have closed the box).
 // Nothing runs while checkout is open or for people who never open it.
 export function useCheckoutUnlock(courseSlug: string, contentPath: string) {
   const router = useRouter()
-  const [pending, setPending] = useState(false)
   const running = useRef(false)
 
   const checkAfterCheckout = useCallback(async () => {
@@ -27,13 +26,11 @@ export function useCheckoutUnlock(courseSlug: string, contentPath: string) {
           return
         }
       }
-      setPending(true)
     } finally {
       running.current = false
     }
   }, [courseSlug, contentPath, router])
 
-  return { checkAfterCheckout, pending }
+  return { checkAfterCheckout }
 }
 
-export const CHECKOUT_PENDING_TEXT = 'Just paid? Your course unlocks within a minute. Refresh this page to open it.'

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@clerk/nextjs'
 import { ZeffyModal } from './ZeffyModal'
 import LoginFirst from './LoginFirst'
-import { useCheckoutUnlock, CHECKOUT_PENDING_TEXT } from './useCheckoutUnlock'
+import { useCheckoutUnlock } from './useCheckoutUnlock'
 
 // Set when the page loads with ?register=1 (back from logging in). Kept outside the component
 // because members' pages swap to the member layout once, which remounts this button.
@@ -52,13 +52,12 @@ export function EnrollButton({
     if (pendingCheckout) setOpen(true)
   }, [autoOpen, isLoaded, isSignedIn])
 
-  const { checkAfterCheckout, pending } = useCheckoutUnlock(courseSlug, contentPath)
+  const { checkAfterCheckout } = useCheckoutUnlock(courseSlug, contentPath)
   const closeCheckout = () => {
     pendingCheckout = false
     setOpen(false)
     void checkAfterCheckout()
   }
-  const pendingNote = pending && <p role="status" className="mt-3 text-sm font-medium text-white/70">{CHECKOUT_PENDING_TEXT}</p>
 
   const textColor = accent === 'rgb(var(--accent-teal))' ? 'solid-theme-accent text-black' : 'text-[#fff]'
   const cls = size === 'lg'
@@ -74,7 +73,6 @@ export function EnrollButton({
       >
         {label} →
       </button>
-      {pendingNote}
       {needsLogin && <LoginFirst onClose={() => setNeedsLogin(false)} />}
       <ZeffyModal
         isOpen={open}
