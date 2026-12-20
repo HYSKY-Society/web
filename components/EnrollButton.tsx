@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { useAuth } from '@clerk/nextjs'
+import { useClerkSignedIn } from '@/app/components/useClerkSignedIn'
 import { ZeffyModal } from './ZeffyModal'
 import LoginFirst from './LoginFirst'
 import { useCheckoutUnlock } from './useCheckoutUnlock'
@@ -34,7 +34,9 @@ export function EnrollButton({
 }: EnrollButtonProps) {
   const [open, setOpen] = useState(false)
   const [needsLogin, setNeedsLogin] = useState(false)
-  const { isLoaded, isSignedIn } = useAuth()
+  // Course pages skip ClerkProvider (cheaper), so read Clerk's session cookie instead of useAuth.
+  const isSignedIn = useClerkSignedIn()
+  const isLoaded = true
   // Every buyer needs at least a free account: logged-out visitors are asked to log in first.
   const openCheckout = () => (isLoaded && !isSignedIn ? setNeedsLogin(true) : setOpen(true))
 

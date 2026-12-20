@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { useAuth } from '@clerk/nextjs'
+import { useClerkSignedIn } from '@/app/components/useClerkSignedIn'
 import { ZeffyModal } from '@/components/ZeffyModal'
 import LoginFirst from '@/components/LoginFirst'
 import { useCheckoutUnlock } from '@/components/useCheckoutUnlock'
@@ -28,7 +28,9 @@ export default function WorkshopRegisterButton({
   children: React.ReactNode
   autoOpen?: boolean // only one button per page should reopen checkout after sign-in
 }) {
-  const { isLoaded, isSignedIn } = useAuth()
+  // Course pages skip ClerkProvider (cheaper), so read Clerk's session cookie instead of useAuth.
+  const isSignedIn = useClerkSignedIn()
+  const isLoaded = true
   const [open, setOpen] = useState(false)
   const [needsLogin, setNeedsLogin] = useState(false)
   const { checkAfterCheckout } = useCheckoutUnlock(courseSlug, `/courses/${courseSlug}/content`)

@@ -2,6 +2,7 @@
 
 import { ClerkProvider } from '@clerk/nextjs'
 import { usePathname } from 'next/navigation'
+import { useClerkSignedIn } from './useClerkSignedIn'
 
 const clerkFreePaths = new Set([
   '/',
@@ -18,9 +19,11 @@ export default function AppProviders({
   fontFamily: string
 }) {
   const pathname = usePathname()
+  // Signed-in members on public pages get the member menu, which needs Clerk; visitors skip it.
+  const signedIn = useClerkSignedIn()
 
   const isPublicDetail = /^\/(courses|events)\/[^/]+\/?$/.test(pathname)
-  if (clerkFreePaths.has(pathname) || isPublicDetail || pathname.startsWith('/news')) {
+  if (!signedIn && (clerkFreePaths.has(pathname) || isPublicDetail || pathname.startsWith('/news'))) {
     return children
   }
 
