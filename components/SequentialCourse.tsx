@@ -211,7 +211,7 @@ export function SequentialCourse({
   return (
     <>
       {guidebook && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-5" style={{ borderColor: `color-mix(in srgb, ${completeColor} 40.0000%, transparent)`, backgroundColor: `color-mix(in srgb, ${completeColor} 10.1961%, transparent)` }}>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-5">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-white/60">Course resource</div>
             <div className="mt-1 font-semibold text-white">{guidebook.title}</div>
