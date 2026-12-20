@@ -6,6 +6,25 @@ import { useClerk } from '@clerk/nextjs'
 import { saveProfile } from './actions'
 import type { ProfileContact, UserProfile } from '@/lib/schema'
 
+async function shrinkAvatar(file: File, size = 400): Promise<File> {
+  try {
+    const bitmap = await createImageBitmap(file)
+    const side = Math.min(bitmap.width, bitmap.height)
+    const canvas = document.createElement('canvas')
+    canvas.width = size
+    canvas.height = size
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return file
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(0, 0, size, size)
+    ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size)
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85))
+    return blob ? new File([blob], 'avatar.jpg', { type: 'image/jpeg' }) : file
+  } catch {
+    return file
+  }
+}
+
 function Field({
   label, name, defaultValue, placeholder, type = 'text', hint,
 }: {
@@ -88,8 +107,9 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
     try {
       if (!file.type.startsWith('image/')) throw new Error('Please choose an image (JPG, PNG or WebP).')
       if (file.size > 8 * 1024 * 1024) throw new Error('Photo is too large (max 8 MB).')
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').substring(0, 80)
-      const blob = await upload(`avatars/${Date.now()}_${safeName}`, file, {
+      // Shrink to a 400x400 square JPEG (~50 KB) before upload to keep storage tiny.
+      const small = await shrinkAvatar(file)
+      const blob = await upload(`avatars/${Date.now()}.jpg`, small, {
         access: 'public',
         handleUploadUrl: '/api/feed/upload',
         clientPayload: JSON.stringify({ kind: 'avatar' }),
@@ -177,7 +197,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
               <p className="text-xs text-red-400">{uploadError}</p>
             )}
             {!uploadError && (
-              <p className="text-xs text-white/25">JPG, PNG, WebP — max 8 MB</p>
+              <p className="text-xs text-white/25">JPG, PNG, WebP — resized to 400×400</p>
             )}
           </div>
         </div>
