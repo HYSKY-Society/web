@@ -12,6 +12,7 @@ import { CourseAdsMeasurement } from '@/components/CourseAdsMeasurement'
 import { getWorkshopPageData } from '@/lib/course-sections'
 import { canEditSections } from './sectionActions'
 import CourseCommunity from './CourseCommunity'
+import CertificateRequestForm from './CertificateRequestForm'
 import { getClassmates, getCourseFeed } from '@/lib/course-feed'
 import { getUserTier, canUseCommunity } from '@/lib/members'
 import { isFeedModerator } from '@/lib/admin'
@@ -57,7 +58,12 @@ export default async function CourseContentPage({ params, searchParams }: { para
     return <><WorkshopContent course={course} sections={sections} sessionMedia={sessionMedia} canEdit={canEdit} tab={tab} community={community} /><CourseAdsMeasurement /></>
   }
 
-  const completedLessonIds = await getCompletedLessonIds(user!.id, slug)
+  const [completedLessonIds, [viewerProfile]] = await Promise.all([
+    getCompletedLessonIds(user!.id, slug),
+    db.select({ displayName: userProfiles.displayName, company: userProfiles.company }).from(userProfiles).where(eq(userProfiles.userId, user!.id)).limit(1),
+  ])
+  const viewerEmail = user!.emailAddresses.find((e) => e.id === user!.primaryEmailAddressId)?.emailAddress ?? ''
+  const viewerName = viewerProfile?.displayName?.trim() || [user!.firstName, user!.lastName].filter(Boolean).join(' ')
   const accent = course.accent
 
   return (
@@ -93,6 +99,13 @@ export default async function CourseContentPage({ params, searchParams }: { para
         <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Upon Completion</div>
         <div className="text-white font-semibold text-sm">{content.completion}</div>
       </div>
+      {/* On-demand courses only; live courses get certificates right after the last session. */}
+      <CertificateRequestForm
+        courseSlug={slug}
+        defaultName={viewerName}
+        defaultEmail={viewerEmail}
+        defaultOrganization={viewerProfile?.company ?? ''}
+      />
       <CourseAdsMeasurement />
     </div>
   )
