@@ -100,7 +100,7 @@ export default function EditableSection({
         items.length === 0 ? (
           <p className={`mt-4 rounded-2xl px-5 py-4 text-sm text-[#2a2540]/75 ${inset}`}>{empty}</p>
         ) : (
-          <div className="mt-4 space-y-1 leading-snug">
+          <div className={`mt-4 ${vip ? 'space-y-5' : 'space-y-1'} leading-snug`}>
             {items.map((item) => <ItemView key={item.id} item={item} embed={embeds[item.id]} checkout={checkouts.find((c) => c.slug === item.course)} />)}
           </div>
         )

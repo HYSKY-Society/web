@@ -1,4 +1,5 @@
 import { currentUser } from '@clerk/nextjs/server'
+import LocalTime from '@/components/LocalTime'
 import { redirect } from 'next/navigation'
 import { db } from '@/lib/db'
 import {
@@ -40,7 +41,7 @@ function authorFromRow(row: {
 
 function timeLabel(date: Date | string): string {
   const d = new Date(date)
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' })
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }
 
 type MemberEventMeta = { title: string; date: string; timeZone: string | null; location: string | null; link: string | null; image: string | null }
@@ -78,16 +79,16 @@ function EventPill({ label, date, href, location, timeZone }: { label: string; d
         style={{ background: 'rgba(107, 79, 216,.2)', border: '1px solid rgba(107, 79, 216,.25)' }}
       >
         <span className="event-pill-month text-[9px] font-bold leading-none text-[#a99bf0]">
-          {new Date(date).toLocaleDateString('en-US', { month: 'short', timeZone: timeZone ?? 'America/Chicago' }).toUpperCase()}
+          <LocalTime value={date} options={{ month: 'short', timeZone: timeZone ?? undefined }} upper />
         </span>
         <span className="text-sm font-black leading-none text-white mt-0.5">
-          {new Date(date).toLocaleDateString('en-US', { day: 'numeric', timeZone: timeZone ?? 'America/Chicago' })}
+          <LocalTime value={date} options={{ day: 'numeric', timeZone: timeZone ?? undefined }} />
         </span>
       </div>
       <div className="min-w-0">
         <p className="text-sm font-semibold text-white leading-snug">{label}</p>
         <p className="text-xs text-white/35 mt-0.5">
-          {new Date(date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: timeZone ?? 'America/Chicago' })}
+          <LocalTime value={date} options={{ weekday: 'short', month: 'short', day: 'numeric', timeZone: timeZone ?? undefined }} />
           {timeZone ? ` · ${timeZone.replaceAll('_', ' ')}` : ''}
           {location ? ` · ${location}` : ''}
         </p>

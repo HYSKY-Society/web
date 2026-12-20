@@ -1,5 +1,6 @@
 'use client'
 
+import LocalTime from '@/components/LocalTime'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { getPusher } from '@/lib/pusher-client'
@@ -104,7 +105,7 @@ export default function DMChatClient({
                     : part,
                 )}
                 <span className={`block text-[10px] mt-0.5 text-right ${isMine ? 'text-white/80' : 'text-white/60'}`}>
-                  {new Date(msg.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Chicago' })}
+                  <LocalTime value={msg.createdAt} options={{ hour: '2-digit', minute: '2-digit' }} />
                 </span>
               </div>
             </div>

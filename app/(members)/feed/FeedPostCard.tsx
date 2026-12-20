@@ -1,4 +1,5 @@
 'use client'
+import LocalTime from '@/components/LocalTime'
 import { Fragment, useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -246,9 +247,7 @@ function LinkPreview({ text }: { text: string }) {
 // ── Event card ────────────────────────────────────────────────────────────────
 
 function EventCard({ event, description }: { event: EventMeta; description: string }) {
-  const eventDate = new Date(event.date)
-  const dateStr = eventDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: event.timeZone ?? HYSKY_TZ })
-  const timeStr = eventDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: event.timeZone ?? HYSKY_TZ })
+  const tz = event.timeZone ?? undefined
   return (
     <div className="mt-3 mb-1 rounded-xl overflow-hidden" style={{ background: '#fff' }}>
       {event.image && (
@@ -277,7 +276,7 @@ function EventCard({ event, description }: { event: EventMeta; description: stri
               <line x1="8" y1="2" x2="8" y2="6" />
               <line x1="3" y1="10" x2="21" y2="10" />
             </svg>
-            {dateStr} at {timeStr}{event.timeZone ? ` (${event.timeZone.replaceAll('_', ' ')})` : ''}
+            <LocalTime value={event.date} options={{ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: tz }} /> at <LocalTime value={event.date} options={{ hour: 'numeric', minute: '2-digit', timeZone: tz }} />{event.timeZone ? ` (${event.timeZone.replaceAll('_', ' ')})` : ''}
           </span>
           {event.location && (
             <span className="inline-flex items-center gap-1.5">
@@ -503,18 +502,6 @@ function Avatar({ author }: { author: PostAuthor }) {
   )
 }
 
-// The server runs in UTC; a fixed time zone keeps server and browser text identical.
-const HYSKY_TZ = 'America/Chicago'
-
-function timeAgo(date: Date): string {
-  const s = Math.floor((Date.now() - new Date(date).getTime()) / 1000)
-  if (s < 60) return 'just now'
-  const m = Math.floor(s / 60); if (m < 60) return `${m}m ago`
-  const h = Math.floor(m / 60); if (h < 24) return `${h}h ago`
-  const d = Math.floor(h / 24); if (d < 7) return `${d}d ago`
-  return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: HYSKY_TZ })
-}
-
 // ── Card ─────────────────────────────────────────────────────────────────────
 
 export default function FeedPostCard({
@@ -640,7 +627,7 @@ export default function FeedPostCard({
               <span className="text-xs text-white/35 truncate hidden sm:block">· {displayAuthor.headline}</span>
             )}
           </div>
-          <span suppressHydrationWarning className="text-xs text-white/30">{timeAgo(displayPost.createdAt)}</span>
+          <span className="text-xs text-white/30"><LocalTime value={displayPost.createdAt} relative /></span>
         </div>
         {canEdit && !isEditing && !showEventEditModal && (
           <button
@@ -821,7 +808,7 @@ export default function FeedPostCard({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline gap-2">
                       <AuthorHoverCard author={r.author} size="xs" canUseVipCommunity={canUseVipCommunity} />
-                      <span suppressHydrationWarning className="text-[10px] text-white/30">{timeAgo(r.createdAt)}</span>
+                      <span className="text-[10px] text-white/30"><LocalTime value={r.createdAt} relative /></span>
                     </div>
                     <div className="text-xs text-white/75 mt-0.5 leading-relaxed">
                       <RichContent text={r.content} />

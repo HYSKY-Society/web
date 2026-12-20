@@ -1,4 +1,5 @@
 import { currentUser } from '@clerk/nextjs/server'
+import LocalTime from '@/components/LocalTime'
 import { redirect } from 'next/navigation'
 import { desc, eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
@@ -72,7 +73,7 @@ export default async function MessagesPage() {
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-semibold">{message.sender}</p>
                         <p className="mt-1 text-sm text-white/55">{message.preview}</p>
-                        <p className="mt-2 text-[11px] text-white/30">{message.createdAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Chicago' })}</p>
+                        <p className="mt-2 text-[11px] text-white/30"><LocalTime value={message.createdAt} options={{ month: 'short', day: 'numeric' }} /></p>
                       </div>
                       <span className="shrink-0 rounded-full bg-[#6b4fd8]/15 px-2 py-1 text-[10px] font-semibold text-[#a99bf0]">Preview</span>
                     </div>
