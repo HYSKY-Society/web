@@ -35,12 +35,13 @@ export async function saveProfile(
         .map((item) => [item.toLowerCase(), item]),
     ).values()]
   }
+  const sameLocation = bool('companySameLocation')
   const additionalEmails = listValues('additionalEmails')
   const phoneNumbers = listValues('phoneNumbers')
 
   await upsertProfile(userId, {
     displayName: str('displayName'),
-    headline:    str('headline'),
+    headline:    [str('jobTitle'), str('company')].filter(Boolean).join(' · ') || str('headline'),
     bio:         str('bio'),
     location:    placeLabel(str('contactCity'), str('contactState'), str('contactCountry')) ?? str('location'),
     company:     str('company'),
@@ -58,9 +59,9 @@ export async function saveProfile(
     additionalEmails: JSON.stringify(additionalEmails),
     phoneNumbers:     JSON.stringify(phoneNumbers),
     companyWhatWeDo:  str('companyWhatWeDo'),
-    companyCity:      str('companyCity'),
-    companyState:     str('companyState'),
-    companyCountry:   str('companyCountry'),
+    companyCity:      sameLocation ? str('contactCity') : str('companyCity'),
+    companyState:     sameLocation ? str('contactState') : str('companyState'),
+    companyCountry:   sameLocation ? str('contactCountry') : str('companyCountry'),
     contactCity:      str('contactCity'),
     contactState:     str('contactState'),
     contactCountry:   str('contactCountry'),

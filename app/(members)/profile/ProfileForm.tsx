@@ -71,6 +71,10 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
   const [avatarUrl,   setAvatarUrl]   = useState<string>(profile?.avatarUrl ?? '')
   const [uploading,   setUploading]   = useState(false)
   const [uploadError, setUploadError] = useState<string>('')
+  const sameText = (a?: string | null, b?: string | null) => (a ?? '').trim().toLowerCase() === (b ?? '').trim().toLowerCase()
+  const myCity = contacts?.contactCity?.trim() || importedDefaults.contactCity
+  const companyCityNow = contacts?.companyCity ?? importedDefaults.companyCity
+  const [companySameLocation, setCompanySameLocation] = useState(!companyCityNow || sameText(companyCityNow, myCity))
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const initials = (clerkName || clerkEmail || 'M')
@@ -182,18 +186,12 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
       {/* Read-only account fields */}
       <div className="bg-white/3 border border-white/8 rounded-2xl p-5 space-y-4">
         <p className="text-xs text-white/30 uppercase tracking-wider font-semibold mb-2">Account</p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-white/40 mb-1.5">Name</label>
-            <div className="bg-white/3 border border-white/8 rounded-xl px-4 py-3 text-sm text-white/50">{clerkName || '—'}</div>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-white/40 mb-1.5">Email</label>
-            <div className="bg-white/3 border border-white/8 rounded-xl px-4 py-3 text-sm text-white/50">{clerkEmail}</div>
-          </div>
+        <div>
+          <label className="block text-sm font-medium text-white/40 mb-1.5">Email</label>
+          <div className="bg-white/3 border border-white/8 rounded-xl px-4 py-3 text-sm text-white/50">{clerkEmail}</div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <p className="text-white/25 text-xs">To update your name, email, password, or security settings, open your account settings.</p>
+          <p className="text-white/25 text-xs">To update your login email, password, or security settings, open your account settings.</p>
           <button
             type="button"
             onClick={() => openUserProfile()}
@@ -207,8 +205,9 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
       {/* Identity */}
       <div className="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-4">
         <p className="text-xs text-white/50 uppercase tracking-wider font-semibold">Identity</p>
-        <Field label="Display Name" name="displayName" defaultValue={profile?.displayName ?? clerkName} placeholder="How you appear in the directory" hint="Defaults to your Clerk name if left blank." />
-        <Field label="Professional Headline" name="headline" defaultValue={profile?.headline} placeholder="e.g. Hydrogen Aircraft Engineer · Airbus" />
+        <Field label="Name" name="displayName" defaultValue={profile?.displayName ?? clerkName} placeholder="How you appear in the directory" />
+        {/* Headline under your name is built from Job Title + Company; kept here only when both are blank. */}
+        <input type="hidden" name="headline" value={profile?.headline ?? ''} />
         <Field label="About / Bio" name="bio" defaultValue={profile?.bio} placeholder="Tell the community about yourself and your work in hydrogen aviation…" type="textarea" />
       </div>
 
@@ -230,9 +229,13 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
 
       <div className="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-4">
         <p className="text-xs text-white/50 uppercase tracking-wider font-semibold">Company Details</p>
-        <Field label="Company Website" name="companyWebsite" defaultValue={contacts?.companyWebsite ?? importedDefaults.companyWebsite} placeholder="https://company.com" />
+        <Field label="Website" name="companyWebsite" defaultValue={contacts?.companyWebsite ?? importedDefaults.companyWebsite} placeholder="https://company.com" />
         <Field label="What We Do" name="companyWhatWeDo" defaultValue={contacts?.companyWhatWeDo ?? importedDefaults.companyWhatWeDo} placeholder="Describe what your company does…" type="textarea" />
-        <div className="grid sm:grid-cols-3 gap-4">
+        <label className="flex items-center gap-2 text-sm text-white/70">
+          <input type="checkbox" name="companySameLocation" value="true" checked={companySameLocation} onChange={(e) => setCompanySameLocation(e.target.checked)} />
+          My company is in the same city as me
+        </label>
+        <div className={`grid sm:grid-cols-3 gap-4 ${companySameLocation ? 'hidden' : ''}`}>
           <Field label="Company City" name="companyCity" defaultValue={contacts?.companyCity ?? importedDefaults.companyCity} />
           <Field label="Company State / Region (optional)" name="companyState" defaultValue={contacts?.companyState ?? importedDefaults.companyState} />
           <Field label="Company Country" name="companyCountry" defaultValue={contacts?.companyCountry ?? importedDefaults.companyCountry} />
@@ -245,7 +248,7 @@ export default function ProfileForm({ profile, contacts, importedDefaults, clerk
         <Field label="Phone Numbers" name="phoneNumbers" defaultValue={importedDefaults.phoneNumbers} placeholder="+1 555 123 4567" type="textarea" hint="One per line. Visible only to VIP members." />
         <Field label="LinkedIn" name="linkedinUrl" defaultValue={profile?.linkedinUrl} placeholder="https://linkedin.com/in/yourhandle" />
         <Field label="X / Twitter" name="twitterUrl" defaultValue={profile?.twitterUrl} placeholder="https://x.com/yourhandle" />
-        <Field label="Website" name="website" defaultValue={profile?.website} placeholder="https://yoursite.com" />
+        <input type="hidden" name="website" value={profile?.website ?? ''} />
         <p className="text-xs text-white/30">All contact details and links are visible only to VIP members and administrators.</p>
       </div>
 
