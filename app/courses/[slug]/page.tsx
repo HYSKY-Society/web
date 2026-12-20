@@ -121,7 +121,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <h2 className={`${grotesk.className} text-2xl font-bold text-[#453b5f] mb-5`}>How it works</h2>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ['Create account', 'Create a free HySky Connect account or log in. Use the same email when you buy.'],
+            ['Create account', 'Create a free HySky Connect account or log in.'],
             ['Register', `Buy one ticket for all ${classCount ? classCount.toLowerCase() : 'classes'}. ${price} for non-VIP${course.vipPrice ? `, ${course.vipPrice} for VIP members` : ''}.`],
             ['Check your email', 'Check your email for your receipt and course link.'],
             ['Watch on demand', 'Open the course under Courses → My Courses and watch at your own pace.'],
