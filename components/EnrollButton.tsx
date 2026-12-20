@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import { useClerkSignedIn } from '@/app/components/useClerkSignedIn'
 import { ZeffyModal } from './ZeffyModal'
 import LoginFirst from './LoginFirst'
-import { useCheckoutUnlock } from './useCheckoutUnlock'
 
 // Set when the page loads with ?register=1 (back from logging in). Kept outside the component
 // because members' pages swap to the member layout once, which remounts this button.
@@ -22,11 +21,9 @@ interface EnrollButtonProps {
 }
 
 export function EnrollButton({
-  courseSlug,
   courseTitle,
   courseImage,
   courseEmbedUrl,
-  contentPath,
   accent,
   size = 'lg',
   label = 'Enroll Now',
@@ -54,11 +51,10 @@ export function EnrollButton({
     if (pendingCheckout) setOpen(true)
   }, [autoOpen, isLoaded, isSignedIn])
 
-  const { checkAfterCheckout } = useCheckoutUnlock(courseSlug, contentPath)
+  // After paying, Zeffy itself sends the buyer to the course materials (thank-you redirect).
   const closeCheckout = () => {
     pendingCheckout = false
     setOpen(false)
-    void checkAfterCheckout()
   }
 
   const textColor = accent === 'rgb(var(--accent-teal))' ? 'solid-theme-accent text-black' : 'text-[#fff]'
