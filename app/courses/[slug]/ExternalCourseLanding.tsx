@@ -25,7 +25,7 @@ export default function ExternalCourseLanding({
               Learn how hydrogen shapes fixed-wing and eVTOL aircraft design. Study cryogenic fuel storage,
               propulsion integration, and airport infrastructure at your own pace.
             </p>
-            <a className={`mt-6 ${enrollClass}`} href={enrollmentUrl}>Enroll through AIAA</a>
+            <a className={`mt-6 ${enrollClass}`} href={enrollmentUrl} target="_blank" rel="noopener noreferrer">Enroll through AIAA</a>
             <p className="mt-3 text-sm text-white/75">Registration and course access are handled by AIAA.</p>
           </div>
           {course.image && (
@@ -91,7 +91,7 @@ export default function ExternalCourseLanding({
           <p className="mb-5 text-sm leading-relaxed text-white/80">
             Sign in on AIAA to register and confirm current pricing and access terms.
           </p>
-          <a className={enrollClass} href={enrollmentUrl}>Enroll through AIAA</a>
+          <a className={enrollClass} href={enrollmentUrl} target="_blank" rel="noopener noreferrer">Enroll through AIAA</a>
         </section>
       </article>
     </PublicShell>

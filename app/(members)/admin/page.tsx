@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { db } from '@/lib/db'
 import { users } from '@/lib/schema'
 import { eq, sql } from 'drizzle-orm'
-import { getAdminEmails, ADMIN_NAV, isDirectoryAdmin } from '@/lib/admin'
+import { ADMIN_NAV, isDirectoryAdmin } from '@/lib/admin'
 import AddMemberDialog from './directory/AddMemberDialog'
 import { addMember } from './directory/actions'
 
@@ -15,12 +15,10 @@ export default async function AdminPage() {
   const userEmail =
     user.emailAddresses.find((e) => e.id === user.primaryEmailAddressId)?.emailAddress?.toLowerCase() ?? ''
 
-  if (!getAdminEmails().includes(userEmail)) redirect('/dashboard')
-
   const [totalResult, freeResult, paidResult, clerkUsersRes] = await Promise.all([
     db.select({ count: sql<number>`count(*)` }).from(users),
     db.select({ count: sql<number>`count(*)` }).from(users).where(eq(users.tier, 'free')),
-    db.select({ count: sql<number>`count(*)` }).from(users).where(eq(users.tier, 'paid')),
+    db.select({ count: sql<number>`count(*)` }).from(users).where(eq(users.tier, 'member_full')),
     (await clerkClient()).users.getUserList({ limit: 500, orderBy: '-created_at' }),
   ])
 
@@ -31,8 +29,8 @@ export default async function AdminPage() {
 
   const stats = [
     { label: 'Total Members', value: total, color: 'text-[#6b4fd8]' },
-    { label: 'Free Tier', value: freeCount, color: 'text-[#a99bf0]' },
-    { label: 'Paid Tier', value: paidCount, color: 'text-[#5a3fb0]' },
+    { label: 'Free', value: freeCount, color: 'text-[#a99bf0]' },
+    { label: 'VIP', value: paidCount, color: 'text-[#5a3fb0]' },
     { label: 'Clerk Accounts', value: clerkCount, color: 'text-accent-cyan' },
   ]
 

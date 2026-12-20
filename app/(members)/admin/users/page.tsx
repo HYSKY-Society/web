@@ -136,7 +136,7 @@ export default async function AdminMembersPage({
   const viewer = await currentUser()
   if (!viewer) redirect('/sign-in')
   const viewerEmail = viewer.emailAddresses.find((entry) => entry.id === viewer.primaryEmailAddressId)?.emailAddress ?? ''
-  if (!getAdminEmails().includes(viewerEmail.trim().toLowerCase())) redirect('/dashboard')
+  if (!getAdminEmails().includes(viewerEmail.trim().toLowerCase())) redirect('/feed')
   // Danielle edits profiles and companies; every admin manages access.
   const canEditDirectory = isDirectoryAdmin(viewerEmail)
 

@@ -10,7 +10,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     (email) => email.id === user.primaryEmailAddressId
   )?.emailAddress
 
-  if (!primaryEmail || !isAdmin(primaryEmail)) redirect('/dashboard')
+  if (!primaryEmail || !isAdmin(primaryEmail)) redirect('/feed')
 
   return children
 }
