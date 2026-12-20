@@ -8,7 +8,7 @@ import { getCourseContent } from '@/lib/course-content'
 import { SequentialCourse } from '@/components/SequentialCourse'
 import ReadingMaterials from '@/components/ReadingMaterials'
 import WorkshopContent from './WorkshopContent'
-import { getCourseSections, getSessionMedia } from '@/lib/course-sections'
+import { getWorkshopPageData } from '@/lib/course-sections'
 import { canEditSections } from './sectionActions'
 import CourseCommunity from './CourseCommunity'
 import { getClassmates, getCourseFeed } from '@/lib/course-feed'
@@ -32,7 +32,7 @@ export default async function CourseContentPage({ params, searchParams }: { para
   // Live workshops have their own branded buyers-only page.
   if (course.workshopLanding || !content) {
     const tab = (await searchParams).tab === 'community' ? 'community' : 'materials'
-    const [sections, sessionMedia, canEdit] = await Promise.all([getCourseSections(slug), getSessionMedia(slug), canEditSections()])
+    const [{ sections, sessionMedia }, canEdit] = await Promise.all([getWorkshopPageData(slug), canEditSections()])
     let community: React.ReactNode = null
     if (tab === 'community') {
       const email = user!.emailAddresses.find((e) => e.id === user!.primaryEmailAddressId)?.emailAddress ?? ''

@@ -1,4 +1,4 @@
-import { hasCourseMembership, hasEventMembership, hasIndividualCourseAccess, hasIndividualEventAccess } from './members'
+import { hasEventMembership, hasIndividualCourseAccess, hasIndividualEventAccess } from './members'
 
 export async function hasCourseAccess(clerkId: string, courseSlug: string): Promise<boolean> {
   // VIP membership does not include paid courses. Each course must be granted
@@ -11,7 +11,3 @@ export async function hasEventAccess(clerkId: string, eventSlug: string): Promis
   return hasIndividualEventAccess(clerkId, eventSlug)
 }
 
-// Kept for backward compat — true if user has any paid membership
-export async function hasPaidAccess(clerkId: string): Promise<boolean> {
-  return hasCourseMembership(clerkId)
-}

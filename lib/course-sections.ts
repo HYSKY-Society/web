@@ -48,18 +48,30 @@ export function isSectionKey(value: string): value is SectionKey {
   return (SECTION_KEYS as readonly string[]).includes(value)
 }
 
-export async function getCourseSections(courseSlug: string): Promise<CourseSections> {
+// Everything saved for one workshop page (sections plus each session's slides and video), in one read.
+export async function getWorkshopPageData(courseSlug: string): Promise<{ sections: CourseSections; sessionMedia: Record<number, SessionMedia> }> {
   await ensureTable()
   const rows = await db.select().from(courseSections).where(eq(courseSections.courseSlug, courseSlug))
-  const result = Object.fromEntries(SECTION_KEYS.map((key) => [key, [] as SectionItem[]])) as CourseSections
+  const sections = Object.fromEntries(SECTION_KEYS.map((key) => [key, [] as SectionItem[]])) as CourseSections
+  const sessionMedia: Record<number, SessionMedia> = {}
   for (const row of rows) {
-    if (!isSectionKey(row.section)) continue
+    let parsed: unknown
     try {
-      const parsed = JSON.parse(row.items)
-      if (Array.isArray(parsed)) result[row.section] = parsed
-    } catch {}
+      parsed = JSON.parse(row.items)
+    } catch {
+      continue
+    }
+    if (isSectionKey(row.section)) {
+      if (Array.isArray(parsed)) sections[row.section] = parsed
+      continue
+    }
+    const match = /^session-(\d+)$/.exec(row.section)
+    if (match && parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      const media = parsed as Record<string, unknown>
+      sessionMedia[Number(match[1])] = { slidesUrl: cleanUrl(media.slidesUrl), videoUrl: cleanUrl(media.videoUrl) }
+    }
   }
-  return result
+  return { sections, sessionMedia }
 }
 
 export async function saveCourseSection(courseSlug: string, section: SectionKey, items: SectionItem[]) {
@@ -106,23 +118,6 @@ export function videoEmbedUrl(value: string): string | undefined {
 
 // One session's slides link (e.g. Google Drive) and recording (Vimeo), stored as section "session-<n>".
 export type SessionMedia = { slidesUrl?: string; videoUrl?: string }
-
-export async function getSessionMedia(courseSlug: string): Promise<Record<number, SessionMedia>> {
-  await ensureTable()
-  const rows = await db.select().from(courseSections).where(eq(courseSections.courseSlug, courseSlug))
-  const result: Record<number, SessionMedia> = {}
-  for (const row of rows) {
-    const match = /^session-(\d+)$/.exec(row.section)
-    if (!match) continue
-    try {
-      const parsed = JSON.parse(row.items)
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-        result[Number(match[1])] = { slidesUrl: cleanUrl(parsed.slidesUrl), videoUrl: cleanUrl(parsed.videoUrl) }
-      }
-    } catch {}
-  }
-  return result
-}
 
 export async function saveSessionMedia(courseSlug: string, session: number, media: SessionMedia) {
   await saveRow(courseSlug, `session-${session}`, JSON.stringify(media))
