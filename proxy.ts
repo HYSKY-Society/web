@@ -5,7 +5,6 @@ import type { NextFetchEvent, NextRequest } from 'next/server'
 const clerkFreePublicPaths = new Set([
   '/about',
   '/courses',
-  '/hysky-monthly',
   '/podcast',
 ])
 
@@ -16,7 +15,6 @@ const isPublicRoute = createRouteMatcher([
   '/sign-up(.*)',
   '/not-authorized',
   '/courses',
-  '/hysky-monthly',
   '/news(.*)',
   '/robots.txt',
   '/sitemap.xml',

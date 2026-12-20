@@ -15,9 +15,6 @@ export default function PublicNav() {
         <Image src="/logo-new.png" alt="HySky Society" height={44} width={175} className="object-contain" />
       </Link>
       <div className="flex items-center gap-6">
-        <Link href="/hysky-monthly" prefetch={false} className="hidden md:block text-sm text-white/50 hover:text-white transition-colors">
-          HySky Monthly
-        </Link>
         <Link
           href="/sign-up"
           prefetch={false}
