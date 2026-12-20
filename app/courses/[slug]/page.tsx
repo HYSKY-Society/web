@@ -69,10 +69,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       {/* Hero (same layout as the workshop page) */}
       <section aria-labelledby="course-title" className={`grid overflow-hidden ${card} lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]`}>
         <div className="flex flex-col justify-center p-6 sm:p-10">
-          <span className={`${grotesk.className} inline-flex self-start rounded-full bg-[#aecb48] px-5 py-2 text-xs font-bold tracking-[.12em] text-[#2a2540]`}>
-            ON-DEMAND COURSE
-          </span>
-          <h1 id="course-title" className="mt-4 text-3xl font-bold leading-tight text-[#453b5f] sm:text-4xl">{course.title}</h1>
+          <h1 id="course-title" className="text-3xl font-bold leading-tight text-[#453b5f] sm:text-4xl">{course.title}</h1>
           {course.ceus && course.ceus !== 'TBD' && <p className={`${grotesk.className} mt-4 text-lg font-semibold text-[#6b4fd8]`}>{course.ceus}</p>}
           <p className="mt-2 max-w-xl text-base leading-relaxed text-[#2a2540]/80">{course.tagline}</p>
           <div className="mt-7 flex flex-wrap items-center gap-5">
