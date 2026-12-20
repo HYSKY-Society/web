@@ -14,7 +14,7 @@ import { H2_SAFETY_COURSE_SLUG } from '@/lib/h2-safety-course'
 import { ZEFFY } from '@/lib/zeffy'
 import PublicShell from '@/app/components/PublicShell'
 import { CourseBuyerRedirect } from '@/components/CourseBuyerRedirect'
-import { grotesk, card } from './workshopStyle'
+import { grotesk, card, inset } from './workshopStyle'
 
 export function generateStaticParams() {
   return courses.map((course) => ({ slug: course.slug }))
@@ -118,16 +118,17 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       {/* How it works (same steps as the workshop page) */}
       <div className={`${card} p-8`}>
         <h2 className={`${grotesk.className} text-2xl font-bold text-[#453b5f] mb-5`}>How it works</h2>
-        <ol className="grid gap-4 sm:grid-cols-3">
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ['Log in', 'Log in or create a free HySky Connect account. Use the same email when you buy.'],
             ['Enroll', `${price} for non-VIP${course.vipPrice ? `, ${course.vipPrice} for VIP members (code on the VIP Members page)` : ''}.`],
+            ['Check your email', 'Check your email for your receipt.'],
             ['Start learning', 'Your course opens right after you pay, and stays under Courses → My Courses.'],
           ].map(([step, text], i) => (
-            <li key={step} className="rounded-xl border border-[#453b5f]/10 p-5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-[#fff]" style={{ backgroundColor: accent }}>{i + 1}</span>
-              <p className="mt-3 font-semibold text-[#453b5f]">{step}</p>
-              <p className="mt-1 text-sm leading-relaxed text-[#2a2540]/70">{text}</p>
+            <li key={step} className={`rounded-2xl p-5 ${inset}`}>
+              <span className={`${grotesk.className} inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#453b5f] text-sm font-bold text-[#fff]`}>{i + 1}</span>
+              <p className={`${grotesk.className} mt-3 font-semibold text-[#2a2540]`}>{step}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#2a2540]/80">{text}</p>
             </li>
           ))}
         </ol>
