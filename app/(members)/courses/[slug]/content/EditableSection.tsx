@@ -203,14 +203,12 @@ function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
   const [enrolling, setEnrolling] = useState(false)
   const copy = () => navigator.clipboard.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) }, () => {})
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-3">
-      <div className="inline-flex w-64 max-w-full items-center justify-between gap-3 rounded-2xl bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] px-4 py-2 shadow-[5px_5px_12px_rgba(69,59,95,.2),-5px_-5px_12px_#ffffff]">
-        <code className="font-mono text-base font-bold tracking-wider text-[#453b5f]">{code}</code>
-        <button type="button" className={ghost} onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
-      </div>
+    <div className="mt-1.5 flex flex-wrap items-center gap-3">
+      <code className="font-mono text-sm font-bold tracking-wider text-[#453b5f]">{code}</code>
+      <button type="button" className="rounded-full border border-[#6b4fd8]/40 px-3 py-1 text-xs font-semibold text-[#6b4fd8] hover:bg-[#6b4fd8]/10" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
       {checkout && (
         <>
-          <button type="button" className={primary} onClick={() => { copy(); setEnrolling(true) }}>Enroll</button>
+          <button type="button" className="rounded-full bg-[#6b4fd8] px-3 py-1 text-xs font-semibold text-white hover:bg-[#5a3fc4]" onClick={() => { copy(); setEnrolling(true) }}>Enroll</button>
           <ZeffyModal
             isOpen={enrolling}
             onClose={() => setEnrolling(false)}
@@ -226,8 +224,8 @@ function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
 function ItemView({ item, embed, checkout }: { item: SectionItem; embed?: string; checkout?: Checkout }) {
   if (item.kind === 'code') {
     return (
-      <div className="py-1">
-        {item.title && <h3 className="text-lg font-semibold text-[#453b5f]">{item.title}</h3>}
+      <div>
+        {item.title && <h3 className="text-base font-semibold text-[#453b5f]">{item.title}</h3>}
         {item.body && <CopyCode code={item.body} checkout={checkout} />}
       </div>
     )
