@@ -53,6 +53,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
 
   const accent = course.accent
   const embedUrl = course.zeffyEmbedUrl ?? ZEFFY.membership
+  const price = course.listPrice ?? course.fees[0]?.price ?? ''
   return (
     <PublicShell>
     <CourseBuyerRedirect slug={course.slug} />
@@ -83,35 +84,38 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             ))}
           </ul>
 
-          <EnrollButton
-            autoOpen
-            courseSlug={course.slug}
-            courseTitle={course.title}
-            courseImage={course.image}
-            courseEmbedUrl={embedUrl}
-            contentPath={contentPath}
-            accent={accent}
-          />
+          <div className="flex flex-wrap items-center gap-5">
+            <EnrollButton
+              autoOpen
+              label={`Enroll · ${price}`}
+              courseSlug={course.slug}
+              courseTitle={course.title}
+              courseImage={course.image}
+              courseEmbedUrl={embedUrl}
+              contentPath={contentPath}
+              accent={accent}
+            />
+            {course.vipPrice && <span className="text-sm text-white/70">{course.vipPrice} for VIP members with your VIP code.</span>}
+          </div>
         </div>
       </div>
 
-      {/* Fees */}
-      <div className="grid sm:grid-cols-2 gap-4 mb-6">
-        {course.fees.map((f, i) => (
-          <EnrollButton
-            key={f.label}
-            courseSlug={course.slug}
-            courseTitle={course.title}
-            courseImage={course.image}
-            courseEmbedUrl={embedUrl}
-            contentPath={contentPath}
-            accent={accent}
-            variant="fee"
-            feeLabel={f.label}
-            feePrice={f.price}
-            featured={i === 0}
-          />
-        ))}
+      {/* How it works (same steps as the workshop page) */}
+      <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6">
+        <h2 className="font-bold text-xl mb-5">How it works</h2>
+        <ol className="grid gap-4 sm:grid-cols-3">
+          {[
+            ['Log in', 'Log in or create a free HySky Connect account. Use the same email when you buy.'],
+            ['Enroll', `${price} for non-VIP${course.vipPrice ? `, ${course.vipPrice} for VIP members (code on the VIP Members page)` : ''}.`],
+            ['Start learning', 'Your course opens right after you pay, and stays under Courses → My Courses.'],
+          ].map(([step, text], i) => (
+            <li key={step} className="rounded-xl border border-white/10 p-5">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-[#fff]" style={{ backgroundColor: accent }}>{i + 1}</span>
+              <p className="mt-3 font-semibold text-white">{step}</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/70">{text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
 
       {/* Overview */}
@@ -253,6 +257,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       {/* Bottom CTA */}
       <div className="rounded-3xl p-8 sm:p-12 text-center" style={{ background: `linear-gradient(135deg, color-mix(in srgb, ${accent} 12.5490%, transparent), color-mix(in srgb, ${accent} 3.1373%, transparent))`, border: `1px solid color-mix(in srgb, ${accent} 18.8235%, transparent)` }}>
         <h2 className="font-bold text-2xl mb-2">Ready to enroll?</h2>
+        <p className="font-bold text-5xl my-3" style={{ color: accent }}>{price}</p>
         <p className="text-white/50 mb-6">Join industry professionals advancing hydrogen aviation.</p>
         <EnrollButton
           courseSlug={course.slug}
