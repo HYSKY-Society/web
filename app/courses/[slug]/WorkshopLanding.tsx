@@ -98,7 +98,7 @@ export default function WorkshopLanding({ course }: { course: Course }) {
           <h2 id="workshop-access" className={`${grotesk.className} text-2xl font-bold text-[#453b5f]`}>How it works</h2>
           <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ['Log in', 'Log in or create a free HySky Connect account. Use the same email when you buy.'],
+              ['Create account', 'Create a free HySky Connect account or log in. Use the same email when you buy.'],
               ['Register', `Buy one ticket for all 3 sessions. ${price} for non-VIP${course.vipPrice ? `, ${course.vipPrice} for VIP members` : ''}.`],
               ['Check your email', 'Check your email for calendar and Zoom info.'],
               ['Join live', 'Click your link at 8:00 AM Central on Apr 5, 7 and 9.'],

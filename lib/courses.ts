@@ -333,7 +333,7 @@ Students learn to assess and mitigate risks across LH₂, GH₂, fuel-cell syste
       { title: 'Lecture 6: Aircraft Safety: Jet Fuel vs. Hydrogen' },
     ],
     readingMaterials: [
-      { label: 'Downloadable slide deck for every lecture (included with course access)' },
+      { label: 'Downloadable slide deck for every lecture' },
       { label: 'NFPA 2: Hydrogen Technologies Code' },
       { label: 'SAE J2601 hydrogen fueling protocols' },
       { label: 'CSA IR 3-18 hydrogen safety guidance' },
@@ -466,7 +466,62 @@ Participants will gain clarity on the roles of NASA, FAA, DOE, DOT, DoD, and Con
         title: 'Lecture 6: H2 Aviation Policy & Power',
       },
     ],
-    instructors: [],
+    instructors: [
+      {
+        photo: '/courses/h2-aircraft-certification/danielle-mclean.jpg',
+        name: 'Danielle McLean',
+        role: 'CEO & Founder, HySky Society',
+        bio: 'Aerospace engineer and entrepreneur, Danielle founded HySky Society to decarbonize aviation with hydrogen. She leads programs that unite aerospace innovators, hydrogen producers, and policymakers, and teaches how policy actually happens and the course capstone.',
+      },
+      {
+        photo: '/courses/h2-aviation-policy/todd-solomon.jpg',
+        name: 'Todd Solomon',
+        role: 'Government Affairs, ZeroAvia & Capitol Suasion',
+        bio: 'Todd helped get hydrogen written 52 times into the FAA Reauthorization Act of 2024. As former Head of Government Affairs for ZeroAvia and Principal of Capitol Suasion, he has spent years working with Congress, the FAA, and federal agencies to move hydrogen aviation from concept to consideration.',
+      },
+      {
+        photo: '/courses/h2-aviation-policy/carol-bailey.jpg',
+        name: 'Carol Bailey',
+        role: 'Sr. Project Engineer, U.S. Army ERDC',
+        bio: 'Carol teaches the defense path: how hydrogen aviation can gain support through defense programs and priorities.',
+      },
+      {
+        photo: '/courses/h2-aircraft-certification/mike-hirschberg.jpg',
+        name: 'Mike Hirschberg',
+        role: 'Principal, H2 Advisors LLC',
+        bio: 'After 14 years as Executive Director of the Vertical Flight Society, Mike launched H2 Advisors, a consultancy specializing in hydrogen aviation. He co-founded the H2eVTOL Council, organized the world\'s first eVTOL conference, and teaches the VFS case study.',
+      },
+      {
+        photo: '/courses/h2-aviation-policy/ashira-beutler-greene.jpg',
+        name: 'Dr. Ashira Beutler-Greene',
+        role: 'Senior Manager of Aeronautics, AIAA',
+        bio: 'Ashira is a Visiting Scholar at The George Washington University Space Policy Institute. Her research examines how national and regional policy frameworks shape the governance of emerging technologies in aerospace, energy, and international systems.',
+      },
+      {
+        photo: '/courses/h2-aviation-policy/phillip-ansell.jpg',
+        name: 'Dr. Phillip Ansell',
+        role: 'Associate Professor of Aerospace Engineering, University of Illinois Urbana-Champaign',
+        bio: 'Phillip directs the Center for Sustainable Aviation and the CHEETA center at Illinois. He is an AIAA Associate Fellow, chairs the AIAA Sustainability Integration and Outreach Committee, and received the AIAA Lawrence Sperry Award.',
+      },
+      {
+        photo: '/courses/h2-aviation-policy/elias-waddington.jpg',
+        name: 'Elias Waddington',
+        role: 'PhD Candidate, Aerospace Engineering, University of Illinois',
+        bio: 'Elias designs and analyzes liquid-hydrogen fuel-cell and hybrid-electric aircraft, quantifying how propulsion choices reshape configuration, performance, and life cycle emissions. He is a Boeing Sustainable Aviation Fellow.',
+      },
+      {
+        photo: '/courses/h2-aviation-policy/jamie-panarites.jpg',
+        name: 'Jamie Panarites',
+        role: 'Director of Policy, ACG Advocacy',
+        bio: 'Jamie represents clients across education, defense, appropriations, healthcare, agriculture, and technology policy, helping them navigate complex legislative and regulatory processes. She co-leads the firm\'s research team.',
+      },
+      {
+        photo: '/courses/h2-aviation-policy/michael-barbera.jpg',
+        name: 'Michael Barbera',
+        role: 'Senior Partner, ACG Advocacy',
+        bio: 'Mike oversees ACG Advocacy\'s defense and homeland security practice groups, with legislative successes in the annual National Defense Authorization Act and appropriations process. He previously served as Chief of Staff to Congressman Curt Weldon.',
+      },
+    ],
     ceus: '12 classroom hours / 1.2 CEU / 12 PDH',
   },
   {
