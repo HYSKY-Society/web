@@ -59,10 +59,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     <div className="text-white max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
       <BackToCourses className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-sm mb-8 transition-colors" label="← Back to Courses" />
 
-      {(slug === H2_SAFETY_COURSE_SLUG ||
-        slug === H2_CERTIFICATION_COURSE_SLUG ||
-        slug === H2_POLICY_COURSE_SLUG) && <CourseAdsMeasurement />}
-
       {/* Hero */}
       <div className="relative overflow-hidden rounded-3xl bg-white/5 border border-white/10 p-8 sm:p-12 mb-6">
         <div className="relative z-10">
@@ -267,6 +263,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           accent={accent}
         />
       </div>
+      {(slug === H2_SAFETY_COURSE_SLUG ||
+        slug === H2_CERTIFICATION_COURSE_SLUG ||
+        slug === H2_POLICY_COURSE_SLUG) && <CourseAdsMeasurement />}
     </div>
     </PublicShell>
   )

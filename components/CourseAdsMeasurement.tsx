@@ -53,25 +53,14 @@ export function CourseAdsMeasurement() {
   const preference = useSyncExternalStore(subscribe, readPreference, serverPreference)
 
   return (
-    <div className="mb-6 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70">
-      {preference === null ? (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="mr-auto">Allow cookies to measure enrollments from Google Ads?</p>
-          <button type="button" className="font-semibold underline" onClick={() => savePreference(true)}>
-            Allow measurement
-          </button>
-          <button type="button" className="underline" onClick={() => savePreference(false)}>
-            Decline
-          </button>
-        </div>
-      ) : (
-        <button
-          type="button"
-          className="underline"
-          onClick={() => savePreference(preference !== 'allowed')}
-        >
-          {preference === 'allowed' ? 'Turn off ad measurement' : 'Allow ad measurement'}
-        </button>
+    <div className="mt-6 text-center text-xs text-[#2a2540]/55">
+      {/* One small line at the bottom of the page; gone once the visitor chooses. */}
+      {preference === null && (
+        <p>
+          May we use a cookie to count enrollments from our Google Ads?{' '}
+          <button type="button" className="font-semibold underline" onClick={() => savePreference(true)}>Yes</button>{' · '}
+          <button type="button" className="underline" onClick={() => savePreference(false)}>No</button>
+        </p>
       )}
       {preference === 'allowed' && (
         <>
