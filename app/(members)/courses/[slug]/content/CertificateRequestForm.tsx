@@ -19,7 +19,7 @@ export default function CertificateRequestForm({ courseSlug, courseTitle, defaul
   const [state, action, pending] = useActionState<CertificateRequestState, FormData>(requestCertificate, {})
 
   return (
-    <div className="mt-4 text-center">
+    <div className="mt-4">
       <button
         type="button"
         onClick={() => setOpen(true)}
