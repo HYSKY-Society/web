@@ -17,6 +17,8 @@ type NotificationItem = {
 }
 
 const FALLBACK_REFRESH_INTERVAL_MS = 15 * 60 * 1000
+// Each person's ding on/off choice is kept in their own browser (no database cost).
+const SOUND_KEY = 'hysky-notification-sound'
 
 function notificationText(item: NotificationItem) {
   const name = item.actor?.displayName ?? 'A HySky member'
@@ -45,26 +47,44 @@ export default function NotificationBell({ myId, canOpenDirectMessages }: { myId
   const panelRef = useRef<HTMLDivElement>(null)
   const audioContextRef = useRef<AudioContext | null>(null)
   const lastUnreadRef = useRef<number | null>(null)
+  const [soundOn, setSoundOn] = useState(true)
+  const soundOnRef = useRef(true)
   const router = useRouter()
   const { openDM } = useChatCtx()
 
+  useEffect(() => {
+    const saved = window.localStorage.getItem(SOUND_KEY) !== 'off'
+    soundOnRef.current = saved
+    setSoundOn(saved)
+  }, [])
+
+  const toggleSound = () => {
+    const next = !soundOnRef.current
+    soundOnRef.current = next
+    setSoundOn(next)
+    window.localStorage.setItem(SOUND_KEY, next ? 'on' : 'off')
+  }
+
+  // A short two-note "ding" for new messages, posts, replies and tags.
   const playNotificationChime = useCallback(() => {
+    if (!soundOnRef.current) return
     const context = audioContextRef.current
     if (!context || context.state !== 'running') return
 
     const now = context.currentTime
-    const oscillator = context.createOscillator()
-    const gain = context.createGain()
-    oscillator.type = 'sine'
-    oscillator.frequency.setValueAtTime(660, now)
-    oscillator.frequency.exponentialRampToValueAtTime(880, now + 0.12)
-    gain.gain.setValueAtTime(0.0001, now)
-    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.015)
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24)
-    oscillator.connect(gain)
-    gain.connect(context.destination)
-    oscillator.start(now)
-    oscillator.stop(now + 0.25)
+    for (const [frequency, start] of [[880, 0], [1320, 0.12]] as const) {
+      const oscillator = context.createOscillator()
+      const gain = context.createGain()
+      oscillator.type = 'sine'
+      oscillator.frequency.setValueAtTime(frequency, now + start)
+      gain.gain.setValueAtTime(0.0001, now + start)
+      gain.gain.exponentialRampToValueAtTime(0.16, now + start + 0.01)
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + start + 0.55)
+      oscillator.connect(gain)
+      gain.connect(context.destination)
+      oscillator.start(now + start)
+      oscillator.stop(now + start + 0.6)
+    }
   }, [])
 
   const refresh = useCallback(async () => {
@@ -215,11 +235,21 @@ export default function NotificationBell({ myId, canOpenDirectMessages }: { myId
               <p className="text-sm font-bold text-white">Notifications</p>
               <p className="text-[11px] text-white/35">{unreadCount ? `${unreadCount} unread` : 'You are all caught up'}</p>
             </div>
-            {unreadCount > 0 && (
-              <button onClick={markAllRead} className="text-xs font-medium text-[#a99bf0] hover:text-white transition-colors">
-                Mark all read
+            <div className="flex items-center gap-3">
+              <button
+                onClick={toggleSound}
+                aria-pressed={soundOn}
+                title={soundOn ? 'Turn notification sound off' : 'Turn notification sound on'}
+                className="text-xs font-medium text-[#a99bf0] hover:text-white transition-colors"
+              >
+                {soundOn ? 'Sound: On' : 'Sound: Off'}
               </button>
-            )}
+              {unreadCount > 0 && (
+                <button onClick={markAllRead} className="text-xs font-medium text-[#a99bf0] hover:text-white transition-colors">
+                  Mark all read
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="max-h-[420px] overflow-y-auto">

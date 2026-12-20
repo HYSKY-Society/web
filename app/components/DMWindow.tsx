@@ -79,6 +79,7 @@ export default function DMWindow({ userId, name, avatar }: { userId: string; nam
       if (res.ok) {
         const msg: Msg = await res.json()
         setMessages(prev => prev.some(m => m.id === msg.id) ? prev : [...prev, msg])
+        window.dispatchEvent(new Event('notifications:refresh'))
       }
     } finally {
       setSending(false)

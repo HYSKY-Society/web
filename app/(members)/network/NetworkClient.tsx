@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useChatCtx, type OnlineUser } from '@/app/components/ChatProvider'
+import { getPusher } from '@/lib/pusher-client'
 import SidebarIcon from '@/app/components/SidebarIcon'
 
 type Conversation = {
@@ -59,7 +60,7 @@ function Avatar({
 }
 
 export default function NetworkClient() {
-  const { online, openDM } = useChatCtx()
+  const { online, openDM, myId } = useChatCtx()
   const [allUsers, setAllUsers] = useState<OnlineUser[]>([])
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [membersLoading, setMembersLoading] = useState(true)
@@ -72,11 +73,10 @@ export default function NetworkClient() {
       if (document.visibilityState !== 'visible') return
       fetch('/api/presence', { method: 'POST' }).catch(() => {})
     }
+    // Marks you as recently active: once on open and when you come back to the tab (no timer).
     updatePresence()
-    const interval = window.setInterval(updatePresence, 30_000)
     document.addEventListener('visibilitychange', updatePresence)
     return () => {
-      window.clearInterval(interval)
       document.removeEventListener('visibilitychange', updatePresence)
     }
   }, [])
@@ -96,13 +96,10 @@ export default function NetworkClient() {
         })
     }
 
+    // The member list loads once per visit; it doesn't need to keep refreshing.
     loadMembers()
-    const interval = window.setInterval(loadMembers, 60_000)
-    document.addEventListener('visibilitychange', loadMembers)
     return () => {
       active = false
-      window.clearInterval(interval)
-      document.removeEventListener('visibilitychange', loadMembers)
     }
   }, [])
 
@@ -121,20 +118,28 @@ export default function NetworkClient() {
         })
     }
 
+    // New messages arrive through Pusher, so there's no 15-second timer.
     loadConversations()
-    const interval = window.setInterval(loadConversations, 15_000)
+    let unbind = () => {}
+    try {
+      const pusher = getPusher()
+      const name = `private-notify-${myId}`
+      const channel = pusher.channel(name) ?? pusher.subscribe(name)
+      channel.bind('new-dm', loadConversations)
+      unbind = () => channel.unbind('new-dm', loadConversations)
+    } catch { /* Pusher not configured: focus and tab changes still refresh */ }
     window.addEventListener('focus', loadConversations)
     window.addEventListener('notifications:refresh', loadConversations)
     document.addEventListener('visibilitychange', loadConversations)
 
     return () => {
       active = false
-      window.clearInterval(interval)
+      unbind()
       window.removeEventListener('focus', loadConversations)
       window.removeEventListener('notifications:refresh', loadConversations)
       document.removeEventListener('visibilitychange', loadConversations)
     }
-  }, [])
+  }, [myId])
 
   const onlineById = new Map(online.map((member) => [member.id, member]))
   const recentlyActive = [...allUsers].sort((first, second) => {
