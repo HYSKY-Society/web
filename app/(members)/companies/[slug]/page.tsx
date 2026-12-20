@@ -25,45 +25,37 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
         ← Back to Company Directory
       </Link>
 
-      <div className="mb-6 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <div className="min-w-0 flex-1">
-            <div className="mb-2 flex flex-wrap items-center gap-3">
-              <h1 className={`${grotesk.className} text-2xl font-bold normal-case tracking-normal`}>{company.name}</h1>
-            </div>
-            {company.category ? (
-              <p className="font-medium text-[#a99bf0]">{company.category}</p>
-            ) : null}
-            <div className="mt-4 flex flex-col gap-2 text-sm text-white/50 sm:flex-row sm:flex-wrap sm:gap-5">
-              {companyLocation(company) && <span className="flex items-center gap-2"><SidebarIcon name="location" className="h-4 w-4" />{companyLocation(company)}</span>}
-              {company.website && (
-                <a href={companyWebsiteHref(company.website)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition-colors hover:text-[#a99bf0]">
-                  <SidebarIcon name="globe" className="h-4 w-4" />{company.website.replace(/^https?:\/\/(www\.)?/, '')}
-                </a>
-              )}
-            </div>
+      {/* One container: company details, what they do, and contacts (no boxes inside boxes). */}
+      <div className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
+        <h1 className={`${grotesk.className} text-2xl font-bold normal-case tracking-normal`}>{company.name}</h1>
+        {company.category ? (
+          <p className="mt-1 font-medium text-[#a99bf0]">{company.category}</p>
+        ) : null}
+        {(companyLocation(company) || company.website) && (
+          <div className="mt-4 flex flex-col gap-2 text-sm text-white/50 sm:flex-row sm:flex-wrap sm:gap-5">
+            {companyLocation(company) && <span className="flex items-center gap-2"><SidebarIcon name="location" className="h-4 w-4" />{companyLocation(company)}</span>}
+            {company.website && (
+              <a href={companyWebsiteHref(company.website)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition-colors hover:text-[#a99bf0]">
+                <SidebarIcon name="globe" className="h-4 w-4" />{company.website.replace(/^https?:\/\/(www\.)?/, '')}
+              </a>
+            )}
           </div>
-        </div>
-      </div>
+        )}
 
-      {company.summary && (
-        <section className="mb-6 rounded-2xl border border-white/10 bg-white/5 p-6">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-white/45">What We Do</h2>
-          <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-white/70">{company.summary}</p>
-        </section>
-      )}
+        {company.summary && (
+          <section className="mt-8">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/45">What We Do</h2>
+            <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-white/70">{company.summary}</p>
+          </section>
+        )}
 
-      <section className="rounded-2xl border border-white/10 bg-white/5 p-6">
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-bold">Associated Contacts</h2>
-            <p className="mt-1 text-xs text-white/40">HySky Connect members associated with this company.</p>
-          </div>
-          <span className="rounded-full bg-accent-cyan/10 px-2.5 py-1 text-xs font-semibold text-accent-cyan">{company.contacts.length}</span>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {company.contacts.map((contact) => (
-              <Link key={contact.memberId} href={`/members/${contact.memberId}`} className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/4 p-3.5 transition-colors hover:border-[#6b4fd8]/35 hover:bg-white/7">
+        <section className="mt-8">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-white/45">
+            HySky Connect contacts ({company.contacts.length})
+          </h2>
+          <div className="mt-2 grid gap-1 sm:grid-cols-2">
+            {company.contacts.map((contact) => (
+              <Link key={contact.memberId} href={`/members/${contact.memberId}`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white/6">
                 <MemberAvatar name={contact.name} url={contact.avatarUrl} size={40} />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-white">{contact.name}</p>
@@ -77,9 +69,10 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
                   {contact.location && <p className="truncate text-[11px] text-white/35">{contact.location}</p>}
                 </div>
               </Link>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   )
 }
