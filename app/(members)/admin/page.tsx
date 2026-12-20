@@ -1,4 +1,4 @@
-import { currentUser, clerkClient } from '@clerk/nextjs/server'
+import { currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { db } from '@/lib/db'
@@ -15,23 +15,20 @@ export default async function AdminPage() {
   const userEmail =
     user.emailAddresses.find((e) => e.id === user.primaryEmailAddressId)?.emailAddress?.toLowerCase() ?? ''
 
-  const [totalResult, freeResult, paidResult, clerkUsersRes] = await Promise.all([
+  const [totalResult, freeResult, paidResult] = await Promise.all([
     db.select({ count: sql<number>`count(*)` }).from(users),
     db.select({ count: sql<number>`count(*)` }).from(users).where(eq(users.tier, 'free')),
     db.select({ count: sql<number>`count(*)` }).from(users).where(eq(users.tier, 'member_full')),
-    (await clerkClient()).users.getUserList({ limit: 500, orderBy: '-created_at' }),
   ])
 
   const total = Number(totalResult[0]?.count ?? 0)
   const freeCount = Number(freeResult[0]?.count ?? 0)
   const paidCount = Number(paidResult[0]?.count ?? 0)
-  const clerkCount = clerkUsersRes.data?.length ?? 0
 
   const stats = [
     { label: 'Total Members', value: total, color: 'text-[#6b4fd8]' },
     { label: 'Free', value: freeCount, color: 'text-[#a99bf0]' },
     { label: 'VIP', value: paidCount, color: 'text-[#5a3fb0]' },
-    { label: 'Clerk Accounts', value: clerkCount, color: 'text-accent-cyan' },
   ]
 
   return (
@@ -57,7 +54,7 @@ export default async function AdminPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-3 gap-4 mb-8">
         {stats.map((s) => (
           <div key={s.label} className="bg-white/5 border border-white/10 rounded-xl p-4">
             <div className={`text-2xl font-bold ${s.color}`}>{s.value}</div>
