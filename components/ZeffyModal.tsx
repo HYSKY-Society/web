@@ -101,7 +101,7 @@ export function ZeffyModal({
         <section className="flex-1 min-w-0 flex flex-col">
           <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0">
             <div className="min-w-0 text-left">
-              <div className="text-white font-semibold text-xs sm:text-sm leading-snug">
+              <div className="text-white font-semibold text-xs sm:text-sm leading-snug whitespace-pre-line">
                 {heroImage ? 'Complete enrollment' : title}
               </div>
               {heroImage && (
