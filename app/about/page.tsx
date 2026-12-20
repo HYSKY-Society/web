@@ -83,7 +83,7 @@ export default function AboutPage() {
           </section>
 
           <section aria-labelledby="why-join-title">
-            <h2 id="why-join-title" className={h2}>
+            <h2 id="why-join-title" className="sr-only">
               Why <span className="text-[#6b4fd8]">join</span>
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
