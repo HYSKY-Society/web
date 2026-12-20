@@ -4,6 +4,10 @@ import { useRouter } from 'next/navigation'
 import { upload } from '@vercel/blob/client'
 import type { SectionItem } from '@/lib/course-sections'
 import { saveSection, saveVipItems } from './sectionActions'
+import { ZeffyModal } from '@/components/ZeffyModal'
+
+// A course checkout a code's Enroll button can open (VIP Members page).
+export type Checkout = { slug: string; title: string; embedUrl: string }
 
 const card = 'rounded-[28px] bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff]'
 const inset = 'bg-[#e6e9fb] shadow-[inset_5px_5px_10px_rgba(69,59,95,.14),inset_-5px_-5px_10px_#ffffff]'
@@ -26,6 +30,7 @@ export default function EditableSection({
   canEdit,
   headingClass,
   vip = false,
+  checkouts = [],
 }: {
   courseSlug: string
   section: string
@@ -36,6 +41,7 @@ export default function EditableSection({
   canEdit: boolean
   headingClass: string
   vip?: boolean // VIP Members page: saves to the VIP list instead of a workshop section
+  checkouts?: Checkout[]
 }) {
   const router = useRouter()
   const [editing, setEditing] = useState(false)
@@ -95,7 +101,7 @@ export default function EditableSection({
           <p className={`mt-4 rounded-2xl px-5 py-4 text-sm text-[#2a2540]/75 ${inset}`}>{empty}</p>
         ) : (
           <div className="mt-4 space-y-1 leading-snug">
-            {items.map((item) => <ItemView key={item.id} item={item} embed={embeds[item.id]} />)}
+            {items.map((item) => <ItemView key={item.id} item={item} embed={embeds[item.id]} checkout={checkouts.find((c) => c.slug === item.course)} />)}
           </div>
         )
       )}
@@ -121,6 +127,15 @@ export default function EditableSection({
                 <label className="block text-xs font-semibold text-[#453b5f]">
                   Code
                   <input className={`${field} mt-1 font-mono`} value={item.body ?? ''} placeholder="e.g. WORKSHOP60VIP" onChange={(e) => update(item.id, { body: e.target.value })} />
+                </label>
+              )}
+              {item.kind === 'code' && checkouts.length > 0 && (
+                <label className="block text-xs font-semibold text-[#453b5f]">
+                  Enroll button opens (optional)
+                  <select className={`${field} mt-1`} value={item.course ?? ''} onChange={(e) => update(item.id, { course: e.target.value || undefined })}>
+                    <option value="">No Enroll button</option>
+                    {checkouts.map((c) => <option key={c.slug} value={c.slug}>{c.title}</option>)}
+                  </select>
                 </label>
               )}
               {item.kind === 'text' && (
@@ -182,28 +197,38 @@ export default function EditableSection({
   )
 }
 
-function CopyCode({ code }: { code: string }) {
+// Code box with Copy; with a checkout, an Enroll button copies the code and opens that course's checkout pop-up.
+function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
   const [copied, setCopied] = useState(false)
+  const [enrolling, setEnrolling] = useState(false)
+  const copy = () => navigator.clipboard.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) }, () => {})
   return (
-    <div className={`mt-2 inline-flex items-center gap-3 rounded-2xl px-4 py-2 ${inset}`}>
-      <code className="font-mono text-base font-bold tracking-wider text-[#453b5f]">{code}</code>
-      <button
-        type="button"
-        className={ghost}
-        onClick={() => navigator.clipboard.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) })}
-      >
-        {copied ? 'Copied' : 'Copy'}
-      </button>
+    <div className="mt-2 flex flex-wrap items-center gap-3">
+      <div className={`inline-flex items-center gap-3 rounded-2xl px-4 py-2 ${inset}`}>
+        <code className="font-mono text-base font-bold tracking-wider text-[#453b5f]">{code}</code>
+        <button type="button" className={ghost} onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+      </div>
+      {checkout && (
+        <>
+          <button type="button" className={primary} onClick={() => { copy(); setEnrolling(true) }}>Enroll</button>
+          <ZeffyModal
+            isOpen={enrolling}
+            onClose={() => setEnrolling(false)}
+            title={`Code ${code} copied: paste it at checkout`}
+            options={[{ label: checkout.title, icon: '', embedUrl: checkout.embedUrl }]}
+          />
+        </>
+      )}
     </div>
   )
 }
 
-function ItemView({ item, embed }: { item: SectionItem; embed?: string }) {
+function ItemView({ item, embed, checkout }: { item: SectionItem; embed?: string; checkout?: Checkout }) {
   if (item.kind === 'code') {
     return (
       <div className="py-1">
         {item.title && <h3 className="text-lg font-semibold text-[#453b5f]">{item.title}</h3>}
-        {item.body && <CopyCode code={item.body} />}
+        {item.body && <CopyCode code={item.body} checkout={checkout} />}
       </div>
     )
   }

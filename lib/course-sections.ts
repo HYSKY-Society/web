@@ -21,6 +21,7 @@ export type SectionItem = {
   body?: string
   url?: string
   asButton?: boolean
+  course?: string // code items: course slug whose checkout the Enroll button opens
 }
 
 export type CourseSections = Record<SectionKey, SectionItem[]>

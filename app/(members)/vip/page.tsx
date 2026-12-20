@@ -4,7 +4,8 @@ import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
 import { isAdmin } from '@/lib/admin'
 import { getVipSection, videoEmbedUrl } from '@/lib/course-sections'
 import { grotesk } from '@/app/courses/[slug]/workshopStyle'
-import EditableSection from '../courses/[slug]/content/EditableSection'
+import EditableSection, { type Checkout } from '../courses/[slug]/content/EditableSection'
+import { courses } from '@/lib/courses'
 import { canEditSections } from '../courses/[slug]/content/sectionActions'
 import VipTiersButton from '@/app/about/VipTiersButton'
 
@@ -35,6 +36,12 @@ export default async function VipMembersPage() {
     items.flatMap((it) => (it.kind === 'video' && it.url ? [[it.id, videoEmbedUrl(it.url)]] : [])).filter(([, v]) => v),
   ) as Record<string, string>
 
+  // HySky courses sold on Zeffy, for a code's Enroll button (AIAA courses aren't sold here).
+  const checkouts: Checkout[] = courses.flatMap((c) => {
+    const embedUrl = c.zeffyEmbedUrl ?? (c.buyLink.includes('zeffy.com/en-US/ticketing/') ? c.buyLink.replace('zeffy.com/en-US/ticketing/', 'zeffy.com/en-US/embed/ticketing/') : undefined)
+    return embedUrl ? [{ slug: c.slug, title: c.title, embedUrl }] : []
+  })
+
   return (
     <article className="max-w-5xl space-y-8 text-[#2a2540]">
       <h1 className={`${grotesk.className} text-3xl font-bold text-[#453b5f]`}>VIP Members</h1>
@@ -48,6 +55,7 @@ export default async function VipMembersPage() {
         canEdit={canEdit}
         headingClass={heading}
         vip
+        checkouts={checkouts}
       />
     </article>
   )

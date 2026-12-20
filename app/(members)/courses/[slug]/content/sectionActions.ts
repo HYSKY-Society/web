@@ -29,6 +29,7 @@ function cleanItems(raw: unknown): SectionItem[] | string {
       body: clip(entry.body, 5000) || undefined,
       url: kind === 'text' || kind === 'code' ? undefined : cleanUrl(entry.url),
       asButton: kind === 'link' ? Boolean(entry.asButton) : undefined,
+      course: kind === 'code' && getCourse(clip(entry.course, 100)) ? clip(entry.course, 100) : undefined,
     }
     if (kind !== 'text' && kind !== 'code' && !item.url) return `"${item.title || kind}" needs a full link starting with https://`
     if (kind === 'code' && !item.body) return `"${item.title || 'Code'}" needs a code.`
