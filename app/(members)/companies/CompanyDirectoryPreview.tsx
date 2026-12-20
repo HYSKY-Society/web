@@ -60,19 +60,13 @@ export default function CompanyDirectoryPreview({ companies }: { companies: Dire
       <p className="mb-5 text-xs text-white/35">{filtered.length} compan{filtered.length === 1 ? 'y' : 'ies'}</p>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((company, index) => (
+        {filtered.map((company) => (
           <Link
             key={company.slug}
             href={`/companies/${company.slug}`}
             className="group flex min-h-64 flex-col rounded-2xl border border-white/10 bg-white/5 p-5 transition-all hover:-translate-y-0.5 hover:border-[#6b4fd8]/40 hover:bg-white/8"
           >
             <div className="flex items-start gap-3">
-              <div
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-black text-white ${index % 2 === 0 ? 'bg-[#6b4fd8]' : 'bg-accent-cyan'}`}
-                style={index % 2 === 0 ? undefined : { color: '#071018' }}
-              >
-                {company.initials}
-              </div>
               <div className="min-w-0 flex-1">
                 <h2 className="text-base font-bold leading-tight text-white">{company.name}</h2>
                 {company.category ? (

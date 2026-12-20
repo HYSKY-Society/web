@@ -20,7 +20,6 @@ export type DirectoryCompany = {
   id: string
   slug: string
   name: string
-  initials: string
   category: string
   city: string | null
   state: string | null
@@ -75,11 +74,6 @@ function companySlug(name: string, accountKey: string) {
     .replace(/^-|-$/g, '') || 'company'
   const suffix = createHash('sha256').update(accountKey).digest('hex').slice(0, 7)
   return `${readable}-${suffix}`
-}
-
-function companyInitials(name: string) {
-  const words = name.split(/\s+/).filter(Boolean)
-  return (words.length === 1 ? words[0].slice(0, 2) : words.slice(0, 2).map((word) => word[0]).join('')).toUpperCase()
 }
 
 export function companyLocation(company: Pick<DirectoryCompany, 'city' | 'state' | 'country'>) {
@@ -210,7 +204,6 @@ export async function getCompanyDirectory(options: { includeContactDetails?: boo
         id: accountKey,
         slug: companySlug(name, accountKey),
         name,
-        initials: companyInitials(name),
         category: clean(row.accountIndustry) ?? '',
         city: clean(row.manualAccountCity) ?? clean(row.accountCity),
         state: clean(row.manualAccountState) ?? clean(row.accountState),
@@ -224,7 +217,6 @@ export async function getCompanyDirectory(options: { includeContactDetails?: boo
       const manuallyEnteredName = clean(row.manualAccountName)
       if (manuallyEnteredName) {
         company.name = manuallyEnteredName
-        company.initials = companyInitials(manuallyEnteredName)
         company.slug = companySlug(manuallyEnteredName, accountKey)
       }
       company.city = clean(row.manualAccountCity) ?? company.city

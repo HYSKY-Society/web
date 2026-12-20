@@ -26,9 +26,6 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
 
       <div className="mb-6 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#6b4fd8] text-2xl font-black text-white">
-            {company.initials}
-          </div>
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex flex-wrap items-center gap-3">
               <h1 className="text-2xl font-bold sm:text-3xl">{company.name}</h1>
