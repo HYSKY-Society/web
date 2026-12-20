@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import PublicShell from '@/app/components/PublicShell'
 import CourseCard from '@/app/courses/CourseCard'
-import { grotesk, card, inset } from '@/app/courses/[slug]/workshopStyle'
+import { grotesk, card, pill } from '@/app/courses/[slug]/workshopStyle'
 import { courses } from '@/lib/courses'
 import EcosystemGraphic from './EcosystemGraphic'
 import VipTiersButton from './VipTiersButton'
@@ -87,7 +87,7 @@ export default function AboutPage() {
               Why <span className="text-[#6b4fd8]">join</span>
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
-              <div className={`${inset} flex flex-col rounded-3xl p-6 sm:p-8`}>
+              <div className="flex flex-col rounded-3xl bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] shadow-[8px_8px_18px_rgba(69,59,95,.2),-8px_-8px_18px_#ffffff] p-6 sm:p-8">
                 <h3 className={`${grotesk.className} text-2xl font-bold text-[#453b5f]`}>Free account</h3>
                 <p className="mb-6 mt-1 text-sm font-semibold text-[#2a2540]/60">$0</p>
                 <ul className="mb-8 space-y-4">
@@ -97,8 +97,11 @@ export default function AboutPage() {
                 </ul>
                 <Link href="/sign-up" prefetch={false} className={`${primaryBtn} mt-auto self-start whitespace-nowrap px-6 sm:px-8`}>Create free account</Link>
               </div>
-              <div className="flex flex-col rounded-3xl border-2 border-[#6b4fd8] bg-[#fff] p-6 shadow-[6px_6px_14px_rgba(69,59,95,.18)] sm:p-8">
-                <h3 className={`${grotesk.className} text-2xl font-bold text-[#453b5f]`}>VIP member</h3>
+              <div className="flex flex-col rounded-3xl bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] shadow-[8px_8px_18px_rgba(69,59,95,.2),-8px_-8px_18px_#ffffff] p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <h3 className={`${grotesk.className} text-2xl font-bold text-[#453b5f]`}>VIP member</h3>
+                  <span className={`${pill} !self-center !px-3 !py-1`}>VIP</span>
+                </div>
                 <p className="mb-6 mt-1 text-sm font-semibold text-[#6b4fd8]">From $250/yr, tax-deductible</p>
                 <ul className="mb-8 space-y-4">
                   {VIP_BENEFITS.map((item) => (
