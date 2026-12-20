@@ -102,11 +102,8 @@ export function ZeffyModal({
           <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0">
             <div className="min-w-0 text-left">
               <div className="text-white font-semibold text-xs sm:text-sm leading-snug whitespace-pre-line">
-                {heroImage ? 'Complete enrollment' : title}
+                {title}
               </div>
-              {heroImage && (
-                <div className="text-white/45 text-xs truncate mt-0.5">{title}</div>
-              )}
             </div>
             <button
               type="button"
