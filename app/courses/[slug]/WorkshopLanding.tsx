@@ -1,9 +1,9 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import BackToCourses from '@/app/courses/BackToCourses'
 import PublicShell from '@/app/components/PublicShell'
 import type { Course } from '@/lib/courses'
 import WorkshopRegisterButton from './WorkshopRegisterButton'
+import { WorkshopBuyerRedirect, AlreadyRegisteredLink } from './WorkshopBuyerRedirect'
 import { grotesk, card, inset } from './workshopStyle'
 
 const registerClass =
@@ -14,6 +14,7 @@ export default function WorkshopLanding({ course }: { course: Course }) {
 
   return (
     <PublicShell>
+      <WorkshopBuyerRedirect slug={course.slug} />
       <article className="mx-auto max-w-6xl space-y-10 rounded-[32px] bg-[#e4e7fa] px-4 py-8 text-[#2a2540] sm:px-8 lg:py-12">
         <BackToCourses className="inline-flex min-h-10 items-center text-sm font-medium text-[#453b5f]/80 underline-offset-4 hover:underline" label="← All HySky courses" />
 
@@ -39,9 +40,7 @@ export default function WorkshopLanding({ course }: { course: Course }) {
               <WorkshopRegisterButton className={registerClass} href={course.buyLink} title={course.title} autoOpen>Register · {price}</WorkshopRegisterButton>
               <span className="text-sm text-[#2a2540]/75">One ticket covers all 3 sessions.</span>
             </div>
-            <Link href={`/courses/${course.slug}/content`} className="mt-4 self-start text-sm font-semibold text-[#5a3fb0] underline-offset-4 hover:underline">
-              Already registered? Open your workshop page →
-            </Link>
+            <AlreadyRegisteredLink slug={course.slug} className="mt-4 self-start text-sm font-semibold text-[#5a3fb0] underline-offset-4 hover:underline" />
           </div>
           {(course.bannerImage ?? course.image) && (
             <div className="relative aspect-square bg-[#e4e7fa] lg:m-5 lg:overflow-hidden lg:rounded-[24px]">

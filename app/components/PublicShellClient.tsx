@@ -5,6 +5,7 @@ import { useClerkSignedIn } from './useClerkSignedIn'
 import AppTopBar from './AppTopBar'
 import PublicSidebar from './PublicSidebar'
 import AppShell, { type SidebarData } from './AppShell'
+import { MemberDataContext } from './MemberDataContext'
 
 export default function PublicShellClient({
   children, isLoggedIn,
@@ -25,7 +26,7 @@ export default function PublicShellClient({
     return () => { cancelled = true }
   }, [signedIn])
 
-  if (memberData) return <AppShell sidebarData={memberData} noPadding>{children}</AppShell>
+  if (memberData) return <AppShell sidebarData={memberData} noPadding><MemberDataContext.Provider value={memberData}>{children}</MemberDataContext.Provider></AppShell>
 
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: 'var(--bg-page)' }}>
