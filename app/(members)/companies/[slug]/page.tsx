@@ -1,6 +1,7 @@
 import { currentUser } from '@clerk/nextjs/server'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { grotesk } from '@/app/courses/[slug]/workshopStyle'
 import SidebarIcon from '@/app/components/SidebarIcon'
 import MemberAvatar from '@/app/components/MemberAvatar'
 import { companyLocation, companyWebsiteHref, getDirectoryCompany } from '@/lib/company-directory'
@@ -28,7 +29,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl font-bold sm:text-3xl">{company.name}</h1>
+              <h1 className={`${grotesk.className} text-2xl font-bold normal-case tracking-normal`}>{company.name}</h1>
             </div>
             {company.category ? (
               <p className="font-medium text-[#a99bf0]">{company.category}</p>
