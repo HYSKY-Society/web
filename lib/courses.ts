@@ -342,6 +342,7 @@ Students learn to assess and mitigate risks across LH₂, GH₂, fuel-cell syste
     instructors: [
       {
         name: 'Danielle McLean',
+        photo: '/courses/h2-aircraft-certification/danielle-mclean.jpg',
         role: 'CEO & Founder, HySky Society',
         bio: 'Aerospace engineer and founder of HySky Society. Danielle leads the course introduction to hydrogen hazards and connects safety principles to real aviation systems and operations.',
       },
@@ -352,21 +353,25 @@ Students learn to assess and mitigate risks across LH₂, GH₂, fuel-cell syste
       },
       {
         name: 'Raffaele Russo',
+        photo: '/courses/h2-safety-for-aviation/raffaele-russo.jpg',
         role: 'Prototype Flight Operations Instructor',
         bio: 'Raffaele teaches hazard identification, operational risk controls, readiness criteria, safety gates, and disciplined go/no-go decisions for early-stage hydrogen flight testing.',
       },
       {
         name: 'Cullen Hall',
+        photo: '/courses/h2-safety-for-aviation/cullen-hall.jpg',
         role: 'Hydrogen Infrastructure Safety Instructor',
         bio: 'Cullen covers liquid and gaseous hydrogen storage, safe transfer operations, boil-off management, loss prevention, and infrastructure tradeoffs for aviation deployment.',
       },
       {
         name: 'Chris McWhinney',
+        photo: '/courses/h2-safety-for-aviation/chris-mcwhinney.jpg',
         role: 'Aircraft & Airport Safety Instructor',
         bio: 'Chris focuses on leak behavior, detection, ventilation, fitting integrity, asphyxiation risk, and scalable hazard-mitigation systems for aircraft and airport environments.',
       },
       {
         name: 'Jason Damazo',
+        photo: '/courses/h2-safety-for-aviation/jason-damazo.jpg',
         role: 'Aircraft Safety Instructor',
         bio: 'Jason examines the operational safety realities of hydrogen aircraft, comparing hazards and risk-management practices for conventional jet fuel and hydrogen systems.',
       },
