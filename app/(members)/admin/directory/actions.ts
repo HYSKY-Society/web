@@ -2,11 +2,11 @@
 
 import { clerkClient, currentUser } from '@clerk/nextjs/server'
 import { eq, inArray } from 'drizzle-orm'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, updateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { db } from '@/lib/db'
 import { isDirectoryAdmin } from '@/lib/admin'
-import { getCompanyDirectory } from '@/lib/company-directory'
+import { getCompanyDirectory, COMPANY_DIRECTORY_TAG } from '@/lib/company-directory'
 import { ensureProfileContactsTable, upsertProfileContacts } from '@/lib/profile-contacts'
 import {
   pendingDirectMessages,
@@ -123,6 +123,7 @@ function refreshDirectory() {
   revalidatePath('/admin/users')
   revalidatePath('/members')
   revalidatePath('/companies')
+  updateTag(COMPANY_DIRECTORY_TAG)
 }
 
 function savedRedirect(formData: FormData, kind: 'person' | 'company') {

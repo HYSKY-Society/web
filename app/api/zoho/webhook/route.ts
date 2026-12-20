@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from 'crypto'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
+import { COMPANY_DIRECTORY_TAG } from '@/lib/company-directory'
 import { syncZohoDirectory, syncZohoRecord } from '@/lib/zoho-live-sync'
 
 export const runtime = 'nodejs'
@@ -38,6 +39,7 @@ export async function POST(request: Request) {
       : await syncZohoDirectory()
     revalidatePath('/members')
     revalidatePath('/companies')
+    revalidateTag(COMPANY_DIRECTORY_TAG, { expire: 0 })
     revalidatePath('/admin/users')
     console.log('[zoho/webhook] completed', result)
     return Response.json({ ok: true, result })

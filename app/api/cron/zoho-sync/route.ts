@@ -1,4 +1,5 @@
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
+import { COMPANY_DIRECTORY_TAG } from '@/lib/company-directory'
 import { syncZohoDirectory } from '@/lib/zoho-live-sync'
 
 export const runtime = 'nodejs'
@@ -14,6 +15,7 @@ export async function GET(request: Request) {
     const result = await syncZohoDirectory()
     revalidatePath('/members')
     revalidatePath('/companies')
+    revalidateTag(COMPANY_DIRECTORY_TAG, { expire: 0 })
     revalidatePath('/admin/users')
     console.log('[cron/zoho-sync] completed', result)
     return Response.json({ ok: true, result })

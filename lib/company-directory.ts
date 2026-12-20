@@ -90,6 +90,9 @@ export function companyWebsiteHref(website: string) {
   return /^https?:\/\//i.test(website) ? website : `https://${website}`
 }
 
+// Cache tag for the members' Company Directory list (see app/(members)/companies/page.tsx).
+export const COMPANY_DIRECTORY_TAG = 'company-directory'
+
 export async function getCompanyDirectory(options: { includeContactDetails?: boolean } = {}): Promise<DirectoryCompany[]> {
   await Promise.all([ensureZohoProfileDetailsTable(), ensureProfileContactsTable()])
 

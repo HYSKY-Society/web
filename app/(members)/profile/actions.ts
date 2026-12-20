@@ -2,7 +2,8 @@
 
 import { currentUser } from '@clerk/nextjs/server'
 import { upsertProfile } from '@/lib/members'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, updateTag } from 'next/cache'
+import { COMPANY_DIRECTORY_TAG } from '@/lib/company-directory'
 import { upsertProfileContacts } from '@/lib/profile-contacts'
 import { isAdmin } from '@/lib/admin'
 
@@ -68,6 +69,7 @@ export async function saveProfile(
   revalidatePath(`/members/${userId}`)
   revalidatePath('/profile')
   revalidatePath('/companies')
+  updateTag(COMPANY_DIRECTORY_TAG)
 
   return { success: true }
 }
