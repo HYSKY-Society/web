@@ -24,7 +24,6 @@ export default function LoginFirst({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         <p id="login-first-title" className="text-lg font-semibold text-[#453b5f]">You must log in or create an account first.</p>
-        <p className="mt-2 text-sm text-[#2a2540]/75">Then use the same email when you buy.</p>
         <div className="mt-6 flex gap-3">
           <a href={`/sign-in?redirect_url=${back}`} className={`${button} bg-[#5a3fb0] text-[#fff] hover:bg-[#453b5f]`}>Log in</a>
           <a href={`/sign-up?redirect_url=${back}`} className={`${button} border border-[#5a3fb0] text-[#5a3fb0] hover:bg-[#f1f3ff]`}>Create account</a>

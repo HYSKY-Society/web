@@ -248,7 +248,6 @@ export function SequentialCourse({
       <div className="space-y-5">
         {lessons.map((lesson, index) => {
           const isCompleted = completed.has(lesson.id)
-          const isSaving = savingLessonId === lesson.id
           const nextLesson = lessons[index + 1]
           const previousLesson = lessons[index - 1]
 
@@ -272,15 +271,7 @@ export function SequentialCourse({
                   <h2 className="text-sm font-semibold leading-snug text-white">
                     {lesson.title}
                   </h2>
-                  {!isCompleted && (
-                    <p className="mt-1 text-xs text-white/40">
-                      {isSaving ? 'Saving your progress…' : 'Watch to the end to mark this lesson complete'}
-                    </p>
-                  )}
                 </div>
-                {isCompleted ? (
-                  <span className="shrink-0 text-xs font-semibold text-[#6b4fd8]">✓ Complete</span>
-                ) : null}
               </div>
 
               <>
