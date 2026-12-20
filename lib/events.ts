@@ -1,3 +1,5 @@
+import { FLYING_HY_WIX_URL } from './flying-hy-url'
+
 export type Event = {
   slug: string
   title: string
@@ -11,6 +13,7 @@ export type Event = {
   attendeeEmbedSlug?: string
   sponsorshipEmbedSlug?: string
   zoomLink?: string
+  link: string // outside page the event links to
 }
 
 export const events: Event[] = [
@@ -26,6 +29,7 @@ export const events: Event[] = [
     isFree: false,
     attendeeEmbedSlug: 'flying-hy--2026',
     sponsorshipEmbedSlug: 'flying-hy-2026-new',
+    link: FLYING_HY_WIX_URL,
   },
 ]
 

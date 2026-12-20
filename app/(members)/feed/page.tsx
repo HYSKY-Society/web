@@ -9,7 +9,6 @@ import { eq, desc, asc, inArray, and, ne, or, notInArray, like, notLike, isNull 
 import { COURSE_POST_TAG } from '@/lib/course-feed'
 import Link from 'next/link'
 import { events as allEvents } from '@/lib/events'
-import { FLYING_HY_WIX_URL } from '@/lib/flying-hy-url'
 import { courses as allCourses } from '@/lib/courses'
 import { getUserTier, canUseCommunity } from '@/lib/members'
 import { getAdminEmails, isFeedModerator } from '@/lib/admin'
@@ -388,7 +387,7 @@ export default async function FeedPage() {
       key: `event-${event.slug}`,
       label: event.title,
       date: event.date,
-      href: event.slug === 'flying-hy-2026' ? FLYING_HY_WIX_URL : `/events/${event.slug}`,
+      href: event.link,
     })),
   ]
     .filter((event) => new Date(event.date) >= now)
