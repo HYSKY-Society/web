@@ -3,7 +3,7 @@ import BackToCourses from '@/app/courses/BackToCourses'
 import PublicShell from '@/app/components/PublicShell'
 import type { Course } from '@/lib/courses'
 import WorkshopRegisterButton from './WorkshopRegisterButton'
-import { WorkshopBuyerRedirect, AlreadyRegisteredLink } from './WorkshopBuyerRedirect'
+import { WorkshopBuyerRedirect } from './WorkshopBuyerRedirect'
 import { grotesk, card, inset } from './workshopStyle'
 
 const registerClass =
@@ -40,7 +40,6 @@ export default function WorkshopLanding({ course }: { course: Course }) {
               <WorkshopRegisterButton className={registerClass} href={course.buyLink} title={course.title} autoOpen>Register · {price}</WorkshopRegisterButton>
               <span className="text-sm text-[#2a2540]/75">One ticket covers all 3 sessions.</span>
             </div>
-            <AlreadyRegisteredLink slug={course.slug} className="mt-4 self-start text-sm font-semibold text-[#5a3fb0] underline-offset-4 hover:underline" />
           </div>
           {(course.bannerImage ?? course.image) && (
             <div className="relative aspect-square bg-[#e4e7fa] lg:m-5 lg:overflow-hidden lg:rounded-[24px]">
