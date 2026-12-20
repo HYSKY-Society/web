@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import ExternalCourseLanding from './ExternalCourseLanding'
 import WorkshopLanding from './WorkshopLanding'
@@ -232,9 +233,13 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <div className="space-y-6">
             {course.instructors.map((ins) => (
               <div key={ins.name} className="flex gap-4 pb-6 border-b border-white/6 last:border-0 last:pb-0">
-                <div className="shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg" style={{ backgroundColor: `color-mix(in srgb, ${accent} 18.8235%, transparent)`, border: `1px solid color-mix(in srgb, ${accent} 25.0980%, transparent)` }}>
-                  {ins.name.charAt(0)}
-                </div>
+                {ins.photo ? (
+                  <Image src={ins.photo} alt={ins.name} width={64} height={64} className="shrink-0 w-16 h-16 rounded-full object-cover" />
+                ) : (
+                  <div className="shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg" style={{ backgroundColor: `color-mix(in srgb, ${accent} 18.8235%, transparent)`, border: `1px solid color-mix(in srgb, ${accent} 25.0980%, transparent)` }}>
+                    {ins.name.charAt(0)}
+                  </div>
+                )}
                 <div>
                   <div className="font-semibold text-white text-sm">{ins.name}</div>
                   <div className="text-white/80 text-sm font-medium mb-2">{ins.role}</div>

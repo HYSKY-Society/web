@@ -2,6 +2,7 @@ export type Instructor = {
   name: string
   role: string
   bio: string
+  photo?: string // headshot in /public; initial shows when missing
 }
 
 export type OutlineSection = {
@@ -208,31 +209,37 @@ This training is essential for aircraft developers, compliance leads, regulators
     ],
     instructors: [
       {
+        photo: '/courses/h2-aircraft-certification/danielle-mclean.jpg',
         name: 'Danielle McLean',
         role: 'CEO & Founder, HySky Society',
         bio: 'Aerospace engineer and entrepreneur, Danielle founded HySky Society to decarbonize aviation with hydrogen. She created FLYING HY (the world\'s top hydrogen aviation event), the H2Hub Summit, and developed the industry\'s first short courses on hydrogen aircraft certification, working alongside regulators and industry leaders to bridge critical knowledge gaps.',
       },
       {
+        photo: '/courses/h2-aircraft-certification/mike-hirschberg.jpg',
         name: 'Mike Hirschberg',
         role: 'Principal, H2 Advisors LLC | Executive Director Emeritus, Vertical Flight Society',
         bio: 'One of the world\'s foremost authorities on eVTOL and hydrogen aviation, Mike launched the first public eVTOL conference in 2014, founded the VFS H2eVTOL Council, and co-founded SAE\'s AE-5H Hydrogen Aviation Committee. He has advised NASA, FAA, DARPA, and the Pentagon, and authored "Hydrogen is a Game Changer for Vertical Flight" (Forbes, 2024).',
       },
       {
+        photo: '/courses/h2-aircraft-certification/sayem-zafar.jpg',
         name: 'Dr. Sayem Zafar',
         role: 'Hydrogen & PEM Fuel Cell Propulsion Expert',
         bio: 'With 14+ years designing hydrogen fuel cell powertrains for fixed-wing UAVs, eVTOLs, and multi-rotor drones, Dr. Zafar holds a Ph.D. and has published over 20 peer-reviewed papers. His work spans hybrid solar-hydrogen UAV platforms and next-generation propulsion systems shaping the future of clean aviation.',
       },
       {
+        photo: '/courses/h2-aircraft-certification/adam-bakos.jpg',
         name: 'Adam A. Bakos, P.Eng, PMP',
         role: 'Project Certification Manager, Transport Canada Civil Aviation',
         bio: 'A Professional Engineer with 15 years in aerospace, Adam specializes in airworthiness procedures, aircraft type certification, and international regulatory affairs. He holds aerospace engineering degrees from Toronto Metropolitan University, his P.Eng (2014), PMP (2016), and is a Member of the Royal Aeronautical Society. He also lectures on Aircraft Type Certification at TMU.',
       },
       {
+        photo: '/courses/h2-aircraft-certification/bill-spellane.jpg',
         name: 'Bill Spellane',
         role: 'CEO, StarCube | Former COO, Alaka\'i Technologies',
         bio: 'Bill helped lead development of SKAI, a hydrogen-powered eVTOL designed for 400+ miles of range using liquid hydrogen fuel cells. At Alaka\'i, he oversaw flight testing, system integration, and early certification strategies, and continues to shape industry understanding of how hydrogen-electric propulsion systems can be certified and commercialized.',
       },
       {
+        photo: '/courses/h2-aircraft-certification/eva-maleviti.jpg',
         name: 'Dr. Eva Maleviti',
         role: 'Assistant Professor, Embry-Riddle Aeronautical University',
         bio: 'Program Coordinator of the MSc in Aviation & Aerospace Sustainability at ERAU, with 14+ years of academic experience. A technical expert for ICAO\'s CORSIA scheme, IRCA-certified Lead Auditor, licensed pilot and UAS operator, and Member of the Royal Aeronautical Society. Author of two books on sustainable aviation and 15+ journal papers.',
