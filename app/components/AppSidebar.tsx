@@ -4,12 +4,9 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useClerk } from '@clerk/nextjs'
-import { TIER_LABELS } from '@/lib/tiers'
 import { hasVipCommunityAccess, canUseCommunity } from '@/lib/tiers'
-import type { Tier } from '@/lib/tiers'
 import type { SidebarData } from './AppShell'
 import SidebarIcon, { type SidebarIconName } from './SidebarIcon'
-import MembershipPlanButton from './MembershipPlanButton'
 import { ZeffyModal } from '@/components/ZeffyModal'
 import { ZEFFY } from '@/lib/zeffy'
 
@@ -85,7 +82,6 @@ export default function AppSidebar({
 }: {
   data: SidebarData; open: boolean; collapsed: boolean; onClose: () => void
 }) {
-  const tierLabel = TIER_LABELS[data.tier as Tier] ?? data.tier
   const canUseVipCommunity = hasVipCommunityAccess(data.tier)
   const canMessage = canUseCommunity(data.tier)
   const { openUserProfile, signOut } = useClerk()
@@ -121,12 +117,8 @@ export default function AppSidebar({
         <SidebarItem href="/courses" icon="courses" label="Course Catalog" onClick={onClose} collapsed={collapsed} />
         <SidebarItem href="/courses?view=mine" icon="graduation" label="My Courses" onClick={onClose} collapsed={collapsed} />
         <SidebarItem href="/events" icon="events" label="Events" onClick={onClose} collapsed={collapsed} />
-        <SidebarItem href="/hysky-monthly" icon="video" label="HySky Monthly" onClick={onClose} collapsed={collapsed} />
 
         <SidebarSection label="Membership" collapsed={collapsed} />
-        {!collapsed && (
-          <MembershipPlanButton tierLabel={tierLabel} isVip={canUseVipCommunity} />
-        )}
         <SidebarItem
           href="/vip"
           icon={canUseVipCommunity ? 'ticket' : 'lock'}
