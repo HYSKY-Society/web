@@ -72,7 +72,7 @@ export default function DMChatClient({
     <div className="flex flex-col h-[calc(100vh-120px)] max-w-2xl text-white">
       {/* Header */}
       <div className="shrink-0 flex items-center gap-3 pb-4 mb-4 border-b border-white/8">
-        <Link href="/messages" className="text-white/35 hover:text-white/70 text-sm transition-colors mr-1">←</Link>
+        <Link href="/messages" className="text-white/70 hover:text-white text-sm transition-colors mr-1">←</Link>
         <Avatar name={otherName} url={otherAvatar} size={38} />
         <div>
           <p className="font-semibold text-sm">{otherName}</p>
@@ -84,7 +84,7 @@ export default function DMChatClient({
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center">
             <Avatar name={otherName} url={otherAvatar} size={52} />
-            <p className="text-white/35 text-sm mt-3">Start a conversation with {otherName}</p>
+            <p className="text-white/70 text-sm mt-3">Start a conversation with {otherName}</p>
           </div>
         )}
         {messages.map(msg => {
@@ -101,7 +101,7 @@ export default function DMChatClient({
                     ? <a key={i} href={part} className="underline break-all" target={part.startsWith('https://connect.hysky.org') ? undefined : '_blank'} rel="noopener noreferrer">{part}</a>
                     : part,
                 )}
-                <span className={`block text-[10px] mt-0.5 text-right ${isMine ? 'text-white/45' : 'text-white/25'}`}>
+                <span className={`block text-[10px] mt-0.5 text-right ${isMine ? 'text-white/80' : 'text-white/60'}`}>
                   {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
@@ -121,7 +121,7 @@ export default function DMChatClient({
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
             placeholder={`Message ${otherName}…`}
-            className="flex-1 bg-transparent text-sm text-white placeholder-white/25 outline-none"
+            className="flex-1 bg-transparent text-sm text-white placeholder-white/55 outline-none"
           />
           <button
             onClick={send}
@@ -134,7 +134,7 @@ export default function DMChatClient({
             </svg>
           </button>
         </div>
-        <p className="text-center text-[10px] text-white/15 mt-1.5">Enter to send</p>
+        <p className="text-center text-[10px] text-white/60 mt-1.5">Enter to send</p>
       </div>
     </div>
   )
