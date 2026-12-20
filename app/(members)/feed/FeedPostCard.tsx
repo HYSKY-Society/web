@@ -637,7 +637,7 @@ export default function FeedPostCard({
               <span className="text-xs text-white/35 truncate hidden sm:block">· {displayAuthor.headline}</span>
             )}
           </div>
-          <span className="text-xs text-white/30">{timeAgo(displayPost.createdAt)}</span>
+          <span suppressHydrationWarning className="text-xs text-white/30">{timeAgo(displayPost.createdAt)}</span>
         </div>
         {canEdit && !isEditing && !showEventEditModal && (
           <button
@@ -818,7 +818,7 @@ export default function FeedPostCard({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline gap-2">
                       <AuthorHoverCard author={r.author} size="xs" canUseVipCommunity={canUseVipCommunity} />
-                      <span className="text-[10px] text-white/30">{timeAgo(r.createdAt)}</span>
+                      <span suppressHydrationWarning className="text-[10px] text-white/30">{timeAgo(r.createdAt)}</span>
                     </div>
                     <div className="text-xs text-white/75 mt-0.5 leading-relaxed">
                       <RichContent text={r.content} />
