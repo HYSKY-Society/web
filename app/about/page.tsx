@@ -66,7 +66,7 @@ export default function AboutPage() {
 
           <section className={`${card} p-6 sm:p-10`}>
             <h2 className={h2}>
-              Zero-carbon flight can&apos;t happen in <span className="text-[#6b4fd8]">silos</span>
+              Hydrogen flight can&apos;t happen in <span className="text-[#6b4fd8]">silos</span>
             </h2>
             <p className="max-w-3xl text-lg leading-relaxed text-[#2a2540]/85">
               Many aircraft developers want to fly on hydrogen but don&apos;t know where to get it. Hydrogen producers don&apos;t see the aviation industry as a customer yet. That&apos;s why HySky Connect exists: to bridge both sides and connect the <span className="font-semibold text-[#6b4fd8]">hydrogen aviation ecosystem</span>.
