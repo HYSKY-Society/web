@@ -94,7 +94,7 @@ export default function DMChatClient({
           return (
             <div key={msg.id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
               <div
-                className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                className={`max-w-[78%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                   isMine ? 'section-dark bg-[#6b4fd8] text-white rounded-br-sm' : 'bg-white/8 text-white/85 rounded-bl-sm'
                 }`}
               >

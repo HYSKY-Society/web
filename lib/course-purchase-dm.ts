@@ -30,7 +30,7 @@ export async function sendCourseLinkDm(toUserId: string, course: { slug: string;
   const sender = await db.query.users.findFirst({ where: eq(users.email, SENDER_EMAIL), columns: { id: true } })
   if (!sender || sender.id === toUserId) return
 
-  const content = `Here's your course: ${APP_URL}/courses/${course.slug}/content`
+  const content = `Here's your course: ${APP_URL}/courses/${course.slug}/content\n\nThank you!`
 
   // Zeffy can resend the same payment; never send the same course link twice.
   const already = await db.query.directMessages.findFirst({
