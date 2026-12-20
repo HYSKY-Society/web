@@ -44,7 +44,9 @@ export default function DMChatClient({
   }, [myId, otherId])
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    // Scroll only the message list, so the name row at the top stays in view.
+    const list = bottomRef.current?.parentElement
+    if (list) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' })
   }, [messages])
 
   const send = async () => {
