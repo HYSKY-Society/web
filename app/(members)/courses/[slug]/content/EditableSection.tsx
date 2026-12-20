@@ -221,11 +221,11 @@ function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
   )
 }
 
-// VIP code titles read "Course name: VIP price $X"; the course name gets a light purple underline.
+// VIP code titles read "Course name: VIP price $X": underlined course name, price on its own smaller line.
 function CourseTitle({ title }: { title: string }) {
   const cut = title.indexOf(':')
   if (cut <= 0) return <>{title}</>
-  return <><span className="underline decoration-[#6b4fd8]/40 underline-offset-4">{title.slice(0, cut)}</span>{title.slice(cut)}</>
+  return <><span className="underline decoration-[#6b4fd8]/40 underline-offset-4">{title.slice(0, cut)}</span><span className="mt-1 block text-sm font-normal text-[#2a2540]/75">{title.slice(cut + 1).trim()}</span></>
 }
 
 function ItemView({ item, embed, checkout }: { item: SectionItem; embed?: string; checkout?: Checkout }) {
