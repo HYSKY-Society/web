@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 
 import { setUserTierByEmail, getUserByEmail, addCoursePurchase, addEventPurchase, addPendingPurchase } from '@/lib/members'
 import type { Tier } from '@/lib/members'
-import { grantNewsSubscriptionByEmail } from '@/lib/news'
 import { courses } from '@/lib/courses'
 import { findUserByExactName, sendCourseLinkDm } from '@/lib/course-purchase-dm'
 
@@ -71,21 +70,7 @@ export async function POST(req: NextRequest) {
   const courseBuyer = courseSlug ? await getUserByEmail(email) : null
 
   // Route the successful purchase.
-  const isNewsPurchase =
-    purchaseText.includes('hysky news') ||
-    purchaseText.includes('hysky subscription')
-  const newsTier =
-    purchaseText.includes('annual') || purchaseText.includes('yearly')
-      ? 'annual'
-      : purchaseText.includes('monthly')
-        ? 'monthly'
-        : null
-
-  if (isNewsPurchase && newsTier) {
-    await grantNewsSubscriptionByEmail(email, newsTier, paidAt)
-    console.log(`[zeffy-webhook] News: granted ${email} ${newsTier} access`)
-
-  } else if (description.includes('membership') || purchaseText.includes('vip hysky connect')) {
+  if (description.includes('membership') || purchaseText.includes('vip hysky connect')) {
     let tier: Tier = 'member_courses'
     // Every tier in the "VIP HySky Connect" campaign is a VIP membership, so it
     // does not depend on benefit wording that may change on Zeffy.
