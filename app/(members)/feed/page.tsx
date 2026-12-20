@@ -559,7 +559,6 @@ export default async function FeedPage() {
           <div className="px-4 pb-4 space-y-1">
             {[
               { href: '/members', label: 'Browse Members', icon: 'members' as SidebarIconName },
-              { href: '/events', label: 'Browse Events', icon: 'events' as SidebarIconName },
             ].map(({ href, label, icon }) => (
               <Link
                 key={href}

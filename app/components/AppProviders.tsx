@@ -7,7 +7,6 @@ const clerkFreePaths = new Set([
   '/',
   '/about',
   '/courses',
-  '/events',
   '/hysky-monthly',
   '/podcast', // Retired route: render the 404 page without Clerk.
 ])

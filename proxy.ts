@@ -5,7 +5,6 @@ import type { NextFetchEvent, NextRequest } from 'next/server'
 const clerkFreePublicPaths = new Set([
   '/about',
   '/courses',
-  '/events',
   '/hysky-monthly',
   '/podcast',
 ])
@@ -17,7 +16,6 @@ const isPublicRoute = createRouteMatcher([
   '/sign-up(.*)',
   '/not-authorized',
   '/courses',
-  '/events(.*)',
   '/hysky-monthly',
   '/news(.*)',
   '/robots.txt',
@@ -44,7 +42,7 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
   }
 
   const pathname = request.nextUrl.pathname
-  const isPublicDetail = /^\/(courses|events)\/[^/]+\/?$/.test(pathname)
+  const isPublicDetail = /^\/(courses)\/[^/]+\/?$/.test(pathname)
   const isNewsPage = pathname === '/news' || pathname.startsWith('/news/')
   const isSeoFile = pathname === '/robots.txt' || pathname === '/sitemap.xml'
 

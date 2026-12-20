@@ -7,7 +7,6 @@ import SidebarIcon, { type SidebarIconName } from './SidebarIcon'
 const NAV: Array<{ href: string; label: string; icon: SidebarIconName; newTab?: boolean; sub?: Array<{ href: string; label: string }> }> = [
   { href: '/about',        label: 'About Us',      icon: 'home' },
   { href: '/courses',      label: 'Courses',       icon: 'courses' },
-  { href: '/events',       label: 'Events',        icon: 'events' },
   { href: '/hysky-monthly', label: 'HySky Monthly', icon: 'video' },
 ]
 
