@@ -203,7 +203,7 @@ function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
   const [enrolling, setEnrolling] = useState(false)
   const copy = () => navigator.clipboard.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) }, () => {})
   return (
-    <div className="mt-1.5 flex flex-wrap items-center gap-3">
+    <div className="mt-0.5 flex flex-wrap items-center gap-3">
       <code className="font-mono text-sm font-bold tracking-wider text-[#453b5f]">{code}</code>
       <button type="button" className="rounded-full border border-[#6b4fd8]/40 px-3 py-1 text-xs font-semibold text-[#6b4fd8] hover:bg-[#6b4fd8]/10" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
       {checkout && (
