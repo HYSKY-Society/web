@@ -67,7 +67,7 @@ export default async function CourseContentPage({ params, searchParams }: { para
 
       <div
         className="relative overflow-hidden rounded-3xl p-8 sm:p-10 mb-8"
-        style={{ background: `color-mix(in srgb, ${accent} 10%, transparent)`, border: `1px solid color-mix(in srgb, ${accent} 25.0980%, transparent)` }}
+        style={{ background: '#ffffff', border: '1px solid #dbe0f7' }}
       >
         <div className="relative">
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">{course.title}</h1>
