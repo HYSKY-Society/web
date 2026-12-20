@@ -98,13 +98,14 @@ export default async function CourseContentPage({ params, searchParams }: { para
       <div className="mt-8 rounded-[28px] p-6 text-center bg-[#eef0fc] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff]">
         <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Upon Completion</div>
         <div className="text-white font-semibold text-sm">{content.completion}</div>
+        {/* On-demand courses only; live courses get certificates right after the last session. */}
+        <CertificateRequestForm
+          courseSlug={slug}
+          courseTitle={course.title}
+          defaultName={viewerName}
+          defaultEmail={viewerEmail}
+        />
       </div>
-      {/* On-demand courses only; live courses get certificates right after the last session. */}
-      <CertificateRequestForm
-        courseSlug={slug}
-        defaultName={viewerName}
-        defaultEmail={viewerEmail}
-      />
       <CourseAdsMeasurement />
     </div>
   )

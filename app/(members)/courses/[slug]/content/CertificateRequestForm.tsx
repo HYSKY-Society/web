@@ -7,8 +7,9 @@ const inputClass = 'w-full rounded-xl px-4 py-3 text-sm focus:outline-none'
 const inputStyle = { background: '#ffffff', color: '#14121f', border: '1px solid #d9d5ff' }
 
 // A button at the bottom of on-demand course materials; the form opens in a pop-up.
-export default function CertificateRequestForm({ courseSlug, defaultName, defaultEmail }: {
+export default function CertificateRequestForm({ courseSlug, courseTitle, defaultName, defaultEmail }: {
   courseSlug: string
+  courseTitle: string
   defaultName: string
   defaultEmail: string
 }) {
@@ -16,7 +17,7 @@ export default function CertificateRequestForm({ courseSlug, defaultName, defaul
   const [state, action, pending] = useActionState<CertificateRequestState, FormData>(requestCertificate, {})
 
   return (
-    <div className="mt-8 text-center">
+    <div className="mt-4 text-center">
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -27,8 +28,9 @@ export default function CertificateRequestForm({ courseSlug, defaultName, defaul
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" role="dialog" aria-label="Request certificate" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" role="dialog" aria-label={`${courseTitle} certificate request`} onClick={() => setOpen(false)}>
           <div className="w-full max-w-sm rounded-2xl p-6 text-left space-y-4" style={{ background: '#ffffff', color: '#14121f' }} onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-base font-semibold" style={{ color: '#14121f' }}>{courseTitle} Certificate</h2>
             {state.success ? (
               <>
                 <p className="text-sm">We will email your certificate shortly.</p>
