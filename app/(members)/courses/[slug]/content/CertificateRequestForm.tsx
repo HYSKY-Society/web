@@ -14,6 +14,8 @@ export default function CertificateRequestForm({ courseSlug, courseTitle, defaul
   defaultEmail: string
 }) {
   const [open, setOpen] = useState(false)
+  // Today in the member's own time zone, as YYYY-MM-DD for the calendar picker.
+  const today = new Date().toLocaleDateString('en-CA')
   const [state, action, pending] = useActionState<CertificateRequestState, FormData>(requestCertificate, {})
 
   return (
@@ -48,6 +50,10 @@ export default function CertificateRequestForm({ courseSlug, courseTitle, defaul
                 <label className="block">
                   <span className="block text-sm font-medium mb-1.5">Email to send it to</span>
                   <input name="email" type="email" required defaultValue={defaultEmail} className={inputClass} style={inputStyle} />
+                </label>
+                <label className="block">
+                  <span className="block text-sm font-medium mb-1.5">Date completed</span>
+                  <input name="completedOn" type="date" required defaultValue={today} max={today} className={inputClass} style={inputStyle} />
                 </label>
                 {state.error && <p className="text-sm" style={{ color: '#b91c1c' }}>{state.error}</p>}
                 <div className="flex justify-end gap-2">

@@ -29,6 +29,11 @@ export async function requestCertificate(_prev: CertificateRequestState, formDat
 
   const name = String(formData.get('certificateName') ?? '').trim().slice(0, 120)
   const email = String(formData.get('email') ?? '').trim().slice(0, 200)
+  const completedRaw = String(formData.get('completedOn') ?? '')
+  const completedDate = /^\d{4}-\d{2}-\d{2}$/.test(completedRaw) ? new Date(`${completedRaw}T12:00:00Z`) : null
+  if (!completedDate || Number.isNaN(completedDate.getTime())) return { error: 'Please pick the date you completed the course.' }
+  if (completedDate.getTime() > Date.now() + 36 * 60 * 60 * 1000) return { error: 'The completion date can\'t be in the future.' }
+  const completedOn = completedDate.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })
   if (!name) return { error: 'Please enter your name as it should appear on the certificate.' }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Please enter a valid email address.' }
 
@@ -43,6 +48,7 @@ export async function requestCertificate(_prev: CertificateRequestState, formDat
     ['Send certificate to', email],
     ['Course', course.title],
     ['Credit (CEU/PDH)', course.ceus],
+    ['Date completed', completedOn],
     ['Course ID', slug],
     ['Requested on', requestedOn],
     ['Lessons completed', `${doneCount} of ${total}`],
