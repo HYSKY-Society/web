@@ -23,7 +23,6 @@ const isPublicRoute = createRouteMatcher([
   '/robots.txt',
   '/sitemap.xml',
   '/flying-hy(.*)',
-  '/invoice(.*)',
   '/api/webhooks(.*)',
   '/api/oembed',
   '/api/presence',
