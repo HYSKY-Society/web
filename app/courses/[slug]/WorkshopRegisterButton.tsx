@@ -3,6 +3,10 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@clerk/nextjs'
 import { ZeffyModal } from '@/components/ZeffyModal'
 
+// Set when the page loads with ?register=1 (back from logging in). Kept outside the component
+// because signed-in members' pages swap to the member layout once, which remounts this button.
+let pendingCheckout = false
+
 // Register for a live workshop. Buyers must log in or create a free account first,
 // so their Zeffy purchase (same email) unlocks the buyers-only page.
 // Signed out: a small pop-up says to log in or create an account, then they come back with ?register=1.
@@ -28,13 +32,15 @@ export default function WorkshopRegisterButton({
   useEffect(() => {
     if (!autoOpen || !isLoaded || !isSignedIn) return
     const params = new URLSearchParams(window.location.search)
-    if (params.get('register') !== '1') return
+    if (params.get('register') === '1') {
+      pendingCheckout = true
+      params.delete('register')
+      const rest = params.toString()
+      window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : ''))
+    }
     // The return URL is only readable after hydration, so open checkout from the effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setOpen(true)
-    params.delete('register')
-    const rest = params.toString()
-    window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : ''))
+    if (pendingCheckout) setOpen(true)
   }, [autoOpen, isLoaded, isSignedIn])
 
   return (
@@ -54,7 +60,7 @@ export default function WorkshopRegisterButton({
         {children}
       </a>
       {needsLogin && <LoginFirst onClose={() => setNeedsLogin(false)} />}
-      <ZeffyModal isOpen={open} onClose={() => setOpen(false)} title={title} options={[{ label: title, icon: '', embedUrl }]} />
+      <ZeffyModal isOpen={open} onClose={() => { pendingCheckout = false; setOpen(false) }} title={title} options={[{ label: title, icon: '', embedUrl }]} />
     </>
   )
 }

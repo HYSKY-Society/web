@@ -6,7 +6,6 @@ import type { Course } from '@/lib/courses'
 import WorkshopRegisterButton from './WorkshopRegisterButton'
 import { grotesk, card, inset } from './workshopStyle'
 
-
 const registerClass =
   'inline-flex min-h-12 items-center justify-center rounded-full bg-[#5a3fb0] px-8 py-3 text-base font-semibold text-[#fff] shadow-[0_8px_20px_rgba(69,59,95,.28)] transition-colors hover:bg-[#453b5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b4fd8]'
 
@@ -102,7 +101,7 @@ export default function WorkshopLanding({ course }: { course: Course }) {
           <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ['Log in', 'Log in or create a free HySky Connect account. Use the same email when you buy.'],
-              ['Register', `Buy one ticket for all 3 sessions. ${price} for non-VIP, $130 for VIP members.`],
+              ['Register', `Buy one ticket for all 3 sessions. ${price} for non-VIP${course.vipPrice ? `, ${course.vipPrice} for VIP members` : ''}.`],
               ['Check your email', 'Check your email for calendar and Zoom info.'],
               ['Join live', 'Click your link at 8:00 AM Central on Apr 5, 7 and 9.'],
             ].map(([step, text], i) => (
