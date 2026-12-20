@@ -273,6 +273,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <p className={`${grotesk.className} my-3 text-5xl font-bold text-[#6b4fd8]`}>{price}</p>
         <p className="text-[#2a2540]/70 mb-6">Join industry professionals advancing hydrogen aviation.</p>
         <EnrollButton
+          label="Register now"
           courseSlug={course.slug}
           courseTitle={course.title}
           courseImage={course.image}
