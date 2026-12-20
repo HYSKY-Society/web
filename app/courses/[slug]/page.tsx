@@ -88,7 +88,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         </div>
         {(course.bannerImage ?? course.image) && (
           <div className="relative aspect-square bg-[#e4e7fa] lg:m-5 lg:overflow-hidden lg:rounded-[24px]">
-            <Image src={course.bannerImage ?? course.image ?? ''} alt={course.imageAlt ?? ''} fill sizes="(min-width: 1024px) 520px, 100vw" className="object-cover grayscale" priority />
+            <Image src={course.bannerImage ?? course.image ?? ''} alt={course.imageAlt ?? ''} fill sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" priority />
           </div>
         )}
       </section>
