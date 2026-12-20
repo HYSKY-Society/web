@@ -1,13 +1,12 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { ZeffyModal } from './ZeffyModal'
+import { useCheckoutUnlock, CHECKOUT_PENDING_TEXT } from './useCheckoutUnlock'
 
 const VIP_JOIN_URL = 'https://www.zeffy.com/en-US/ticketing/hysky-societys-membership'
 
 interface EnrollButtonProps {
-  hasAccess: boolean
   courseSlug: string
   courseTitle: string
   courseImage?: string
@@ -22,7 +21,6 @@ interface EnrollButtonProps {
 }
 
 export function EnrollButton({
-  hasAccess,
   courseSlug,
   courseTitle,
   courseImage,
@@ -36,7 +34,12 @@ export function EnrollButton({
   featured = false,
 }: EnrollButtonProps) {
   const [open, setOpen] = useState(false)
-  const router = useRouter()
+  const { checkAfterCheckout, pending } = useCheckoutUnlock(courseSlug, contentPath)
+  const closeCheckout = () => {
+    setOpen(false)
+    void checkAfterCheckout()
+  }
+  const pendingNote = pending && <p role="status" className="mt-3 text-sm font-medium text-white/70">{CHECKOUT_PENDING_TEXT}</p>
   const [member, setMember] = useState<{ status: 'checking' | 'login' | 'not-vip' | 'vip'; code?: string } | null>(null)
   const [copied, setCopied] = useState(false)
 
@@ -57,64 +60,11 @@ export function EnrollButton({
     try { await navigator.clipboard.writeText(code); setCopied(true) } catch { /* clipboard blocked */ }
   }
 
-  useEffect(() => {
-    if (!open || hasAccess) return
-
-    let active = true
-    let checking = false
-
-    const checkAccess = async () => {
-      if (!active || checking || document.visibilityState !== 'visible') return
-      checking = true
-
-      try {
-        const response = await fetch(`/api/courses/${encodeURIComponent(courseSlug)}/access`, {
-          cache: 'no-store',
-        })
-        if (!response.ok) return
-
-        const result = await response.json() as { hasAccess?: boolean }
-        if (active && result.hasAccess) {
-          setOpen(false)
-          router.replace(contentPath)
-          router.refresh()
-        }
-      } catch {
-        // A temporary network failure should not interrupt checkout.
-      } finally {
-        checking = false
-      }
-    }
-
-    const checkWhenVisible = () => {
-      if (document.visibilityState === 'visible') void checkAccess()
-    }
-
-    void checkAccess()
-    const intervalId = window.setInterval(checkAccess, 5000)
-    window.addEventListener('focus', checkAccess)
-    document.addEventListener('visibilitychange', checkWhenVisible)
-
-    return () => {
-      active = false
-      window.clearInterval(intervalId)
-      window.removeEventListener('focus', checkAccess)
-      document.removeEventListener('visibilitychange', checkWhenVisible)
-    }
-  }, [open, hasAccess, courseSlug, contentPath, router])
 
   const textColor = accent === 'rgb(var(--accent-teal))' ? 'solid-theme-accent text-black' : 'text-[#fff]'
   const cls = size === 'lg'
     ? `inline-flex items-center gap-2 ${textColor} font-bold px-10 py-4 rounded-xl transition-all text-base`
     : `inline-flex items-center gap-2 ${textColor} font-semibold px-6 py-3 rounded-xl transition-all text-sm`
-
-  if (hasAccess) {
-    return (
-      <Link href={contentPath} className={cls} style={{ backgroundColor: accent, boxShadow: `0 8px 32px color-mix(in srgb, ${accent} 31.3725%, transparent)` }}>
-        Access Course Content →
-      </Link>
-    )
-  }
 
   const isMemberPrice = variant === 'fee' && !!feeLabel && /member/i.test(feeLabel) && !/non-member/i.test(feeLabel)
 
@@ -174,9 +124,10 @@ export function EnrollButton({
             )}
           </div>
         )}
+        {pendingNote}
         <ZeffyModal
           isOpen={open}
-          onClose={() => setOpen(false)}
+          onClose={closeCheckout}
           title={courseTitle}
           heroImage={courseImage}
           heroAccent={accent}
@@ -197,9 +148,10 @@ export function EnrollButton({
       >
         Enroll Now →
       </button>
+      {pendingNote}
       <ZeffyModal
         isOpen={open}
-        onClose={() => setOpen(false)}
+        onClose={closeCheckout}
         title={courseTitle}
         heroImage={courseImage}
         heroAccent={accent}

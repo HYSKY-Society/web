@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '@clerk/nextjs'
 import { ZeffyModal } from '@/components/ZeffyModal'
+import { useCheckoutUnlock, CHECKOUT_PENDING_TEXT } from '@/components/useCheckoutUnlock'
 
 // Set when the page loads with ?register=1 (back from logging in). Kept outside the component
 // because signed-in members' pages swap to the member layout once, which remounts this button.
@@ -13,12 +14,14 @@ let pendingCheckout = false
 // Signed in: open the Zeffy checkout in a pop-up. Without JavaScript the link opens Zeffy itself.
 export default function WorkshopRegisterButton({
   href,
+  courseSlug,
   title,
   className,
   children,
   autoOpen = false,
 }: {
   href: string
+  courseSlug: string
   title: string
   className: string
   children: React.ReactNode
@@ -27,6 +30,7 @@ export default function WorkshopRegisterButton({
   const { isLoaded, isSignedIn } = useAuth()
   const [open, setOpen] = useState(false)
   const [needsLogin, setNeedsLogin] = useState(false)
+  const { checkAfterCheckout, pending } = useCheckoutUnlock(courseSlug, `/courses/${courseSlug}/content`)
   const embedUrl = href.replace('zeffy.com/en-US/ticketing/', 'zeffy.com/en-US/embed/ticketing/')
 
   useEffect(() => {
@@ -59,8 +63,9 @@ export default function WorkshopRegisterButton({
       >
         {children}
       </a>
+      {pending && <p role="status" className="mt-3 basis-full text-sm font-medium text-current opacity-80">{CHECKOUT_PENDING_TEXT}</p>}
       {needsLogin && <LoginFirst onClose={() => setNeedsLogin(false)} />}
-      <ZeffyModal isOpen={open} onClose={() => { pendingCheckout = false; setOpen(false) }} title={title} options={[{ label: title, icon: '', embedUrl }]} />
+      <ZeffyModal isOpen={open} onClose={() => { pendingCheckout = false; setOpen(false); void checkAfterCheckout() }} title={title} options={[{ label: title, icon: '', embedUrl }]} />
     </>
   )
 }

@@ -3,7 +3,6 @@ import ExternalCourseLanding from './ExternalCourseLanding'
 import WorkshopLanding from './WorkshopLanding'
 import { courses, getCourse } from '@/lib/courses'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
 import BackToCourses from '@/app/courses/BackToCourses'
 import ReadingMaterials from '@/components/ReadingMaterials'
 import { EnrollButton } from '@/components/EnrollButton'
@@ -13,6 +12,7 @@ import { H2_POLICY_COURSE_SLUG } from '@/lib/h2-policy-course'
 import { H2_SAFETY_COURSE_SLUG } from '@/lib/h2-safety-course'
 import { ZEFFY } from '@/lib/zeffy'
 import PublicShell from '@/app/components/PublicShell'
+import { CourseBuyerRedirect } from '@/components/CourseBuyerRedirect'
 
 export function generateStaticParams() {
   return courses.map((course) => ({ slug: course.slug }))
@@ -55,6 +55,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const embedUrl = course.zeffyEmbedUrl ?? ZEFFY.membership
   return (
     <PublicShell>
+    <CourseBuyerRedirect slug={course.slug} />
     <div className="text-white max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
       <BackToCourses className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-sm mb-8 transition-colors" label="← Back to Courses" />
 
@@ -87,7 +88,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </ul>
 
           <EnrollButton
-            hasAccess={false}
             courseSlug={course.slug}
             courseTitle={course.title}
             courseImage={course.image}
@@ -95,9 +95,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             contentPath={contentPath}
             accent={accent}
           />
-          <Link href={contentPath} className="ml-4 inline-flex py-3.5 text-sm font-semibold text-white/70 underline-offset-4 hover:text-white hover:underline">
-            Already enrolled? Open course →
-          </Link>
         </div>
       </div>
 
@@ -106,7 +103,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         {course.fees.map((f, i) => (
           <EnrollButton
             key={f.label}
-            hasAccess={false}
             courseSlug={course.slug}
             courseTitle={course.title}
             courseImage={course.image}
@@ -262,7 +258,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <h2 className="font-bold text-2xl mb-2">Ready to enroll?</h2>
         <p className="text-white/50 mb-6">Join industry professionals advancing hydrogen aviation.</p>
         <EnrollButton
-          hasAccess={false}
           courseSlug={course.slug}
           courseTitle={course.title}
           courseImage={course.image}
@@ -270,11 +265,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           contentPath={contentPath}
           accent={accent}
         />
-        <div className="mt-5">
-          <Link href={contentPath} className="text-sm font-semibold text-white/70 underline-offset-4 hover:text-white hover:underline">
-            Already enrolled? Open course →
-          </Link>
-        </div>
       </div>
     </div>
     </PublicShell>

@@ -3,7 +3,7 @@ import BackToCourses from '@/app/courses/BackToCourses'
 import PublicShell from '@/app/components/PublicShell'
 import type { Course } from '@/lib/courses'
 import WorkshopRegisterButton from './WorkshopRegisterButton'
-import { WorkshopBuyerRedirect } from './WorkshopBuyerRedirect'
+import { CourseBuyerRedirect } from '@/components/CourseBuyerRedirect'
 import { grotesk, card, inset } from './workshopStyle'
 
 const registerClass =
@@ -14,7 +14,7 @@ export default function WorkshopLanding({ course }: { course: Course }) {
 
   return (
     <PublicShell>
-      <WorkshopBuyerRedirect slug={course.slug} />
+      <CourseBuyerRedirect slug={course.slug} />
       <article className="mx-auto max-w-6xl space-y-10 rounded-[32px] bg-[#e4e7fa] px-4 py-8 text-[#2a2540] sm:px-8 lg:py-12">
         <BackToCourses className="inline-flex min-h-10 items-center text-sm font-medium text-[#453b5f]/80 underline-offset-4 hover:underline" label="← All HySky courses" />
 
@@ -37,7 +37,7 @@ export default function WorkshopLanding({ course }: { course: Course }) {
               <span className="font-medium text-[#2a2540]/75">8:00–10:00 AM Central</span>
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-5">
-              <WorkshopRegisterButton className={registerClass} href={course.buyLink} title={course.title} autoOpen>Register · {price}</WorkshopRegisterButton>
+              <WorkshopRegisterButton courseSlug={course.slug} className={registerClass} href={course.buyLink} title={course.title} autoOpen>Register · {price}</WorkshopRegisterButton>
               <span className="text-sm text-[#2a2540]/75">One ticket covers all 3 sessions.</span>
             </div>
           </div>
@@ -117,7 +117,7 @@ export default function WorkshopLanding({ course }: { course: Course }) {
           <h2 id="workshop-register" className={`${grotesk.className} text-2xl font-bold text-[#f1f3ff]`}>Save your seat</h2>
           <p className={`${grotesk.className} mt-3 text-5xl font-bold text-[#a99bf0]`}>{price}</p>
           <p className="mt-2 text-[#f1f3ff]/80">One ticket · 3 live sessions · 6 hours · 0.6 CEU/PDH</p>
-          <WorkshopRegisterButton className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#aecb48] px-8 py-3 text-base font-bold text-[#2a2540] transition-colors hover:bg-[#bad65a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a99bf0]" href={course.buyLink} title={course.title}>
+          <WorkshopRegisterButton courseSlug={course.slug} className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#aecb48] px-8 py-3 text-base font-bold text-[#2a2540] transition-colors hover:bg-[#bad65a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a99bf0]" href={course.buyLink} title={course.title}>
             Register now
           </WorkshopRegisterButton>
         </section>
