@@ -380,7 +380,7 @@ Students learn to assess and mitigate risks across LH₂, GH₂, fuel-cell syste
         name: 'Steve Ross',
         photo: '/courses/h2-safety-for-aviation/steve-ross.jpg',
         role: 'Adjunct Instructor, University of Cincinnati',
-        bio: '',
+        bio: 'Steve has worked at GE Aerospace for more than 40 years and teaches hydrogen aviation at the University of Cincinnati. He covers hydrogen hazards in aviation: liquid and gaseous hydrogen risks, hydrogen flames, deflagration and detonation, firefighting, and purging and detection.',
       },
     ],
     ceus: '12 classroom hours / 1.2 CEU / 12 PDH',
