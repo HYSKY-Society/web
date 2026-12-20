@@ -480,12 +480,6 @@ Participants will gain clarity on the roles of NASA, FAA, DOE, DOT, DoD, and Con
         bio: 'Todd helped get hydrogen written 52 times into the FAA Reauthorization Act of 2024. As former Head of Government Affairs for ZeroAvia and Principal of Capitol Suasion, he has spent years working with Congress, the FAA, and federal agencies to move hydrogen aviation from concept to consideration.',
       },
       {
-        photo: '/courses/h2-aviation-policy/carol-bailey.jpg',
-        name: 'Carol Bailey',
-        role: 'Sr. Project Engineer, U.S. Army ERDC',
-        bio: 'Carol teaches the defense path: how hydrogen aviation can gain support through defense programs and priorities.',
-      },
-      {
         photo: '/courses/h2-aircraft-certification/mike-hirschberg.jpg',
         name: 'Mike Hirschberg',
         role: 'Principal, H2 Advisors LLC',
