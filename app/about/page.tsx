@@ -80,7 +80,7 @@ export default function AboutPage() {
               Why <span className="text-[#6b4fd8]">join</span>
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="flex flex-col rounded-3xl bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] shadow-[8px_8px_18px_rgba(69,59,95,.2),-8px_-8px_18px_#ffffff] p-6 sm:p-8">
+              <div className="flex flex-col rounded-3xl bg-[#eef0fc] shadow-[8px_8px_18px_rgba(69,59,95,.2),-8px_-8px_18px_#ffffff] p-6 sm:p-8">
                 <h3 className={`${grotesk.className} text-2xl font-bold text-[#453b5f]`}>Free account</h3>
                 <p className="mb-6 mt-1 text-sm font-semibold text-[#2a2540]/60">$0</p>
                 <ul className="mb-8 space-y-4">
@@ -90,7 +90,7 @@ export default function AboutPage() {
                 </ul>
                 <Link href="/sign-up" prefetch={false} className={`${primaryBtn} mt-auto self-start whitespace-nowrap px-6 sm:px-8`}>Create free account</Link>
               </div>
-              <div className="flex flex-col rounded-3xl bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] shadow-[8px_8px_18px_rgba(69,59,95,.2),-8px_-8px_18px_#ffffff] p-6 sm:p-8">
+              <div className="flex flex-col rounded-3xl bg-[#eef0fc] shadow-[8px_8px_18px_rgba(69,59,95,.2),-8px_-8px_18px_#ffffff] p-6 sm:p-8">
                 <h3 className={`${grotesk.className} text-2xl font-bold text-[#453b5f]`}>VIP member</h3>
                 <p className="mb-6 mt-1 text-sm font-semibold text-[#6b4fd8]">From $250/yr, tax-deductible</p>
                 <ul className="mb-8 space-y-4">

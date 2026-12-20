@@ -13,7 +13,7 @@ export default function CourseCard({ course, mine = false, variant = 'default' }
       target={directExternalLink ? '_blank' : undefined}
       rel={directExternalLink ? 'noopener noreferrer' : undefined}
       className={brand
-        ? 'group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] p-7 shadow-[8px_8px_20px_rgba(69,59,95,.2),-8px_-8px_20px_#ffffff] transition-transform hover:-translate-y-0.5'
+        ? 'group relative overflow-hidden rounded-[24px] bg-[#eef0fc] p-7 shadow-[8px_8px_20px_rgba(69,59,95,.2),-8px_-8px_20px_#ffffff] transition-transform hover:-translate-y-0.5'
         : 'group relative overflow-hidden bg-white/5 border border-white/10 rounded-2xl p-7 transition-all hover:bg-white/8'}
     >
       <div className="relative">
