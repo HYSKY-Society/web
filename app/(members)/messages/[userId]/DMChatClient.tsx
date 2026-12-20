@@ -96,7 +96,11 @@ export default function DMChatClient({
                   isMine ? 'bg-[#6b4fd8] text-white rounded-br-sm' : 'bg-white/8 text-white/85 rounded-bl-sm'
                 }`}
               >
-                {msg.content}
+                {msg.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
+                  /^https?:\/\//.test(part)
+                    ? <a key={i} href={part} className="underline break-all" target={part.startsWith('https://connect.hysky.org') ? undefined : '_blank'} rel="noopener noreferrer">{part}</a>
+                    : part,
+                )}
                 <span className={`block text-[10px] mt-0.5 text-right ${isMine ? 'text-white/45' : 'text-white/25'}`}>
                   {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
