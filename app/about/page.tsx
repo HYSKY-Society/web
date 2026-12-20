@@ -4,6 +4,7 @@ import CourseCard from '@/app/courses/CourseCard'
 import { grotesk, card, inset } from '@/app/courses/[slug]/workshopStyle'
 import { courses } from '@/lib/courses'
 import EcosystemGraphic from './EcosystemGraphic'
+import VipTiersButton from './VipTiersButton'
 
 // The one page visitors see. HySky brand kit (Dec 2026): Mist background, neumorphic panels,
 // Space Grotesk headings, Violet buttons. Colors are fixed so the page
@@ -104,7 +105,7 @@ export default function AboutPage() {
                     <li key={item} className="flex gap-3 text-[#2a2540]/85"><Check vip />{item}</li>
                   ))}
                 </ul>
-                <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className={`${secondaryBtn} mt-auto self-start whitespace-nowrap`}>See VIP tiers →</a>
+                <VipTiersButton className={`${secondaryBtn} mt-auto self-start whitespace-nowrap`} />
               </div>
             </div>
           </section>
