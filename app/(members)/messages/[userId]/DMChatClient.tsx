@@ -93,7 +93,7 @@ export default function DMChatClient({
             <div key={msg.id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
               <div
                 className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                  isMine ? 'bg-[#6b4fd8] text-white rounded-br-sm' : 'bg-white/8 text-white/85 rounded-bl-sm'
+                  isMine ? 'section-dark bg-[#6b4fd8] text-white rounded-br-sm' : 'bg-white/8 text-white/85 rounded-bl-sm'
                 }`}
               >
                 {msg.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
