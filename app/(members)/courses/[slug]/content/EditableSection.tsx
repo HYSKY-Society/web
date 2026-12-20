@@ -221,11 +221,18 @@ function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
   )
 }
 
+// VIP code titles read "Course name: VIP price $X"; the course name gets a light purple underline.
+function CourseTitle({ title }: { title: string }) {
+  const cut = title.indexOf(':')
+  if (cut <= 0) return <>{title}</>
+  return <><span className="underline decoration-[#6b4fd8]/40 underline-offset-4">{title.slice(0, cut)}</span>{title.slice(cut)}</>
+}
+
 function ItemView({ item, embed, checkout }: { item: SectionItem; embed?: string; checkout?: Checkout }) {
   if (item.kind === 'code') {
     return (
       <div>
-        {item.title && <h3 className="text-base font-semibold text-[#453b5f]">{item.title}</h3>}
+        {item.title && <h3 className="text-base font-semibold text-[#453b5f]"><CourseTitle title={item.title} /></h3>}
         {item.body && <CopyCode code={item.body} checkout={checkout} />}
       </div>
     )
