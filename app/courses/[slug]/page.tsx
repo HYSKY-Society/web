@@ -14,7 +14,7 @@ import { H2_SAFETY_COURSE_SLUG } from '@/lib/h2-safety-course'
 import { ZEFFY } from '@/lib/zeffy'
 import PublicShell from '@/app/components/PublicShell'
 import { CourseBuyerRedirect } from '@/components/CourseBuyerRedirect'
-import { grotesk, card, inset } from './workshopStyle'
+import { grotesk, courseCard as card, courseInset as inset } from './workshopStyle'
 
 export function generateStaticParams() {
   return courses.map((course) => ({ slug: course.slug }))

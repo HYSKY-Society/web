@@ -68,7 +68,7 @@ export default function WorkshopLanding({ course }: { course: Course }) {
                 <div className="grid transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus:[transform:rotateY(180deg)] motion-reduce:transition-none">
                   <div className={`${card} col-start-1 row-start-1 flex flex-col items-center p-6 text-center [backface-visibility:hidden]`}>
                     {photo && (
-                      <div className="flex h-40 w-40 items-center justify-center rounded-full bg-[#e6e9fb] border border-[#d6d9f2]">
+                      <div className="flex h-40 w-40 items-center justify-center rounded-full bg-gradient-to-br from-[#f1f3ff] to-[#d8dcf4] shadow-[9px_9px_18px_rgba(69,59,95,.28),-9px_-9px_18px_#ffffff]">
                         <Image src={photo} alt={speaker} width={600} height={600} className="h-[9.4rem] w-[9.4rem] rounded-full object-cover" />
                       </div>
                     )}
@@ -113,7 +113,7 @@ export default function WorkshopLanding({ course }: { course: Course }) {
         </section>
 
         {/* Bottom CTA */}
-        <section aria-labelledby="workshop-register" className="rounded-[28px] bg-[#453b5f] p-8 text-center sm:p-12">
+        <section aria-labelledby="workshop-register" className="rounded-[28px] bg-gradient-to-br from-[#4c4268] to-[#3e3557] p-8 text-center shadow-[10px_10px_24px_rgba(69,59,95,.3),-10px_-10px_24px_#ffffff] sm:p-12">
           <h2 id="workshop-register" className={`${grotesk.className} text-2xl font-bold text-[#f1f3ff]`}>Save your seat</h2>
           <p className={`${grotesk.className} mt-3 text-5xl font-bold text-[#a99bf0]`}>{price}</p>
           <p className="mt-2 text-[#f1f3ff]/80">One ticket · 3 live sessions · 6 hours · 0.6 CEU/PDH</p>

@@ -9,8 +9,8 @@ import { ZeffyModal } from '@/components/ZeffyModal'
 // A course checkout a code's Enroll button can open (VIP Members page).
 export type Checkout = { slug: string; title: string; embedUrl: string }
 
-const card = 'rounded-[28px] bg-[#eef0fc] border border-[#dcdff5] shadow-[0_2px_8px_rgba(69,59,95,.08)]'
-const inset = 'bg-[#e6e9fb] border border-[#d6d9f2]'
+const card = 'rounded-[28px] bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] shadow-[10px_10px_24px_rgba(69,59,95,.22),-10px_-10px_24px_#ffffff]'
+const inset = 'bg-[#e6e9fb] shadow-[inset_5px_5px_10px_rgba(69,59,95,.14),inset_-5px_-5px_10px_#ffffff]'
 const primary = 'inline-flex min-h-11 items-center justify-center rounded-full bg-[#5a3fb0] px-6 py-2.5 text-sm font-semibold text-[#fff] transition-colors hover:bg-[#453b5f] disabled:opacity-50'
 const ghost = 'inline-flex min-h-10 items-center justify-center rounded-full border border-[#5a3fb0] px-4 py-2 text-sm font-semibold text-[#5a3fb0] transition-colors hover:bg-[#f1f3ff] disabled:opacity-50'
 const field = 'w-full rounded-xl border border-[#c9cdeb] bg-[#fff] px-3 py-2 text-sm text-[#2a2540] outline-none focus:border-[#6b4fd8]'
@@ -204,7 +204,7 @@ function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
   const copy = () => navigator.clipboard.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) }, () => {})
   return (
     <div className="mt-2 flex flex-wrap items-center gap-3">
-      <div className="inline-flex w-64 max-w-full items-center justify-between gap-3 rounded-2xl bg-[#eef0fc] px-4 py-2 shadow-[5px_5px_12px_rgba(69,59,95,.2),-5px_-5px_12px_#ffffff]">
+      <div className="inline-flex w-64 max-w-full items-center justify-between gap-3 rounded-2xl bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] px-4 py-2 shadow-[5px_5px_12px_rgba(69,59,95,.2),-5px_-5px_12px_#ffffff]">
         <code className="font-mono text-base font-bold tracking-wider text-[#453b5f]">{code}</code>
         <button type="button" className={ghost} onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
       </div>
