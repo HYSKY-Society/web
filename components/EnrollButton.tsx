@@ -69,7 +69,7 @@ export function EnrollButton({
       <button
         onClick={openCheckout}
         className={cls}
-        style={{ backgroundColor: accent, boxShadow: `0 8px 32px color-mix(in srgb, ${accent} 31.3725%, transparent)` }}
+        style={{ backgroundColor: accent }}
       >
         {label} →
       </button>
