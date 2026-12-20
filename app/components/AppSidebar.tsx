@@ -101,22 +101,8 @@ export default function AppSidebar({
       {/* overflow-visible when collapsed so tooltips can escape the container */}
       <nav className={`flex-1 py-2 space-y-0.5 ${collapsed ? 'overflow-visible' : 'overflow-y-auto'}`}>
 
-        <SidebarSection label="Connect" collapsed={collapsed} />
         <SidebarItem href="/feed" icon="home" label="Home Feed" onClick={onClose} collapsed={collapsed} />
         <SidebarItem href="/members" icon="members" label="Members" onClick={onClose} collapsed={collapsed} />
-        <SidebarItem
-          href={canMessage ? '/network' : '/messages'}
-          icon={canMessage ? 'messages' : 'lock'}
-          label="Messages"
-          onClick={onClose}
-          collapsed={collapsed}
-          locked={!canMessage}
-        />
-
-        <SidebarSection label="Discover" collapsed={collapsed} />
-        <SidebarItem href="/courses" icon="graduation" label="Courses" onClick={onClose} collapsed={collapsed} />
-
-        <SidebarSection label="Membership" collapsed={collapsed} />
         <SidebarItem
           href="/vip"
           icon={canUseVipCommunity ? 'ticket' : 'lock'}
@@ -132,6 +118,15 @@ export default function AppSidebar({
           title="VIP HySky Connect"
           options={[{ label: 'VIP Membership', icon: '👥', embedUrl: ZEFFY.membership }]}
         />
+        <SidebarItem
+          href={canMessage ? '/network' : '/messages'}
+          icon={canMessage ? 'messages' : 'lock'}
+          label="Messages"
+          onClick={onClose}
+          collapsed={collapsed}
+          locked={!canMessage}
+        />
+        <SidebarItem href="/courses" icon="graduation" label="Courses" onClick={onClose} collapsed={collapsed} />
         <SidebarItem href="/profile" icon="profile" label="My Profile" onClick={onClose} collapsed={collapsed} />
 
         {/* ── Admin ─────────────────────────────────────────────── */}
