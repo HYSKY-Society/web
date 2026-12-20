@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import PublicShell from '@/app/components/PublicShell'
 import CourseCard from '@/app/courses/CourseCard'
-import { grotesk, card } from '@/app/courses/[slug]/workshopStyle'
+import { grotesk, card, inset } from '@/app/courses/[slug]/workshopStyle'
 import { courses } from '@/lib/courses'
 import EcosystemGraphic from './EcosystemGraphic'
 
@@ -15,6 +15,29 @@ const SHOW_MEMBERSHIP_TIERS = false
 
 const JOIN_URL = 'https://www.zeffy.com/en-US/ticketing/hysky-societys-membership'
 
+
+// Why join: what a free account gives, and what VIP adds. Keep in step with lib/tiers.ts (OPEN_COMMUNITY).
+const FREE_BENEFITS = [
+  'Message hydrogen and aviation pros directly',
+  'Post and join conversations in the community',
+  'Find your course materials and recordings in one place',
+]
+const VIP_BENEFITS = [
+  'Everything in Free',
+  '60% off HySky courses',
+  'See full member profiles and contact details',
+  "Your company featured to HySky's 6k+ audience",
+  'Monthly strategy consulting (Startup tier and up)',
+]
+
+function Check({ vip }: { vip?: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 shrink-0">
+      <circle cx="10" cy="10" r="10" fill={vip ? '#6b4fd8' : '#aecb48'} />
+      <path d="M5.8 10.4l2.7 2.6 5.7-6" fill="none" stroke={vip ? '#fff' : '#2a2540'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
 const h2 = `${grotesk.className} text-3xl font-bold leading-tight text-[#453b5f] sm:text-4xl mb-6`
 const primaryBtn = `${grotesk.className} inline-flex min-h-12 items-center justify-center rounded-full bg-[#6b4fd8] px-8 py-3 text-base font-bold text-[#fff] shadow-[6px_6px_14px_rgba(69,59,95,.25),-6px_-6px_14px_#ffffff] transition-colors hover:bg-[#5a3fb0]`
@@ -56,6 +79,34 @@ export default function AboutPage() {
               </h2>
             </div>
             <EcosystemGraphic />
+          </section>
+
+          <section aria-labelledby="why-join-title" className={`${card} p-6 sm:p-10`}>
+            <h2 id="why-join-title" className={h2}>
+              Why <span className="text-[#6b4fd8]">join</span>
+            </h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className={`${inset} flex flex-col rounded-3xl p-6 sm:p-8`}>
+                <h3 className={`${grotesk.className} text-2xl font-bold text-[#453b5f]`}>Free account</h3>
+                <p className="mb-6 mt-1 text-sm font-semibold text-[#2a2540]/60">$0</p>
+                <ul className="mb-8 space-y-4">
+                  {FREE_BENEFITS.map((item) => (
+                    <li key={item} className="flex gap-3 text-[#2a2540]/85"><Check />{item}</li>
+                  ))}
+                </ul>
+                <Link href="/sign-up" prefetch={false} className={`${primaryBtn} mt-auto self-start whitespace-nowrap px-6 sm:px-8`}>Create free account</Link>
+              </div>
+              <div className="flex flex-col rounded-3xl border-2 border-[#6b4fd8] bg-[#fff] p-6 shadow-[6px_6px_14px_rgba(69,59,95,.18)] sm:p-8">
+                <h3 className={`${grotesk.className} text-2xl font-bold text-[#453b5f]`}>VIP member</h3>
+                <p className="mb-6 mt-1 text-sm font-semibold text-[#6b4fd8]">From $250/yr, tax-deductible</p>
+                <ul className="mb-8 space-y-4">
+                  {VIP_BENEFITS.map((item) => (
+                    <li key={item} className="flex gap-3 text-[#2a2540]/85"><Check vip />{item}</li>
+                  ))}
+                </ul>
+                <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" className={`${secondaryBtn} mt-auto self-start whitespace-nowrap`}>See VIP tiers →</a>
+              </div>
+            </div>
           </section>
 
           {/* Every course in lib/courses.ts shows here automatically, past and upcoming. */}
