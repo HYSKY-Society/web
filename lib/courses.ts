@@ -376,6 +376,12 @@ Students learn to assess and mitigate risks across LH₂, GH₂, fuel-cell syste
         role: 'Aircraft Safety Instructor',
         bio: 'Jason examines the operational safety realities of hydrogen aircraft, comparing hazards and risk-management practices for conventional jet fuel and hydrogen systems.',
       },
+      {
+        name: 'Steve Ross',
+        photo: '/courses/h2-safety-for-aviation/steve-ross.jpg',
+        role: 'Adjunct Instructor, University of Cincinnati',
+        bio: '',
+      },
     ],
     ceus: '12 classroom hours / 1.2 CEU / 12 PDH',
   },

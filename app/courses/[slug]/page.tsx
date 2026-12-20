@@ -252,7 +252,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <div>
                   <div className="font-semibold text-[#453b5f] text-sm">{ins.name}</div>
                   <div className="text-[#2a2540]/80 text-sm font-medium mb-2">{ins.role}</div>
-                  <p className="text-[#2a2540]/70 text-sm leading-relaxed">{ins.bio}</p>
+                  {ins.bio && <p className="text-[#2a2540]/70 text-sm leading-relaxed">{ins.bio}</p>}
                 </div>
               </div>
             ))}
