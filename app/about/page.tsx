@@ -27,7 +27,7 @@ const VIP_BENEFITS = [
   '60% off HySky courses',
   'See full member profiles and contact details',
   "Your company featured to HySky's 6k+ audience",
-  'Monthly strategy consulting (Startup tier and up)',
+  '1:1 strategy consulting',
 ]
 
 function Check({ vip }: { vip?: boolean }) {
