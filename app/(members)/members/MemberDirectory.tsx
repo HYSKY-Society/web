@@ -76,7 +76,7 @@ export default function MemberDirectory({
       {!canAccessProfiles && (
         <div className="mb-6 flex items-center gap-3 bg-[#6b4fd8]/8 border border-[#6b4fd8]/20 rounded-xl px-4 py-3 text-sm text-white/60">
           <SidebarIcon name="lock" className="h-4 w-4 shrink-0 text-[#6b4fd8]" />
-          Full profiles and direct messages are available with VIP Connect.{' '}
+          Full profiles and contact details are available with VIP Connect.{' '}
           <a href="https://www.zeffy.com/en-US/ticketing/hysky-societys-membership" target="_blank" rel="noopener noreferrer" className="text-[#a99bf0] hover:underline ml-1">Explore VIP →</a>
         </div>
       )}

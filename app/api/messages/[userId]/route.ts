@@ -4,7 +4,7 @@ import { db } from '@/lib/db'
 import { directMessages, userProfiles, users } from '@/lib/schema'
 import { and, or, eq, asc, isNull } from 'drizzle-orm'
 import { pusherServer, dmChannelName } from '@/lib/pusher'
-import { getMemberProfile, getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { getMemberProfile, getUserTier, canUseCommunity } from '@/lib/members'
 import {
   createNotification,
   markDirectMessageNotificationsRead,
@@ -16,7 +16,7 @@ async function getAuthorizedUserId(): Promise<string | null> {
   const user = await currentUser()
   if (!user) return null
   const tier = await getUserTier(user.id)
-  return hasVipCommunityAccess(tier) ? user.id : null
+  return canUseCommunity(tier) ? user.id : null
 }
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ userId: string }> }) {

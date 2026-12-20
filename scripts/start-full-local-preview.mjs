@@ -39,6 +39,11 @@ export default {
 const layout = await readFile(path.join(target, 'app/layout.tsx'), 'utf8')
 await writeFile(path.join(target, 'app/layout.tsx'), layout
   .replace('<body className={publicSans.className}>', '<body className={publicSans.className}><div style={{position:"fixed",bottom:0,left:0,right:0,zIndex:9999,background:"#312600",color:"#ffe799",padding:"6px 12px",fontSize:12,textAlign:"center"}}>LOCAL PREVIEW · Mock Clerk + local database · No live accounts or payments</div>'))
+// Realtime stays off unless .local-site/.env.local holds keys for the Pusher TEST app (hysky-connect-dev).
+const localEnv = await readFile(path.join(target, '.env.local'), 'utf8').catch(() => '')
+const hasPusherTestKeys = /^NEXT_PUBLIC_PUSHER_KEY=\S+/m.test(localEnv) && /^PUSHER_SECRET=\S+/m.test(localEnv)
+if (hasPusherTestKeys) console.log('Realtime ON: using the Pusher test app from .local-site/.env.local')
+else {
 await writeFile(path.join(target, 'lib/pusher-client.ts'), "export function getPusher(): never { throw new Error('Realtime disabled in local preview') }\n")
 await writeFile(path.join(target, 'lib/pusher.ts'), `
 export const pusherServer = { trigger: async () => {}, authorizeChannel: () => ({}) }
@@ -46,6 +51,7 @@ export function dmChannelName(a: string, b: string) { return 'local-dm-' + [a,b]
 export function chatChannelName(id: string) { return 'local-chat-' + id }
 export function gmChannelName(id: string) { return 'local-group-' + id }
 `)
+}
 
 const db = new PGlite(path.join(target, '.local-data'))
 await db.exec('CREATE TABLE IF NOT EXISTS local_preview_migrations (name text PRIMARY KEY)')

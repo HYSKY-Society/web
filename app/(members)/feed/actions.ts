@@ -5,7 +5,7 @@ import { feedPosts, feedPostLikes, feedPostReplies, notifications, userProfiles,
 import { createNotification, notifyNewPost, removeNotification } from '@/lib/notifications'
 import { eq, and, inArray, sql, ne, or, notInArray } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
-import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { getUserTier, canUseCommunity } from '@/lib/members'
 import { isFeedModerator } from '@/lib/admin'
 import { fetchLinkPreview } from '@/lib/link-preview'
 import { fromDateTimeLocal, isValidTimeZone } from '@/lib/event-time'
@@ -13,7 +13,7 @@ import { canUseCourseCommunity, communityHref, courseOfPost, courseTagLine, getC
 
 async function canPublish(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>): Promise<boolean> {
   const tier = await getUserTier(user.id)
-  return hasVipCommunityAccess(tier)
+  return canUseCommunity(tier)
 }
 
 function primaryEmail(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>): string {

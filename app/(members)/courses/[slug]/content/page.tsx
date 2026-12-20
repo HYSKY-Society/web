@@ -12,7 +12,7 @@ import { getCourseSections, getSessionMedia } from '@/lib/course-sections'
 import { canEditSections } from './sectionActions'
 import CourseCommunity from './CourseCommunity'
 import { getClassmates, getCourseFeed } from '@/lib/course-feed'
-import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { getUserTier, canUseCommunity } from '@/lib/members'
 import { isFeedModerator } from '@/lib/admin'
 import { db } from '@/lib/db'
 import { userProfiles } from '@/lib/schema'
@@ -48,7 +48,7 @@ export default async function CourseContentPage({ params, searchParams }: { para
           classmates={classmates}
           posts={posts}
           viewer={{ id: user!.id, displayName: profile?.displayName ?? null, avatarUrl: profile?.avatarUrl ?? null }}
-          canUseVipCommunity={hasVipCommunityAccess(tier)}
+          canUseVipCommunity={canUseCommunity(tier)}
           canModerate={isFeedModerator(email)}
         />
       )

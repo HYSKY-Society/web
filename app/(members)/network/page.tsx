@@ -1,12 +1,12 @@
 import NetworkClient from './NetworkClient'
 import { currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { getUserTier, canUseCommunity } from '@/lib/members'
 
 export default async function NetworkPage() {
   const user = await currentUser()
   const tier = await getUserTier(user!.id)
-  if (!hasVipCommunityAccess(tier)) redirect('/messages')
+  if (!canUseCommunity(tier)) redirect('/messages')
 
   return (
     <div className="text-white">

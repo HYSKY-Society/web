@@ -3,7 +3,7 @@ import { currentUser } from '@clerk/nextjs/server'
 import { db } from '@/lib/db'
 import { directMessages, notifications, pendingTiers, userProfiles, users } from '@/lib/schema'
 import { and, desc, eq, inArray, isNull, or } from 'drizzle-orm'
-import { getUserTier, hasVipCommunityAccess, pendingMemberId } from '@/lib/members'
+import { getUserTier, canUseCommunity, pendingMemberId } from '@/lib/members'
 import { ensureNotificationsTable } from '@/lib/notifications'
 import { getPendingMessagesFromUser } from '@/lib/pending-direct-messages'
 
@@ -12,7 +12,7 @@ export async function GET() {
   if (!user) return NextResponse.json({ error: 'Unauthenticated' }, { status: 401 })
 
   const tier = await getUserTier(user.id)
-  if (!hasVipCommunityAccess(tier)) {
+  if (!canUseCommunity(tier)) {
     return NextResponse.json({ error: 'VIP membership required' }, { status: 403 })
   }
 

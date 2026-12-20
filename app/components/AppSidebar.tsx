@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useClerk } from '@clerk/nextjs'
 import { TIER_LABELS } from '@/lib/tiers'
-import { hasVipCommunityAccess } from '@/lib/tiers'
+import { hasVipCommunityAccess, canUseCommunity } from '@/lib/tiers'
 import type { Tier } from '@/lib/tiers'
 import type { SidebarData } from './AppShell'
 import SidebarIcon, { type SidebarIconName } from './SidebarIcon'
@@ -83,6 +83,7 @@ export default function AppSidebar({
 }) {
   const tierLabel = TIER_LABELS[data.tier as Tier] ?? data.tier
   const canUseVipCommunity = hasVipCommunityAccess(data.tier)
+  const canMessage = canUseCommunity(data.tier)
   const { openUserProfile, signOut } = useClerk()
   const initials = (data.displayName || data.email || 'M')
     .split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()
@@ -103,12 +104,12 @@ export default function AppSidebar({
         <SidebarItem href="/feed" icon="home" label="Home Feed" onClick={onClose} collapsed={collapsed} />
         <SidebarItem href="/members" icon="members" label="Members" onClick={onClose} collapsed={collapsed} />
         <SidebarItem
-          href={canUseVipCommunity ? '/network' : '/messages'}
-          icon={canUseVipCommunity ? 'messages' : 'lock'}
+          href={canMessage ? '/network' : '/messages'}
+          icon={canMessage ? 'messages' : 'lock'}
           label="Messages"
           onClick={onClose}
           collapsed={collapsed}
-          locked={!canUseVipCommunity}
+          locked={!canMessage}
         />
 
         <SidebarSection label="Discover" collapsed={collapsed} />

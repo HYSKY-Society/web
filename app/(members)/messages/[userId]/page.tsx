@@ -2,7 +2,7 @@ import { currentUser } from '@clerk/nextjs/server'
 import { db } from '@/lib/db'
 import { directMessages, users } from '@/lib/schema'
 import { and, or, eq, asc, isNull } from 'drizzle-orm'
-import { getProfile, getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { getProfile, getUserTier, canUseCommunity } from '@/lib/members'
 import { notFound, redirect } from 'next/navigation'
 import DMChatClient from './DMChatClient'
 import { markDirectMessageNotificationsRead } from '@/lib/notifications'
@@ -12,7 +12,7 @@ export default async function DMConversationPage({ params }: { params: Promise<{
   const clerkUser = await currentUser()
   const myId = clerkUser!.id
   const tier = await getUserTier(myId)
-  if (!hasVipCommunityAccess(tier)) redirect('/messages')
+  if (!canUseCommunity(tier)) redirect('/messages')
 
   const otherId = userId
 

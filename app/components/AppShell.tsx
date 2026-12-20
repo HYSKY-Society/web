@@ -7,7 +7,7 @@ import { ChatProvider } from './ChatProvider'
 import ChatBar from './ChatBar'
 import UpgradeChatButton from './UpgradeChatButton'
 import VipAccessRefresh from './VipAccessRefresh'
-import { hasVipCommunityAccess } from '@/lib/tiers'
+import { canUseCommunity } from '@/lib/tiers'
 
 export type SidebarData = {
   myId:                 string
@@ -46,7 +46,7 @@ export default function AppShell({ sidebarData, children, noPadding }: { sidebar
     }
   }
 
-  const canUseVipCommunity = hasVipCommunityAccess(sidebarData.tier)
+  const canUseVipCommunity = canUseCommunity(sidebarData.tier)
 
   return (
     <ChatProvider myId={sidebarData.myId}>

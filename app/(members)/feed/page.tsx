@@ -12,7 +12,7 @@ import { events as allEvents } from '@/lib/events'
 import { FLYING_HY_WIX_URL } from '@/lib/flying-hy-url'
 import { courses as allCourses } from '@/lib/courses'
 import { getRecentBlogPosts, type WixPost } from '@/lib/wix'
-import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { getUserTier, canUseCommunity } from '@/lib/members'
 import { getAdminEmails, isFeedModerator } from '@/lib/admin'
 import { isValidTimeZone } from '@/lib/event-time'
 import FeedComposer from './FeedComposer'
@@ -201,7 +201,7 @@ export default async function FeedPage() {
   const now = new Date()
   const clerkEmail = clerkUser.emailAddresses.find((e) => e.id === clerkUser.primaryEmailAddressId)?.emailAddress ?? ''
   const viewerTier = await getUserTier(clerkUser.id)
-  const canUseVipCommunity = hasVipCommunityAccess(viewerTier)
+  const canUseVipCommunity = canUseCommunity(viewerTier)
   const canModerateFeed = isFeedModerator(clerkEmail)
 
   const [rawPosts, myLikesRes, myProfile, _blogPosts] = await Promise.all([

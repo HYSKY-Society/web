@@ -1,7 +1,7 @@
 import { currentUser } from '@clerk/nextjs/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { getMemberProfile, getUserTier, hasVipCommunityAccess, TIER_LABELS, Tier } from '@/lib/members'
+import { getMemberProfile, getUserTier, hasVipCommunityAccess, canUseCommunity, TIER_LABELS, Tier } from '@/lib/members'
 import MessageMemberButton from './MessageMemberButton'
 import ProfileAccessTease from './ProfileAccessTease'
 import { getProfileContacts } from '@/lib/profile-contacts'
@@ -122,7 +122,7 @@ export default async function MemberProfilePage({ params }: { params: Promise<{ 
               memberId={member.id}
               name={name}
               avatarUrl={member.avatarUrl}
-              canMessage={canUseVipCommunity}
+              canMessage={canUseCommunity(viewerTier) || canUseVipCommunity}
             />
           )}
         </div>

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import { pusherServer } from '@/lib/pusher'
-import { getProfile, getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { getProfile, getUserTier, canUseCommunity } from '@/lib/members'
 import { db } from '@/lib/db'
 import { users } from '@/lib/schema'
 import { eq } from 'drizzle-orm'
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
   if (channelName.startsWith('private-dm-')) {
     const participants = channelName.slice('private-dm-'.length).split('-')
     const tier = await getUserTier(userId)
-    if (!participants.includes(userId) || !hasVipCommunityAccess(tier)) {
+    if (!participants.includes(userId) || !canUseCommunity(tier)) {
       return NextResponse.json({ error: 'VIP membership required' }, { status: 403 })
     }
   }

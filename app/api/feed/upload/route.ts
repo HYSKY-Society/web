@@ -1,6 +1,6 @@
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client'
 import { currentUser } from '@clerk/nextjs/server'
-import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { getUserTier, canUseCommunity } from '@/lib/members'
 import { isAdmin } from '@/lib/admin'
 
 const IMAGE_TYPES = [
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
         if (!user) throw new Error('Unauthorized')
         const email = user.emailAddresses.find((entry) => entry.id === user.primaryEmailAddressId)?.emailAddress ?? ''
         const tier = await getUserTier(user.id)
-        if (!hasVipCommunityAccess(tier) && !isAdmin(email)) {
+        if (!canUseCommunity(tier) && !isAdmin(email)) {
           throw new Error('VIP Connect is required to post')
         }
 

@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { desc, eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { directMessages, userProfiles, users } from '@/lib/schema'
-import { getUserTier, hasVipCommunityAccess } from '@/lib/members'
+import { getUserTier, canUseCommunity } from '@/lib/members'
 import FreeMemberSearch from './FreeMemberSearch'
 import SidebarIcon from '@/app/components/SidebarIcon'
 
@@ -12,7 +12,7 @@ export default async function MessagesPage() {
   if (!user) redirect('/sign-in')
 
   const tier = await getUserTier(user.id)
-  if (hasVipCommunityAccess(tier)) redirect('/network')
+  if (canUseCommunity(tier)) redirect('/network')
 
   const rows = await db
     .select({
