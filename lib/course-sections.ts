@@ -1,4 +1,5 @@
 import { and, eq, sql } from 'drizzle-orm'
+import { unstable_cache } from 'next/cache'
 import { db } from './db'
 import { courseSections } from './schema'
 
@@ -49,7 +50,7 @@ export function isSectionKey(value: string): value is SectionKey {
 }
 
 // Everything saved for one workshop page (sections plus each session's slides and video), in one read.
-export async function getWorkshopPageData(courseSlug: string): Promise<{ sections: CourseSections; sessionMedia: Record<number, SessionMedia> }> {
+async function readWorkshopPageData(courseSlug: string): Promise<{ sections: CourseSections; sessionMedia: Record<number, SessionMedia> }> {
   await ensureTable()
   const rows = await db.select().from(courseSections).where(eq(courseSections.courseSlug, courseSlug))
   const sections = Object.fromEntries(SECTION_KEYS.map((key) => [key, [] as SectionItem[]])) as CourseSections
@@ -72,6 +73,12 @@ export async function getWorkshopPageData(courseSlug: string): Promise<{ section
     }
   }
   return { sections, sessionMedia }
+}
+
+// Saved copy of a workshop page's contents; refreshed only when the owner saves an edit (see sectionActions).
+export const workshopPageTag = (courseSlug: string) => `workshop-page:${courseSlug}`
+export function getWorkshopPageData(courseSlug: string) {
+  return unstable_cache(() => readWorkshopPageData(courseSlug), ['workshop-page', courseSlug], { tags: [workshopPageTag(courseSlug)] })()
 }
 
 export async function saveCourseSection(courseSlug: string, section: SectionKey, items: SectionItem[]) {

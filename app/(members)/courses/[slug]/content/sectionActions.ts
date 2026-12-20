@@ -1,9 +1,9 @@
 'use server'
 import { currentUser } from '@clerk/nextjs/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, updateTag } from 'next/cache'
 import { isDirectoryAdmin } from '@/lib/admin'
 import { getCourse } from '@/lib/courses'
-import { cleanUrl, isSectionKey, saveCourseSection, saveVipSection, saveSessionMedia, videoEmbedUrl, type SectionItem } from '@/lib/course-sections'
+import { cleanUrl, isSectionKey, workshopPageTag, saveCourseSection, saveVipSection, saveSessionMedia, videoEmbedUrl, type SectionItem } from '@/lib/course-sections'
 
 // Only d@hy-sky.net may edit workshop sections.
 export async function canEditSections(): Promise<boolean> {
@@ -46,7 +46,7 @@ export async function saveSection(courseSlug: string, section: string, raw: unkn
   const items = cleanItems(raw)
   if (typeof items === 'string') return { ok: false, error: items }
   await saveCourseSection(courseSlug, section, items)
-  revalidatePath(`/courses/${courseSlug}/content`)
+  updateTag(workshopPageTag(courseSlug))
   return { ok: true }
 }
 
@@ -72,6 +72,6 @@ export async function saveSession(courseSlug: string, session: number, slides: s
   if (slides.trim() && !slidesUrl) return { ok: false, error: 'The slides link needs to start with https://' }
   if (video.trim() && (!videoUrl || !videoEmbedUrl(videoUrl))) return { ok: false, error: 'Paste a Vimeo link, like https://vimeo.com/123456789' }
   await saveSessionMedia(courseSlug, session, { slidesUrl, videoUrl })
-  revalidatePath(`/courses/${courseSlug}/content`)
+  updateTag(workshopPageTag(courseSlug))
   return { ok: true }
 }
