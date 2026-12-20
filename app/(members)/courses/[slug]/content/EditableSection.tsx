@@ -204,7 +204,7 @@ function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
   const copy = () => navigator.clipboard.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) }, () => {})
   return (
     <div className="mt-2 flex flex-wrap items-center gap-3">
-      <div className={`inline-flex items-center gap-3 rounded-2xl px-4 py-2 ${inset}`}>
+      <div className="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-br from-[#f3f4ff] to-[#e9ecfb] px-4 py-2 shadow-[5px_5px_12px_rgba(69,59,95,.2),-5px_-5px_12px_#ffffff]">
         <code className="font-mono text-base font-bold tracking-wider text-[#453b5f]">{code}</code>
         <button type="button" className={ghost} onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
       </div>
@@ -214,7 +214,7 @@ function CopyCode({ code, checkout }: { code: string; checkout?: Checkout }) {
           <ZeffyModal
             isOpen={enrolling}
             onClose={() => setEnrolling(false)}
-            title={`Code ${code} copied: paste it at checkout`}
+            title={`${checkout.title}: ${code} copied, paste at checkout`}
             options={[{ label: checkout.title, icon: '', embedUrl: checkout.embedUrl }]}
           />
         </>
