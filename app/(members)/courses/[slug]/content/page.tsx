@@ -54,7 +54,7 @@ export default async function CourseContentPage({ params, searchParams }: { para
         />
       )
     }
-    return <WorkshopContent course={course} sections={sections} sessionMedia={sessionMedia} canEdit={canEdit} tab={tab} community={community} />
+    return <><WorkshopContent course={course} sections={sections} sessionMedia={sessionMedia} canEdit={canEdit} tab={tab} community={community} /><CourseAdsMeasurement /></>
   }
 
   const completedLessonIds = await getCompletedLessonIds(user!.id, slug)

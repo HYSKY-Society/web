@@ -44,7 +44,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   if (!course) notFound()
 
   if (course.workshopLanding) {
-    return <WorkshopLanding course={course} />
+    return <><WorkshopLanding course={course} /><CourseAdsMeasurement /></>
   }
 
   if (course.externalLandingPage && course.externalLink) {
