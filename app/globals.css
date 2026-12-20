@@ -114,6 +114,7 @@
   --bg-page-deep:   #1a1729;
   --bg-sidebar:     #1a1729;
   --bg-topbar:      rgba(31,27,48,.94);
+  --topbar-shadow:  0 6px 16px rgba(10,8,20,.45);
   --bg-panel:       #2a2540;
   --bg-card:        #262139;
   --surface-subtle: rgba(241,243,255,.05);
@@ -137,6 +138,8 @@
   --bg-page-deep:   #e4e7fa;
   --bg-sidebar:     #e4e7fa;
   --bg-topbar:      rgba(228,231,250,.94);
+  /* Neumorphic edge under the top bar: white highlight + soft shadow, so same-colored content doesn't blend in */
+  --topbar-shadow:  0 1px 0 #ffffff, 0 6px 16px rgba(69,59,95,.16);
   --bg-panel:       #ffffff;
   --bg-card:        #f7f8ff;
   --surface-subtle: rgba(69,59,95,.05);

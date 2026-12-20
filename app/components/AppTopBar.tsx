@@ -37,7 +37,7 @@ export default function AppTopBar({
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center px-4 sm:px-6 border-b border-white/8 ${pathname === '/flying-hy' ? 'flying-hy-topbar' : ''}`}
-      style={{ background: 'var(--bg-topbar)', backdropFilter: 'blur(12px)' }}
+      style={{ background: 'var(--bg-topbar)', backdropFilter: 'blur(12px)', boxShadow: 'var(--topbar-shadow)' }}
     >
       {/* Sidebar expand/collapse control (visitors have no side menu) */}
       {showMenu && (
