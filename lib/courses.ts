@@ -33,6 +33,8 @@ export type Course = {
   bannerImage?: string      // large page image when it differs from the catalog thumbnail
   workshopLanding?: boolean  // live HySky Edu workshop page (Zeffy ticket; access via Zoom email)
   buyLink: string
+  listPrice?: string       // shown beside the title on About Us
+  vipPrice?: string        // VIP price (60% off, HySky courses only; AIAA courses have none)
   zeffyEmbedUrl?: string   // Zeffy checkout shown in the pop-up
   zeffyMatch?: string[]    // words in the Zeffy purchase that identify this course (webhook)
   badge: string
@@ -54,6 +56,8 @@ export type Course = {
 export const courses: Course[] = [
   {
     slug: 'electric-and-hybrid-flight-workshop',
+    listPrice: '$325',
+    vipPrice: '$130',
     title: 'Electric & Hybrid Flight Workshop',
     tagline: 'Live online HySky Edu workshop, April 5, 7 & 9, 2027. From hybrid-electric architecture to power modeling and battery safety.',
     image: '/courses/electric-hybrid-flight-workshop-card.jpg',
@@ -86,6 +90,8 @@ export const courses: Course[] = [
   },
   {
     slug: 'h2-aircraft-certification',
+    listPrice: '$500',
+    vipPrice: '$200',
     title: 'H2 Aircraft Certification Course',
     tagline: 'The first comprehensive course dedicated to certification of hydrogen-powered aircraft — built for industry professionals and regulators.',
     image: '/courses/h2-aircraft-certification.jpg',
@@ -236,6 +242,8 @@ This training is essential for aircraft developers, compliance leads, regulators
   },
   {
     slug: 'h2-safety-for-aviation',
+    listPrice: '$500',
+    vipPrice: '$200',
     title: 'H2 Safety for Aviation',
     tagline: 'The first comprehensive training program focused on the hazards, standards, systems, and emergency practices required for safe hydrogen aviation operations.',
     image: '/courses/h2-safety-for-aviation.jpg',
@@ -363,6 +371,8 @@ Students learn to assess and mitigate risks across LH₂, GH₂, fuel-cell syste
   },
   {
     slug: 'h2-aviation-policy',
+    listPrice: '$500',
+    vipPrice: '$200',
     title: 'H2 Aviation Policy & Power',
     tagline: 'The first comprehensive course dedicated to federal policy strategy for hydrogen aviation — designed for industry leaders, regulators, and innovators shaping the future of zero-carbon flight.',
     image: '/courses/h2-aviation-policy-power.jpg',
@@ -562,6 +572,7 @@ Participants will gain clarity on the roles of NASA, FAA, DOE, DOT, DoD, and Con
   },
   {
     slug: 'advanced-hydrogen-aerospace-technologies-and-design',
+    listPrice: '$1,145',
     title: 'Advanced Hydrogen Aerospace Technologies and Design',
     tagline: 'A 20-hour on-demand AIAA and HySky Society course covering hydrogen fundamentals, fixed-wing and eVTOL design, and airport infrastructure.',
     image: '/courses/advanced-hydrogen-aerospace-technologies-design.jpg',

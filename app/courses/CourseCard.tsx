@@ -18,7 +18,10 @@ export default function CourseCard({ course, mine = false, variant = 'default' }
     >
       <div className="relative">
         {course.image && (
-          <div className="-mx-7 -mt-7 mb-5 h-36 overflow-hidden border-b border-white/10 bg-black/20 sm:h-40">
+          <div className="relative -mx-7 -mt-7 mb-5 h-36 overflow-hidden border-b border-white/10 bg-black/20 sm:h-40">
+            {brand && course.vipPrice && (
+              <span className="absolute left-4 top-4 z-10 rounded-full bg-[#aecb48] px-3 py-1 text-xs font-bold text-[#2a2540] shadow-md">60% off with VIP</span>
+            )}
             <Image
               src={course.image}
               alt={course.imageAlt ?? course.title}
@@ -28,9 +31,17 @@ export default function CourseCard({ course, mine = false, variant = 'default' }
             />
           </div>
         )}
-        <h3 className={`font-bold text-lg mb-2 leading-snug ${brand ? 'text-[#453b5f]' : 'text-white'}`}>
-          {course.title}
-        </h3>
+        <div className="mb-2 flex items-start justify-between gap-4">
+          <h3 className={`font-bold text-lg leading-snug ${brand ? 'text-[#453b5f]' : 'text-white'}`}>
+            {course.title}
+          </h3>
+          {brand && course.listPrice && (
+            <div className="shrink-0 text-right leading-tight">
+              <div className="text-lg font-bold text-[#453b5f]">{course.listPrice}</div>
+              {course.vipPrice && <div className="text-xs font-semibold text-[#6b4fd8]">VIP {course.vipPrice}</div>}
+            </div>
+          )}
+        </div>
         <p className={`text-sm leading-relaxed mb-5 ${brand ? 'text-[#2a2540]/80' : 'text-white/45'}`}>{course.tagline}</p>
         <div
           className={`flex items-center gap-1 text-sm font-semibold transition-colors ${brand ? 'text-[#5a3fb0]' : course.accent === '#6b4fd8' ? 'text-accent-cyan' : ''}`}
